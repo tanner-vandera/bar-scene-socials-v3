@@ -675,13 +675,17 @@ static Halloween strip.
 
 **Lanyard specials** (`/12barsofchristmas/specials`, file
 `12barsofchristmas/specials.html`) is the page the lanyard QR opens. Unlisted
-on purpose: noindex, not in the nav, `bin-seo.py` or the sitemap. It shows
-SPONSOR specials only (owners' call, 11/22) — per-bar deals are left to the
-bartender, which the page says. The deals are the `SPECIALS` list at the
-bottom of that file; every deal and price is a placeholder. The street
-switcher only appears when a special is limited to some streets, and
-`?street=brady|water|mlk` preselects one. `bin-bump.sh` covers this subfolder
-too. The Haunted-era homepage is in git history.
+on purpose: noindex, not in the nav, `bin-seo.py` or the sitemap. It carries
+the FINAL list from Paxton (12/5): drink specials (`SPECIALS`), food specials
+by bar and street (`FOOD`), and the 90s2K after party (plain markup, same on
+every street). Both lists are at the bottom of that file. Any other bar deals
+are still left to the bartender, which the page says. Saint Brady Green T is
+not a partner, so its card gives its own `logo` instead of a `partner` id and
+it stays out of the carousel. Food is per street, so the street switcher
+always shows; `?street=brady|water|mlk` preselects one. The page's type
+system (five roles, three display sizes) is written up at the top of its
+`<style>` block — keep new elements inside it. `bin-bump.sh` covers this
+subfolder too. The Haunted-era homepage is in git history.
 
 **The Haunted page itself is mostly unchanged** (the owners are deciding what
 it becomes). Since 11/2: its tickets carry their own date, the hero line reads

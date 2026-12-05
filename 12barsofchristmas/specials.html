@@ -9,10 +9,11 @@
      phone-first and has none of the selling chrome: no site header, no
      "Get tickets", no footer.
 
-     SPONSOR SPECIALS ONLY (owners' call, 11/22). The page used to list
-     every bar's own deals; those are gone; each bar's deals are now
-     "ask your bartender". What is left is one card per sponsor deal —
-     logo, drink, price — set to be read in two seconds in a dark bar.
+     WHAT IS ON IT (final list from Paxton, 12/5): drink specials (one
+     card per deal — logo, drink, price — set to be read in two seconds
+     in a dark bar), food specials (one card per bar, only the bars that
+     sent food deals), and the after party. Every other bar's own deals
+     are still "ask your bartender".
 
      DELIBERATELY UNLISTED. It is not in the nav (js/bss.js), not in the
      PAGES table in bin-seo.py, not in sitemap.xml, and it carries
@@ -33,7 +34,7 @@
      phone, else Brady. -->
 <base href="/">
 <title>12 Bars of Christmas — Today's Specials</title>
-<meta name="description" content="Today's sponsor specials for 12 Bars of Christmas lanyard holders, Saturday 12/12/26.">
+<meta name="description" content="Today's drink and food specials for 12 Bars of Christmas lanyard holders, Saturday 12/12/26.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#B8141C">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -113,52 +114,125 @@
   /* the pressed tab IS the header colour, and its label is the header's
      script colour — one swatch per street across the top of the page */
   .sp-streets button[aria-pressed="true"]{background:var(--sp-head, #F8F8F6); color:var(--sp-tab-ink, #111110)}
-  #sp-where{color:var(--sp-price)}
 
-  /* ── THE SPECIALS ──────────────────────────────────────────
-     One card per deal. Three things, in reading order: who (the logo),
-     what (the drink, in plain body type — the display face is beautiful
-     and slow to read at this size), and how much (the biggest thing on
-     the card). No outlines, no tags, no second colour: the logo is the
-     only thing that changes from card to card. */
-  .sp-head2{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding-top:26px}
-  .sp-list{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:12px}
-  .sp-deal{
-    background:var(--paper-2); border-radius:18px;
-    padding:20px 20px 18px;
+  /* ── TYPE ────────────────────────────────────────────────────
+     Five roles, and nothing on this page is set outside them. Every
+     size below is one of these; if a new thing needs a sixth, it is
+     probably one of these five in disguise.
+       display  Jomhuria, caps. Three sizes only:
+                  92  the price — the biggest thing on any card
+                  58  section titles
+                  40  a bar's name on its food card
+       script   Yellowtail — "Specials" in the header, and the
+                after-party venue. Nowhere else.
+       label    the site's .kicker, 12px — every eyebrow
+       title    600 20px — the thing you order
+       body     400 15px — everything that supports a title
+       lead     400 16px — the header line and the Toys for Tots line,
+                the two places the page speaks in a sentence
+     Colour does the rest: ink for what you read first, --text-2 for
+     support, --text-3 for fine print, the street colour for prices and
+     the names that belong to a street (same as the street cards on
+     /12barsofchristmas). */
+  main .kicker,.sp-partners .kicker{font-size:12px; letter-spacing:.22em}
+
+  /* ── RHYTHM ── 48 between sections, 20 under a section title, 12
+     between cards. Same three numbers everywhere below. */
+  .sp-section{padding-top:48px}
+  .sp-section:first-child{padding-top:36px}
+  .sp-title{
+    font-family:var(--display); font-weight:400; text-transform:uppercase;
+    font-size:58px; line-height:.46; letter-spacing:.04em;
+    color:var(--text); margin:0 0 20px;
   }
+  /* the time beside "After party": same size, in the street's colour,
+     so it reads as part of the title rather than a label tacked on */
+  .sp-title__time{color:var(--sp-price); margin-left:.12em}
+  .sp-list{list-style:none; margin:0; padding:0; display:grid; gap:12px}
+  .sp-empty{margin:0; font:400 15px/1.5 var(--body); color:var(--text-3)}
+
+  /* ── THE CARD ──────────────────────────────────────────────
+     One shape for drinks and food alike. Top-left says WHO (a sponsor's
+     logo, or a bar's name in the display face); below it, each thing
+     you can order is one ROW: the name on the left, the price on the
+     right, the two sitting on ONE baseline. Jomhuria's numerals are tiny
+     for their em, so a 92px price bottom-aligned to a 20px name floats
+     high; aligning on the text baseline is what puts "$8" and "sandwich"
+     on the same line. "last baseline" so a name that wraps meets its
+     price on its last line; plain baseline is the fallback.
+     A note (the taco condition) runs full width UNDER the row, never
+     beside the price. */
+  .sp-deal{background:var(--paper-2); border-radius:18px; padding:22px 20px 22px}
   /* --k is each partner's size nudge from XMAS_PARTNERS — the same one
      the carousel uses, so a round badge and a wide wordmark look equal */
-  .sp-deal__logo{display:block; height:calc(40px * var(--k,1)); width:auto; max-width:60%; object-fit:contain; object-position:left center}
-  .sp-deal__row{
-    display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
-    margin-top:16px;
+  .sp-deal__logo{display:block; height:calc(38px * var(--k,1)); width:auto; max-width:60%; object-fit:contain; object-position:left center}
+  .sp-row{
+    display:flex; justify-content:space-between; gap:18px;
+    align-items:baseline; align-items:last baseline;
+    /* small on purpose: the price's numerals already climb ~16px above
+       the row, into the logo's line (the logo never runs past 60% of
+       the card, so the two never meet) */
+    margin-top:10px;
   }
-  .sp-deal__what{margin:0; font:600 21px/1.25 var(--body); color:var(--text)}
-  .sp-deal__note{display:block; margin-top:4px; font:400 14px/1.4 var(--body); color:var(--text-3)}
+  .sp-deal__what{margin:0; min-width:0; font:600 20px/1.25 var(--body); color:var(--text); text-wrap:balance}
   .sp-deal__price{
-    flex:none; margin:0;
+    flex:none; margin:0; white-space:nowrap;
     font-family:var(--display); font-weight:400; color:var(--sp-price);
     font-size:92px; line-height:.46; letter-spacing:.02em;
-    padding-bottom:4px;
   }
   .sp-deal__price sup{font-size:.45em; vertical-align:.42em; margin-right:1px}
-  .sp-empty{padding:28px 0 4px; color:var(--text-3); font-size:16px}
+  .sp-deal__price sup.off{margin:0 0 0 3px; text-transform:uppercase}
+  .sp-deal__note{margin:8px 0 0; font:400 15px/1.45 var(--body); color:var(--text-3); max-width:30ch}
 
-  /* ── ask your bartender ────────────────────────────────── */
-  .sp-ask{
-    margin-top:28px; padding:22px 20px;
-    border-radius:18px; background:var(--paper-3);
-    display:grid; grid-template-columns:auto 1fr; gap:4px 16px; align-items:start;
+  /* food: the bar's name is the card's "logo" — display face, street
+     colour, exactly how /12barsofchristmas names a street */
+  .sp-bar-name{
+    margin:0; font-family:var(--display); font-weight:400; text-transform:uppercase;
+    font-size:40px; line-height:.46; letter-spacing:.04em; color:var(--sp-price);
   }
-  .sp-ask svg{grid-row:span 2; width:36px; height:36px; color:var(--text); margin-top:2px}
-  .sp-ask h2{margin:0; font:700 18px/1.3 var(--body); color:var(--text)}
-  .sp-ask p{margin:0; font-size:15px; line-height:1.5; color:var(--text-2)}
+  /* each dish after the first is ruled off. The big numeral reaches
+     ~16px above its row, so the space ABOVE a row is that much larger
+     than below it — which is what makes the two read as equal. */
+  .sp-dish{padding-top:26px}
+  .sp-dish + .sp-dish{margin-top:20px; padding-top:26px; border-top:1px solid var(--rule)}
+  .sp-dish .sp-row{margin-top:0}
 
-  /* ── bottom ────────────────────────────────────────────── */
-  .sp-foot{margin-top:28px; padding-top:24px; padding-bottom:8px; border-top:1px solid var(--rule)}
-  .sp-foot ul{margin:10px 0 18px; padding-left:18px; font-size:14px; line-height:1.6; color:var(--text-2)}
-  .sp-foot a.small{color:var(--text-2)}
+  /* ── AFTER PARTY — a torn flyer in the street's colour ───────
+     The torn shape is the site's own .stub (the street ticket cards on
+     /12barsofchristmas); its lift-on-hover and squash-on-press are for
+     links, and this is not one, so both are switched off. */
+  .sp-after.stub{
+    background:var(--sp-head); color:#F8F8F6; border-radius:0;
+    padding:30px 24px 28px; transform:none; transition:background-color .3s var(--quart);
+  }
+  .sp-after.stub:hover,.sp-after.stub:active{--ty:0px; --sc:1; transform:none}
+  /* The venue is a proper name with its own casing ("90s2K"), which the
+     all-caps display face would rewrite. So it takes the script — the
+     same face and colour as "Specials" in the header, the page's one
+     other script word. */
+  .sp-after__venue{
+    margin:0; font-family:var(--script); font-weight:400; letter-spacing:0;
+    font-size:52px; line-height:1; color:var(--sp-scr);
+  }
+  .sp-after__what{margin:12px 0 0; font:600 20px/1.25 var(--body); color:#F8F8F6}
+  .sp-after__when{margin:6px 0 0; font:400 15px/1.5 var(--body); color:rgba(248,248,246,.86)}
+
+  /* ── FINE PRINT — the owners' disclaimer, then the house rules.
+     Quiet on purpose: it is read once, and the specials above are
+     what people came for. Same body size throughout. */
+  .sp-ask{
+    display:grid; grid-template-columns:28px 1fr; gap:0 14px; align-items:start;
+    padding:20px; border-radius:18px; background:var(--paper-2);
+  }
+  .sp-ask svg{grid-row:span 2; width:28px; height:28px; color:var(--text-2); margin-top:1px}
+  .sp-ask p{margin:0; font:400 15px/1.5 var(--body); color:var(--text-2)}
+  /* .sp-ask p would otherwise set the label in body type */
+  .sp-ask .kicker{margin:0 0 8px; font:500 12px/1.3 var(--body); color:var(--text-3)}
+  .sp-ask strong{font-weight:600; color:var(--text)}
+  .sp-foot{margin-top:36px}
+  .sp-foot ul{margin:12px 0 22px; padding-left:18px; font:400 15px/1.6 var(--body); color:var(--text-2)}
+  .sp-foot li::marker{color:var(--text-3)}
+  .sp-foot a{font:600 15px/1.5 var(--body); color:var(--text)}
 
   /* ── Toys for Tots ─────────────────────────────────────── */
   .sp-t4t{padding-bottom:calc(44px + env(safe-area-inset-bottom))}
@@ -204,33 +278,52 @@
   </div>
 
   <div class="sp-wrap">
-    <div class="sp-head2">
-      <p class="kicker">Sponsor specials</p>
-      <p class="kicker" id="sp-where" aria-live="polite"></p>
-    </div>
-    <ul class="sp-list" id="sp-list"></ul>
-    <p class="sp-empty" id="sp-empty" hidden>No sponsor specials on this street &mdash; ask your bartender what&rsquo;s on.</p>
+    <section class="sp-section" aria-labelledby="sp-drinks">
+      <h2 class="sp-title" id="sp-drinks">Drink specials</h2>
+      <ul class="sp-list" id="sp-list"></ul>
+      <p class="sp-empty" id="sp-empty" hidden>No drink specials on this street &mdash; ask your bartender what&rsquo;s on.</p>
+    </section>
+
+    <section class="sp-section" aria-labelledby="sp-eats">
+      <h2 class="sp-title" id="sp-eats">Food specials</h2>
+      <ul class="sp-list" id="sp-food"></ul>
+      <p class="sp-empty" id="sp-food-empty" hidden>No food specials on this street &mdash; ask your bartender.</p>
+    </section>
+
+    <!-- Same for every street, so it is plain markup, not data. -->
+    <section class="sp-section" aria-labelledby="sp-party">
+      <h2 class="sp-title" id="sp-party">After party <span class="sp-title__time">5pm</span></h2>
+      <div class="stub sp-after">
+        <p class="sp-after__venue">90s2K</p>
+        <p class="sp-after__what">3rd &amp; MLK, with a DJ</p>
+        <p class="sp-after__when">Right as the crawl wraps</p>
+      </div>
+    </section>
 
     <!-- Each bar runs its own deals too; the owners would rather send
-         people to the bartender than keep a per-bar list current. -->
-    <aside class="sp-ask">
-      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M6 8.5c0-1.7 1.3-3 3-3h18c1.7 0 3 1.3 3 3v12c0 1.7-1.3 3-3 3H15l-6 5.5v-5.5H9c-1.7 0-3-1.3-3-3z"/>
-        <path d="M12.5 14.5h.01M18 14.5h.01M23.5 14.5h.01" stroke-width="3"/>
-      </svg>
-      <h2>Disclaimer: Specials, pricing, availability, and participation may vary by location</h2>
-      <p>Ask your bartenders for individual bar specials and pricing</p>
-    </aside>
+         people to the bartender than keep a per-bar list current.
+         The wording is the owners' (specials-copy-updates); only the
+         "Disclaimer:" prefix moved up into the label. -->
+    <section class="sp-section">
+      <aside class="sp-ask">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 8.5c0-1.7 1.3-3 3-3h18c1.7 0 3 1.3 3 3v12c0 1.7-1.3 3-3 3H15l-6 5.5v-5.5H9c-1.7 0-3-1.3-3-3z"/>
+          <path d="M12.5 14.5h.01M18 14.5h.01M23.5 14.5h.01" stroke-width="3"/>
+        </svg>
+        <p class="kicker">Disclaimer</p>
+        <p><strong>Specials, pricing, availability, and participation may vary by location.</strong> Ask your bartenders for individual bar specials and pricing.</p>
+      </aside>
 
-    <section class="sp-foot">
-      <p class="kicker">Good to know</p>
-      <ul>
-        <li>Specials are for lanyard holders, while the crawl runs</li>
-        <li>21+, bring your ID to every bar</li>
-        <li>Drink water too, and plan a safe way home</li>
-        <li>Please tip your bartenders</li>
-      </ul>
-      <a class="small" href="/12barsofchristmas">About 12 Bars of Christmas &rarr;</a>
+      <div class="sp-foot">
+        <p class="kicker">Good to know</p>
+        <ul>
+          <li>Specials are for lanyard holders, while the crawl runs</li>
+          <li>21+, bring your ID to every bar</li>
+          <li>Drink water too, and plan a safe way home</li>
+          <li>Please tip your bartenders</li>
+        </ul>
+        <a href="/12barsofchristmas">About 12 Bars of Christmas &rarr;</a>
+      </div>
     </section>
   </div>
 
@@ -239,7 +332,7 @@
        as the same cause. Kept to one number, one line and the logo: people
        are reading this mid-crawl. If the total changes, change it on all
        three pages. -->
-  <span class="tear tear--down" style="--tear-fill:#F8F8F6; margin-top:28px"></span>
+  <span class="tear tear--down" style="--tear-fill:#F8F8F6; margin-top:56px"></span>
   <section class="band band--tight on-white sp-t4t">
     <div class="shell" style="text-align:center">
       <p class="kicker">The good cause</p>
@@ -260,22 +353,45 @@
    One entry per deal, shown in this order.
 
      partner  an id from XMAS_PARTNERS in js/bss.js — that supplies the
-              logo and the name, so a partner is named in one place
+              logo and the name, so a partner is named in one place.
+              Leave it out for a deal that isn't a sponsor's, and give
+              logo (a file in images/sponsors/), name and k (size nudge)
+              instead — that shows a logo on the card without adding
+              the brand to the partners carousel. With neither, the
+              card shows no logo.
      what     the drink, as the bartender would say it
      price    '$4' — whatever is written here is shown
      note     optional small grey line under the drink
      streets  'all', or a list like ['brady','water']. While every entry
               is 'all', the street switcher stays hidden.
 
-   The partners are real; every deal, price and street below is a
-   PLACEHOLDER. */
+   Final list from Paxton, 12/5. */
 var SPECIALS = [
-  { partner:'millerlite', what:'Miller Lite mug fill',   price:'$4', note:'Any bar on the crawl',  streets:'all' },
-  { partner:'coorslight', what:'Coors Light pint',       price:'$4',                               streets:'all' },
-  { partner:'jameson',    what:'Jameson shot',           price:'$5',                               streets:['brady','water'] },
-  { partner:'bluemoon',   what:'Blue Moon draft',        price:'$5', note:'MLK & Third only',      streets:['mlk'] },
-  { partner:'absolut',    what:'Absolut holiday mule',   price:'$6',                               streets:'all' },
-  { partner:'suncruiser', what:'Sun Cruiser can',        price:'$5',                               streets:'all' }
+  { logo:'saintbrady.png', name:'Saint Brady Green T', k:.95,
+                          what:'Saint Brady Green T shot', price:'$3', streets:['brady'] },
+  { partner:'jameson',    what:'Jameson shot',             price:'$3', streets:'all' },
+  { partner:'millerlite', what:'Miller Lite bottle',       price:'$4', streets:'all' },
+  { partner:'coorslight', what:'Coors Light bottle',       price:'$4', streets:'all' },
+  { partner:'suncruiser', what:'Sun Cruiser can',          price:'$5', streets:'all' },
+  { partner:'bluemoon',   what:'Blue Moon bottle',         price:'$5', streets:'all' },
+  { partner:'jameson',    what:'Jameson mixer',            price:'$5', streets:'all' },
+  { partner:'absolut',    what:'Absolut Vodka mixer',      price:'$5', streets:'all' }
+];
+
+/* FOOD — one entry per bar, on one street. Dishes show in this order;
+   'note' is the same optional grey line as above. */
+var FOOD = [
+  { bar:"Mango's Cafe", street:'brady', dishes:[
+      { what:'Tacos', price:'$1', note:'With the purchase of an alcoholic drink' } ] },
+  { bar:'Brothers', street:'water', dishes:[
+      { what:'Cranberry fried chicken sandwich', price:'$8' },
+      { what:'Salted caramel chicken tenders',   price:'$10' } ] },
+  { bar:'State Street Pizza Pub', street:'mlk', dishes:[
+      { what:'14″ cheese pizza', price:'$14' },
+      { what:'7″ cheese pizza',  price:'$7' },
+      { what:'Cheese curds, pickle fries and onion rings', price:'$2 off' } ] },
+  { bar:'Lucky Clover', street:'mlk', dishes:[
+      { what:'Elf-size Irish Goodbye crepes', price:'$5' } ] }
 ];
 
 var STREET_LABEL = { brady:'Brady Street', water:'Water Street', mlk:'MLK & Third' };
@@ -286,7 +402,6 @@ var STREET_LABEL = { brady:'Brady Street', water:'Water Street', mlk:'MLK & Thir
   ((window.BSS_PARTNERS && window.BSS_PARTNERS.christmas) || []).forEach(function (p) { PARTNERS[p.id] = p; });
   var list = document.getElementById('sp-list');
   var empty = document.getElementById('sp-empty');
-  var where = document.getElementById('sp-where');
   var bar = document.getElementById('sp-bar');
   var btns = [].slice.call(document.querySelectorAll('[data-street]'));
 
@@ -294,27 +409,43 @@ var STREET_LABEL = { brady:'Brady Street', water:'Water Street', mlk:'MLK & Thir
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function store(k, v){ try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (e) {} return v; }
 
-  var byStreet = SPECIALS.some(function (s) { return s.streets !== 'all'; });
+  var food = document.getElementById('sp-food');
+  var foodEmpty = document.getElementById('sp-food-empty');
+
+  /* food is always per street, so any food at all means the switcher */
+  var byStreet = FOOD.length > 0 || SPECIALS.some(function (s) { return s.streets !== 'all'; });
   bar.hidden = !byStreet;
 
   var fromUrl = new URLSearchParams(location.search).get('street');
   var street = STREET_LABEL[fromUrl] ? fromUrl : (STREET_LABEL[store(KEY)] ? store(KEY) : 'brady');
 
-  /* "$4" -> a small raised "$" and a big "4", like the ticket prices */
+  /* "$4" -> a small raised "$" and a big "4", like the ticket prices.
+     "$2 off" -> the same, plus a small raised "OFF" after the number */
   function price(p){
-    var m = /^\$(.+)$/.exec(p);
-    return m ? '<sup>$</sup>' + esc(m[1]) : esc(p);
+    var m = /^\$(\S+)(?:\s+off)?$/i.exec(p);
+    if (!m) return esc(p);
+    return '<sup>$</sup>' + esc(m[1]) + (/\soff$/i.test(p) ? '<sup class="off">off</sup>' : '');
+  }
+
+  function note(n){ return n ? '<p class="sp-deal__note">' + esc(n) + '</p>' : ''; }
+  function row(what, p){
+    return '<div class="sp-row"><p class="sp-deal__what">' + esc(what) + '</p>' +
+      '<p class="sp-deal__price">' + price(p) + '</p></div>';
   }
 
   function card(s){
-    var p = PARTNERS[s.partner] || { name:'' };
+    var p = PARTNERS[s.partner] ||
+            (s.logo ? { src:s.logo, name:s.name || '', k:s.k } : { name:'' });
     return '<li class="sp-deal">' +
       (p.src ? '<img class="sp-deal__logo" src="/images/sponsors/' + esc(p.src) + '" alt="' + esc(p.name) + '" style="--k:' + (p.k || 1) + '">' : '') +
-      '<div class="sp-deal__row">' +
-        '<p class="sp-deal__what">' + esc(s.what) +
-          (s.note ? '<span class="sp-deal__note">' + esc(s.note) + '</span>' : '') + '</p>' +
-        '<p class="sp-deal__price">' + price(s.price) + '</p>' +
-      '</div></li>';
+      row(s.what, s.price) + note(s.note) + '</li>';
+  }
+
+  function barCard(b){
+    return '<li class="sp-deal"><h3 class="sp-bar-name">' + esc(b.bar) + '</h3>' +
+      b.dishes.map(function (d) {
+        return '<div class="sp-dish">' + row(d.what, d.price) + note(d.note) + '</div>';
+      }).join('') + '</li>';
   }
 
   function render(){
@@ -323,7 +454,9 @@ var STREET_LABEL = { brady:'Brady Street', water:'Water Street', mlk:'MLK & Thir
     });
     list.innerHTML = shown.map(card).join('');
     empty.hidden = shown.length > 0;
-    where.textContent = byStreet ? STREET_LABEL[street] : '';
+    var bars = FOOD.filter(function (b) { return b.street === street; });
+    food.innerHTML = bars.map(barCard).join('');
+    foodEmpty.hidden = bars.length > 0;
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-street') === street)); });
     if (byStreet) {
       document.body.setAttribute('data-sp-street', street);
