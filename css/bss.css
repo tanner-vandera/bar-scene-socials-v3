@@ -2543,8 +2543,9 @@ a.card:hover{--tx:-3px; --ty:-3px; box-shadow:6px 7px 0 var(--ink)}
    two mitigations that make a marquee tolerable:
      · prefers-reduced-motion drops it to a plain wrapped row. Not a
        slower loop — no loop.
-     · it pauses on hover and on keyboard focus inside the strip, so
-       anyone trying to actually look at a logo can stop it.
+     · it pauses on hover (mouse only, see below) and on keyboard focus
+       inside the strip, so anyone trying to actually look at a logo can
+       stop it.
 
    The track holds the four marks TWICE and translates by exactly -50%,
    which is seamless only if both halves measure the same. That is why
@@ -2568,7 +2569,13 @@ a.card:hover{--tx:-3px; --ty:-3px; box-shadow:6px 7px 0 var(--ink)}
   display:flex; align-items:center; width:max-content;
   animation:partners-scroll 18s linear infinite;   /* 3s per mark — keep in step when adding one */
 }
-.partners:hover .partners__track,
+/* Pause on HOVER only where there is a real pointer to hover with. On a
+   phone a tap sets :hover and it STICKS until the next tap elsewhere, so
+   the strip froze mid-slide with a logo sliced at the edge — it read as
+   broken, not paused. Keyboard focus still pauses it everywhere. */
+@media (hover:hover) and (pointer:fine){
+  .partners:hover .partners__track{animation-play-state:paused}
+}
 .partners:focus-within .partners__track{animation-play-state:paused}
 .partners__item{
   flex:none; display:flex; align-items:center; justify-content:center;
