@@ -2558,16 +2558,30 @@ a.card:hover{--tx:-3px; --ty:-3px; box-shadow:6px 7px 0 var(--ink)}
    makes the squarest one enormous. --k is the per-mark optical nudge,
    keyed to the file rather than the position so adding a partner does
    not shift every nudge onto the wrong logo. */
-.partners{
-  position:relative; overflow:hidden;
-  /* fade the two ends so marks enter and leave rather than being clipped */
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
-          mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+/* THE END FADES ARE OVERLAYS, NOT A MASK. They used to be mask-image on
+   .partners. iOS Safari renders a masked box off-screen as one bitmap,
+   and with a strip this wide (twelve logos, 3x pixel density) it only
+   part-repaints it while the row slides: logos vanished mid-loop and a
+   single one would show sliced by a hard vertical edge. Two gradient
+   overlays in the ground colour look identical and need no off-screen
+   pass. Every strip sits on the page ground; one that ever sits on
+   another colour sets --partners-bg to it. */
+.partners{position:relative; overflow:hidden}
+.partners::before,.partners::after{
+  content:""; position:absolute; top:0; bottom:0; z-index:1;
+  width:6%; pointer-events:none;
 }
+.partners::before{left:0;  background:linear-gradient(90deg, var(--partners-bg, var(--paper)), transparent)}
+.partners::after {right:0; background:linear-gradient(270deg, var(--partners-bg, var(--paper)), transparent)}
+/* will-change + a hidden backface keep the sliding row on one GPU layer
+   for its whole life, rather than being re-rasterised as it moves. The
+   scroll-in reveal now fades the WRAPPER around .partners (see the
+   markup), so nothing else ever sets transform or opacity on this row. */
 .partners__track{
   list-style:none; margin:0; padding:0;
   display:flex; align-items:center; width:max-content;
   animation:partners-scroll 18s linear infinite;   /* 3s per mark — keep in step when adding one */
+  will-change:transform; -webkit-backface-visibility:hidden; backface-visibility:hidden;
 }
 /* Pause on HOVER only where there is a real pointer to hover with. On a
    phone a tap sets :hover and it STICKS until the next tap elsewhere, so
@@ -2597,9 +2611,9 @@ a.card:hover{--tx:-3px; --ty:-3px; box-shadow:6px 7px 0 var(--ink)}
 /* No loop under reduced motion — a wrapped, centred row of the same marks.
    The duplicate half is hidden outright so it is not simply shown twice. */
 @media (prefers-reduced-motion:reduce){
-  .partners{-webkit-mask-image:none; mask-image:none}
+  .partners::before,.partners::after{display:none}
   .partners__track{
-    animation:none; width:auto;
+    animation:none; width:auto; will-change:auto;
     flex-wrap:wrap; justify-content:center; row-gap:clamp(28px,5vw,44px);
   }
   .partners__item[aria-hidden="true"]{display:none}

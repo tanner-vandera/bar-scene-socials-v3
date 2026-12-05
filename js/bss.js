@@ -44,12 +44,16 @@
        k     optical size nudge (1 = default). Logos are matched on
              height, so a square mark needs ~1.4 and a very wide one ~.8 */
   var XMAS_PARTNERS = [
-    { id:'millerlite', name:'Miller Lite',     src:'millerlite.png', k:1.15 },
-    { id:'coorslight', name:'Coors Light',     src:'coorslight.png', k:1.4 },
-    { id:'bluemoon',   name:'Blue Moon',       src:'bluemoon.png',   k:1.2 },
-    { id:'absolut',    name:'Absolut Vodka',   src:'absolut.png',    k:.85 },
-    { id:'jameson',    name:'Jameson',         src:'jameson.png',    k:1 },
-    { id:'suncruiser', name:'Sun Cruiser',     src:'suncruiser.png', k:.98 }
+    /* w/h are the files' real pixel sizes. They go on the <img> so each
+       logo has its width BEFORE it loads; without them the strip grew as
+       each image arrived, which changed how far the loop slides and made
+       it skip mid-cycle. Change them if a file is replaced. */
+    { id:'millerlite', name:'Miller Lite',     src:'millerlite.png', k:1.15, w:285,  h:205 },
+    { id:'coorslight', name:'Coors Light',     src:'coorslight.png', k:1.4,  w:320,  h:320 },
+    { id:'bluemoon',   name:'Blue Moon',       src:'bluemoon.png',   k:1.2,  w:340,  h:269 },
+    { id:'absolut',    name:'Absolut Vodka',   src:'absolut.png',    k:.85,  w:1000, h:417 },
+    { id:'jameson',    name:'Jameson',         src:'jameson.png',    k:1,    w:755,  h:430 },
+    { id:'suncruiser', name:'Sun Cruiser',     src:'suncruiser.png', k:.98,  w:960,  h:430 }
   ];
   window.BSS_PARTNERS = { christmas: XMAS_PARTNERS };
 
@@ -72,6 +76,7 @@
     function item(p, hidden) {
       return '<li class="partners__item"' + (hidden ? ' aria-hidden="true"' : '') + '>' +
         '<img src="/images/sponsors/' + esc(p.src) + '" alt="' + (hidden ? '' : esc(p.name)) + '"' +
+        (p.w ? ' width="' + p.w + '" height="' + p.h + '"' : '') +
         ' style="--k:' + (p.k || 1) + '" decoding="async"></li>';
     }
     function draw() {
