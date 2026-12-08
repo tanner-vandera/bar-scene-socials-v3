@@ -36,7 +36,7 @@
 <title>12 Bars of Christmas — Today's Specials</title>
 <meta name="description" content="Today's drink and food specials for 12 Bars of Christmas lanyard holders, Saturday 12/12/26.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#B8141C">
+<meta name="theme-color" content="#7E0A12">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -44,197 +44,283 @@
 <link rel="stylesheet" href="/css/bss.css?v=1796488389">
 <style>
   /* Page-local on purpose: nothing else on the site uses these, and the
-     page is meant to be easy to delete after the event. Everything is
-     built from the tokens in bss.css. */
-  body.sp{padding-top:0; padding-bottom:env(safe-area-inset-bottom)}
+     page is meant to be easy to delete after the event. Built from the
+     tokens in bss.css, plus a few of its own below.
+
+     ── THE POSTER DIRECTION (12/7) ─────────────────────────────────────
+     The page mirrors the three street posters, which are also printed on
+     the lanyards people scan to get here. Read top to bottom, the poster
+     is: icicles → the street's colour field → its name, huge → the date
+     on a ribbon → a forest-green band with the partners. This page runs
+     in the same order, so a crawler holding their lanyard up next to the
+     phone sees the same thing twice.
+     Borrowed from the posters: the icicle edge, the colour field that
+     lightens toward the bottom, the stacked street name in a rounded
+     heavy face (Lilita One), the ribbon in the street's contrast colour,
+     the green partner band, and loose snowflakes and twinkles.
+     NOT borrowed: the cartoon Santa (the brand guide steers off clip-art).
+
+     LEGIBILITY RULES — this is read by people several bars in:
+       · no ornament ever sits behind words or prices; they live in the
+         margins and corners, and are aria-hidden
+       · every line of reading text clears 4.5:1 on what it sits on; the
+         one 3:1 pairing (gold on Water's red) is display-size only
+       · nothing new moves. The partner carousel and the colour fade on
+         a street switch were already here. */
+
+  /* Lilita One (OFL 1.1, self-hosting allowed) — this page only, so it is
+     declared here rather than in css/fonts.css. latin + latin-ext only. */
+  @font-face{
+    font-family:'Lilita One'; font-style:normal; font-weight:400; font-display:swap;
+    src:url('/fonts/lilita-one-400-latin-ext.woff2') format('woff2');
+    unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face{
+    font-family:'Lilita One'; font-style:normal; font-weight:400; font-display:swap;
+    src:url('/fonts/lilita-one-400-latin.woff2') format('woff2');
+    unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  /* ── PINE NIGHT — the page ground ─────────────────────────────
+     The site's near-black, pushed toward evergreen, and the two raised
+     steps with it. Off-white type on --paper is 16.9:1, on --paper-2
+     14.8:1. The specks are a static snowfall: 16 dots scattered over a
+     240×280 tile; cards are opaque, so no speck ever lands under text. */
+  body.sp{
+    --poster:'Lilita One', var(--display);
+    --paper:#0C1A10; --paper-2:#15271A; --paper-3:#1F3524;
+    --band:#123F18;
+    padding-top:0; padding-bottom:env(safe-area-inset-bottom);
+    background-color:var(--paper);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27240%27 height=%27280%27%3E%3Cg fill=%27%23F8F8F6%27%3E%3Ccircle cx=%27109%27 cy=%27156%27 r=%271.6%27 fill-opacity=%270.18%27/%3E%3Ccircle cx=%27122%27 cy=%27164%27 r=%271.1%27 fill-opacity=%270.18%27/%3E%3Ccircle cx=%27150%27 cy=%27220%27 r=%270.9%27 fill-opacity=%270.18%27/%3E%3Ccircle cx=%2774%27 cy=%2729%27 r=%270.9%27 fill-opacity=%270.18%27/%3E%3Ccircle cx=%27228%27 cy=%27182%27 r=%272.0%27 fill-opacity=%270.11%27/%3E%3Ccircle cx=%27149%27 cy=%27230%27 r=%270.9%27 fill-opacity=%270.08%27/%3E%3Ccircle cx=%2712%27 cy=%27243%27 r=%272.0%27 fill-opacity=%270.08%27/%3E%3Ccircle cx=%27185%27 cy=%2793%27 r=%272.0%27 fill-opacity=%270.11%27/%3E%3Ccircle cx=%27124%27 cy=%27178%27 r=%271.6%27 fill-opacity=%270.08%27/%3E%3Ccircle cx=%27158%27 cy=%27128%27 r=%271.3%27 fill-opacity=%270.18%27/%3E%3Ccircle cx=%27235%27 cy=%27275%27 r=%270.9%27 fill-opacity=%270.14%27/%3E%3Ccircle cx=%2777%27 cy=%2766%27 r=%271.3%27 fill-opacity=%270.08%27/%3E%3Ccircle cx=%2720%27 cy=%27212%27 r=%271.6%27 fill-opacity=%270.08%27/%3E%3Ccircle cx=%27200%27 cy=%27109%27 r=%270.9%27 fill-opacity=%270.08%27/%3E%3Ccircle cx=%2754%27 cy=%27256%27 r=%270.9%27 fill-opacity=%270.18%27/%3E%3Ccircle cx=%2791%27 cy=%27197%27 r=%271.6%27 fill-opacity=%270.08%27/%3E%3C/g%3E%3C/svg%3E");
+  }
   .sp-wrap{max-width:640px; margin:0 auto; padding-inline:18px}
 
-  /* ── top strip ─────────────────────────────────────────── */
+  /* ── STREET COLOURS ─────────────────────────────────────
+     Each street wears its poster. The script sets data-sp-street on
+     <body> — only when the switcher shows; with no street split the
+     page stays the event's red.
+       --sp-top    top of the colour field (and the phone's status bar)
+       --sp-head   bottom of the field; white type on it clears 4.5:1
+       --sp-name   the big street name — white, or gold on Water
+       --sp-scr    the script word "Specials" and the after-party venue
+       --sp-price  prices and bar names on a pine card
+       --sp-rib    the ribbon: the poster's contrast colour (red on the
+                   green street, green on the red and orange ones)
+       --sp-time   a second colour inside a ribbon ("5pm")
+     Not data-street: the switcher buttons are found by that attribute. */
+  body.sp{--sp-top:#7E0A12; --sp-head:var(--red-d); --sp-name:#F8F8F6; --sp-scr:#FFE7E8;
+    --sp-price:var(--text); --sp-rib:#3A7D2C; --sp-rib-d:#2A611F; --sp-time:#FFD86B}
+  body[data-sp-street="brady"]{--sp-top:#7F3A03; --sp-head:var(--st-brady-on);
+    --sp-scr:#FFE3C2; --sp-price:var(--st-brady)}
+  body[data-sp-street="water"]{--sp-top:#6E0817; --sp-head:var(--st-water);
+    --sp-name:var(--st-water-ink); --sp-scr:var(--st-water-ink); --sp-price:var(--st-water-ink)}
+  body[data-sp-street="mlk"]{--sp-top:#06420D; --sp-head:var(--st-mlk-on);
+    --sp-scr:#DDF6D8; --sp-price:#2BC23A; --sp-rib:#C8102E; --sp-rib-d:#850A1D}
+
+  /* ── THE POSTER — top strip, header and date ribbon in one field ──
+     z-index:2 so the ribbon, which hangs half over the partner band
+     below, paints over it. */
+  .sp-poster{
+    position:relative; z-index:2; isolation:isolate; color:#F8F8F6;
+    padding-top:env(safe-area-inset-top);
+  }
+  /* The icicles: one 1800px strip (images/12bars/icicles.svg), never
+     stretched and never tiled, so the drips keep their shape and don't
+     visibly repeat. White with an ice-blue rim, like the posters. Not a
+     repeating tile: the browser bleeds a tile's white top row into its
+     bottom edge, which drew a faint line under the drips. */
+  .sp-poster,.sp-after{--icicles:url("/images/12bars/icicles.svg") left top / 1800px 56px no-repeat}
+  .sp-poster{background:var(--icicles), linear-gradient(180deg, var(--sp-top) 0%, var(--sp-head) 78%)}
+
   .sp-top{
+    position:relative; z-index:1;
     display:flex; align-items:center; justify-content:space-between; gap:14px;
-    padding:calc(14px + env(safe-area-inset-top)) 18px 14px;
-    background:var(--sp-head); color:#F8F8F6;
-    transition:background-color .3s var(--quart);
+    padding:58px 18px 0;
   }
   .sp-top .lockup{color:#F8F8F6}
   .sp-top .lockup__logo{width:96px}
-  .sp-top .sticker{background:rgba(17,17,16,.28); color:#F8F8F6}
+  .sp-top .sticker{background:rgba(0,0,0,.26); color:#F8F8F6}
 
-  /* ── head ──────────────────────────────────────────────── */
-  .sp-head{background:var(--sp-head); color:#F8F8F6; padding:10px 18px 34px; transition:background-color .3s var(--quart)}
-  .sp-head .kicker{color:rgba(248,248,246,.8)}
-  .sp-head h1{
-    font-size:clamp(64px, 19vw, 120px); line-height:.5; color:#F8F8F6;
-    margin:22px 0 18px;
+  .sp-head{position:relative; padding:26px 18px 56px; text-align:center}
+  .sp-head > :not(.sp-deco){position:relative; z-index:1}
+  .sp-head .kicker{color:rgba(248,248,246,.9); font-size:12px; letter-spacing:.22em}
+  /* "Today's Specials": the sans word and the script word, the same
+     pairing as every event headline on the site, at poster scale */
+  .sp-h1{
+    margin:14px 0 0; font:400 clamp(24px, 8vw, 30px)/1 var(--poster); text-transform:uppercase;
+    letter-spacing:.02em; color:#F8F8F6; white-space:nowrap;
   }
-  .sp-head h1 .scr{color:var(--sp-scr)}
-  .sp-head p{margin:0; max-width:34ch; font-size:16px; line-height:1.5; color:rgba(248,248,246,.88)}
+  .sp-h1 em{
+    font-family:var(--script); font-style:normal; text-transform:none;
+    font-size:1.75em; letter-spacing:0; color:var(--sp-scr); margin-left:.06em;
+  }
+  /* The street's name IS the headline, as on its poster. 23vw keeps
+     "STREET" (the widest line) inside a 375px phone with room for the
+     ornaments either side; 132px caps it on a laptop. */
+  .sp-street{
+    margin:12px 0 0; font:400 clamp(72px, 23vw, 132px)/.88 var(--poster);
+    text-transform:uppercase; letter-spacing:.01em; color:var(--sp-name);
+  }
+  .sp-street span{display:block}
+  .sp-street:empty{display:none}
+  .sp-lead{margin:20px auto 0; max-width:30ch; font:400 17px/1.45 var(--body); color:#F8F8F6}
 
-  /* ── partners strip — the shared .partners carousel, smaller ── */
-  .sp-partners{padding:26px 0 22px}
-  .sp-partners .kicker{text-align:center; margin-bottom:16px}
+  /* ── ORNAMENTS — static snowflakes and twinkles, margins only ──── */
+  .sp-deco{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+  /* on a wide screen the header's ornaments stay beside the type, not out at the window edges */
+  .sp-head .sp-deco{left:50%; right:auto; width:min(100%, 640px); transform:translateX(-50%)}
+  .sp-deco svg{position:absolute; color:#F8F8F6; width:var(--s); height:var(--s)}
+  .sp-deco .fl{opacity:.9}
+  .sp-deco .tw{opacity:.95}
+
+  /* ── RIBBON — the poster's date banner, reused for section titles ──
+     The tails sit BEHIND the band (z-index:-1 inside an isolated
+     parent) and drop below it, forked on their outer ends. */
+  .sp-ribbon{
+    position:relative; display:inline-block; margin:0;
+    padding:11px 20px 10px; background:var(--sp-rib); color:#F8F8F6;
+    font:400 22px/1 var(--poster); text-transform:uppercase; letter-spacing:.04em;
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.16);
+    transition:background-color .3s var(--quart);
+  }
+  .sp-ribbon::before,.sp-ribbon::after{
+    content:""; position:absolute; z-index:-1; top:9px; bottom:-9px; width:30px;
+    background:var(--sp-rib-d); transition:background-color .3s var(--quart);
+  }
+  .sp-ribbon::before{left:-22px; clip-path:polygon(0 0,100% 0,100% 100%,0 100%,34% 50%)}
+  .sp-ribbon::after{right:-22px; clip-path:polygon(0 0,100% 0,66% 50%,100% 100%,0 100%)}
+  /* the date ribbon straddles the seam between the field and the band */
+  .sp-date{position:relative; z-index:3; height:0; text-align:center; isolation:isolate}
+  .sp-date .sp-ribbon{transform:translateY(-50%); font-size:clamp(18px, 5.9vw, 22px)}
+
+  /* ── PARTNERS — the poster's forest-green foot band ───────────── */
+  .sp-partners{padding:46px 0 24px; background:var(--band); --partners-bg:var(--band)}
+  .sp-partners .kicker{text-align:center; margin-bottom:16px; font-size:12px; letter-spacing:.22em; color:rgba(248,248,246,.82)}
   .sp-partners .partners__item{margin-right:44px}
-  .sp-partners .partners__item img{height:calc(44px * var(--k,1))}
+  .sp-partners .partners__item img{height:calc(44px * var(--k,1)); opacity:1}
 
-  /* ── STREET COLOURS ─────────────────────────────────────
-     Each street wears its lanyard colour (tokens in bss.css), so a
-     crawler can find theirs by the lanyard round their neck. The script
-     sets data-sp-street on <body> — only when the switcher shows; with
-     no street split the page stays the event's red.
-       --sp-head   header field; white type on it clears 4.5:1
-       --sp-scr    the script word "Specials" in the header
-       --sp-price  the big price on a dark deal card
-     Not data-street: the switcher buttons are found by that attribute. */
-  body.sp{--sp-head:var(--red-d); --sp-scr:#FFE7E8; --sp-price:var(--text)}
-  body[data-sp-street="brady"]{--sp-head:var(--st-brady-on); --sp-scr:#FFE3C2;
-    --sp-tab-ink:#F8F8F6; --sp-price:var(--st-brady)}
-  body[data-sp-street="water"]{--sp-head:var(--st-water); --sp-scr:var(--st-water-ink);
-    --sp-tab-ink:var(--st-water-ink); --sp-price:var(--st-water-ink)}
-  body[data-sp-street="mlk"]{--sp-head:var(--st-mlk-on); --sp-scr:#DDF6D8;
-    --sp-tab-ink:#F8F8F6; --sp-price:#2BC23A}
-
-  /* ── street switcher — sticks to the top while you scroll ── */
+  /* ── STREET SWITCHER — three lanyards ─────────────────────────
+     Every tab always shows its own lanyard colour, so a crawler can
+     match the strap round their neck without reading. The picked one
+     is filled and ringed in white. Outline colours are the light step
+     of each street (all 5:1+ on pine); fills take white type (4.6:1+).
+     Labels are 18px poster face — bigger than any UI label on the site. */
   .sp-bar{
     position:sticky; top:0; z-index:20; background:var(--paper);
     padding:calc(12px + env(safe-area-inset-top)) 18px 12px;
     border-bottom:1px solid var(--rule);
   }
   .sp-bar[hidden]{display:none}
-  .sp-streets{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:4px;
-    padding:4px; border-radius:999px; background:var(--paper-3);
-  }
+  .sp-streets{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
   .sp-streets button{
-    appearance:none; border:0; border-radius:999px; cursor:pointer;
-    min-height:44px; padding:6px 4px;
-    font:700 13px/1.1 var(--body); letter-spacing:.02em;
-    background:transparent; color:var(--text-2);
-    transition:background .2s var(--quart), color .2s var(--quart);
+    appearance:none; cursor:pointer; min-height:50px; padding:6px 4px;
+    border-radius:12px; border:2px solid var(--c); background:transparent; color:var(--c);
+    font:400 18px/1.05 var(--poster); letter-spacing:.01em;
+    transition:background .2s var(--quart), color .2s var(--quart), box-shadow .2s var(--quart);
   }
-  /* the pressed tab IS the header colour, and its label is the header's
-     script colour — one swatch per street across the top of the page */
-  .sp-streets button[aria-pressed="true"]{background:var(--sp-head, #F8F8F6); color:var(--sp-tab-ink, #111110)}
+  .sp-streets [data-street="brady"]{--c:#F08A2A; --f:var(--st-brady-on)}
+  .sp-streets [data-street="water"]{--c:#FF6B72; --f:var(--st-water)}
+  .sp-streets [data-street="mlk"]{--c:#3FCB4C;  --f:var(--st-mlk-on)}
+  .sp-streets button[aria-pressed="true"]{
+    background:var(--f); border-color:var(--f); color:#F8F8F6;
+    box-shadow:0 0 0 2px var(--paper), 0 0 0 4px #F8F8F6;
+  }
 
   /* ── TYPE ────────────────────────────────────────────────────
-     Five roles, and nothing on this page is set outside them. Every
-     size below is one of these; if a new thing needs a sixth, it is
-     probably one of these five in disguise.
-       display  Jomhuria, caps. Three sizes only:
-                  92  the price — the biggest thing on any card
-                  58  section titles
-                  40  a bar's name on its food card
-       script   Yellowtail — "Specials" in the header, and the
-                after-party venue. Nowhere else.
+     Five roles, and nothing on this page is set outside them.
+       poster   Lilita One, caps — the street name, ribbons, prices,
+                bar names, switcher labels
+       script   Yellowtail — "Specials" and the after-party venue
        label    the site's .kicker, 12px — every eyebrow
        title    600 20px — the thing you order
-       body     400 15px — everything that supports a title
-       lead     400 16px — the header line and the Toys for Tots line,
-                the two places the page speaks in a sentence
+       body     400 16px — everything that supports a title
      Colour does the rest: ink for what you read first, --text-2 for
-     support, --text-3 for fine print, the street colour for prices and
-     the names that belong to a street (same as the street cards on
-     /12barsofchristmas). */
-  main .kicker,.sp-partners .kicker{font-size:12px; letter-spacing:.22em}
+     support, --text-3 for fine print, the street colour for prices. */
+  main .kicker{font-size:12px; letter-spacing:.22em}
 
-  /* ── RHYTHM ── 48 between sections, 20 under a section title, 12
-     between cards. Same three numbers everywhere below. */
-  .sp-section{padding-top:48px}
-  .sp-section:first-child{padding-top:36px}
-  .sp-title{
-    font-family:var(--display); font-weight:400; text-transform:uppercase;
-    font-size:58px; line-height:.46; letter-spacing:.04em;
-    color:var(--text); margin:0 0 20px;
-  }
-  /* the time beside "After party": same size, in the street's colour,
-     so it reads as part of the title rather than a label tacked on */
-  .sp-title__time{color:var(--sp-price); margin-left:.12em}
+  /* ── RHYTHM ── 52 between sections, 24 under a section title, 12
+     between cards. */
+  .sp-section{padding-top:52px}
+  .sp-section:first-child{padding-top:40px}
+  .sp-title{margin:0 0 24px; padding-left:22px; isolation:isolate}
+  .sp-title .sp-ribbon{font-size:clamp(22px, 7.4vw, 28px); padding:11px 18px 10px; white-space:nowrap}
+  .sp-title__time{color:var(--sp-time); margin-left:.18em}
   .sp-list{list-style:none; margin:0; padding:0; display:grid; gap:12px}
-  .sp-empty{margin:0; font:400 15px/1.5 var(--body); color:var(--text-3)}
+  .sp-empty{margin:0; font:400 16px/1.5 var(--body); color:var(--text-2)}
 
   /* ── THE CARD ──────────────────────────────────────────────
-     One shape for drinks and food alike. Top-left says WHO (a sponsor's
-     logo, or a bar's name in the display face); below it, each thing
-     you can order is one ROW: the name on the left, the price on the
-     right, the two sitting on ONE baseline. Jomhuria's numerals are tiny
-     for their em, so a 92px price bottom-aligned to a 20px name floats
-     high; aligning on the text baseline is what puts "$8" and "sandwich"
-     on the same line. "last baseline" so a name that wraps meets its
-     price on its last line; plain baseline is the fallback.
-     A note (the taco condition) runs full width UNDER the row, never
-     beside the price. */
-  .sp-deal{background:var(--paper-2); border-radius:18px; padding:22px 20px 22px}
-  /* --k is each partner's size nudge from XMAS_PARTNERS — the same one
-     the carousel uses, so a round badge and a wide wordmark look equal */
+     One shape for drinks and food alike: WHO top-left (a sponsor's logo
+     or a bar's name), then one ROW per thing you can order — name left,
+     price right, on one baseline ("last baseline" so a wrapped name
+     meets its price on its last line). A note runs full width under
+     the row. */
+  .sp-deal{background:var(--paper-2); border-radius:18px; padding:22px 20px}
   .sp-deal__logo{display:block; height:calc(38px * var(--k,1)); width:auto; max-width:60%; object-fit:contain; object-position:left center}
   .sp-row{
     display:flex; justify-content:space-between; gap:18px;
-    align-items:baseline; align-items:last baseline;
-    /* small on purpose: the price's numerals already climb ~16px above
-       the row, into the logo's line (the logo never runs past 60% of
-       the card, so the two never meet) */
-    margin-top:10px;
+    align-items:baseline; align-items:last baseline; margin-top:4px;
   }
   .sp-deal__what{margin:0; min-width:0; font:600 20px/1.25 var(--body); color:var(--text); text-wrap:balance}
   .sp-deal__price{
     flex:none; margin:0; white-space:nowrap;
-    font-family:var(--display); font-weight:400; color:var(--sp-price);
-    font-size:92px; line-height:.46; letter-spacing:.02em;
+    font:400 54px/.8 var(--poster); color:var(--sp-price); letter-spacing:.01em;
   }
-  .sp-deal__price sup{font-size:.45em; vertical-align:.42em; margin-right:1px}
-  .sp-deal__price sup.off{margin:0 0 0 3px; text-transform:uppercase}
-  .sp-deal__note{margin:8px 0 0; font:400 15px/1.45 var(--body); color:var(--text-3); max-width:30ch}
+  .sp-deal__price sup{font-size:.46em; vertical-align:.78em; margin-right:2px}
+  .sp-deal__price sup.off{margin:0 0 0 4px; text-transform:uppercase}
+  .sp-deal__note{margin:8px 0 0; font:400 16px/1.45 var(--body); color:var(--text-2); max-width:30ch}
 
-  /* food: the bar's name is the card's "logo" — display face, street
-     colour, exactly how /12barsofchristmas names a street */
-  .sp-bar-name{
-    margin:0; font-family:var(--display); font-weight:400; text-transform:uppercase;
-    font-size:40px; line-height:.46; letter-spacing:.04em; color:var(--sp-price);
+  /* Food cards wear a snow lip along the top (images/12bars/snowcap.svg),
+     like a ledge outside a bar. It is 20px tall and the card's padding starts below it. */
+  #sp-food .sp-deal{
+    padding-top:34px;
+    background:url("/images/12bars/snowcap.svg") left top / 700px 20px no-repeat, var(--paper-2);
   }
-  /* each dish after the first is ruled off. The big numeral reaches
-     ~16px above its row, so the space ABOVE a row is that much larger
-     than below it — which is what makes the two read as equal. */
-  .sp-dish{padding-top:26px}
-  .sp-dish + .sp-dish{margin-top:20px; padding-top:26px; border-top:1px solid var(--rule)}
+  .sp-bar-name{
+    margin:0; font:400 26px/1 var(--poster); text-transform:uppercase;
+    letter-spacing:.02em; color:var(--sp-price);
+  }
+  .sp-dish{padding-top:16px}
+  .sp-dish + .sp-dish{margin-top:18px; padding-top:18px; border-top:1px solid var(--rule)}
   .sp-dish .sp-row{margin-top:0}
 
-  /* ── AFTER PARTY — a torn flyer in the street's colour ───────
-     The torn shape is the site's own .stub (the street ticket cards on
-     /12barsofchristmas); its lift-on-hover and squash-on-press are for
-     links, and this is not one, so both are switched off. */
-  .sp-after.stub{
-    background:var(--sp-head); color:#F8F8F6; border-radius:0;
-    padding:30px 24px 28px; transform:none; transition:background-color .3s var(--quart);
+  /* ── AFTER PARTY — a little poster of its own ──────────────────
+     The street's field, its own icicles, a couple of twinkles. */
+  .sp-after{
+    position:relative; isolation:isolate; overflow:hidden; text-align:center;
+    background:var(--icicles), linear-gradient(180deg, var(--sp-top) 0%, var(--sp-head) 85%);
+    border-radius:4px 4px 18px 18px; padding:66px 24px 30px; color:#F8F8F6;
   }
-  .sp-after.stub:hover,.sp-after.stub:active{--ty:0px; --sc:1; transform:none}
-  /* The venue is a proper name with its own casing ("90s2K"), which the
-     all-caps display face would rewrite. So it takes the script — the
-     same face and colour as "Specials" in the header, the page's one
-     other script word. */
-  .sp-after__venue{
-    margin:0; font-family:var(--script); font-weight:400; letter-spacing:0;
-    font-size:52px; line-height:1; color:var(--sp-scr);
-  }
-  .sp-after__what{margin:12px 0 0; font:600 20px/1.25 var(--body); color:#F8F8F6}
-  .sp-after__when{margin:6px 0 0; font:400 15px/1.5 var(--body); color:rgba(248,248,246,.86)}
+  .sp-after > :not(.sp-deco){position:relative; z-index:1}
+  .sp-after__venue{margin:0; font:400 60px/1 var(--script); letter-spacing:0; color:var(--sp-scr)}
+  .sp-after__what{margin:10px 0 0; font:600 20px/1.25 var(--body); color:#F8F8F6}
+  .sp-after__when{margin:6px 0 0; font:400 16px/1.5 var(--body); color:#F8F8F6}
 
-  /* ── FINE PRINT — the owners' disclaimer, then the house rules.
-     Quiet on purpose: it is read once, and the specials above are
-     what people came for. Same body size throughout. */
+  /* ── FINE PRINT — quiet on purpose; the specials are the point ── */
   .sp-ask{
     display:grid; grid-template-columns:28px 1fr; gap:0 14px; align-items:start;
     padding:20px; border-radius:18px; background:var(--paper-2);
   }
   .sp-ask svg{grid-row:span 2; width:28px; height:28px; color:var(--text-2); margin-top:1px}
-  .sp-ask p{margin:0; font:400 15px/1.5 var(--body); color:var(--text-2)}
-  /* .sp-ask p would otherwise set the label in body type */
+  .sp-ask p{margin:0; font:400 16px/1.5 var(--body); color:var(--text-2)}
   .sp-ask .kicker{margin:0 0 8px; font:500 12px/1.3 var(--body); color:var(--text-3)}
   .sp-ask strong{font-weight:600; color:var(--text)}
   .sp-foot{margin-top:36px}
-  .sp-foot ul{margin:12px 0 22px; padding-left:18px; font:400 15px/1.6 var(--body); color:var(--text-2)}
-  .sp-foot li::marker{color:var(--text-3)}
-  .sp-foot a{font:600 15px/1.5 var(--body); color:var(--text)}
+  /* snowflakes for bullets */
+  .sp-foot ul{list-style:none; margin:14px 0 24px; padding:0; font:400 16px/1.6 var(--body); color:var(--text-2)}
+  .sp-foot li{position:relative; padding-left:28px}
+  .sp-foot li + li{margin-top:4px}
+  .sp-foot li::before{
+    content:""; position:absolute; left:0; top:.22em; width:17px; height:17px;
+    background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23F8F8F6%27 stroke-opacity=%27.62%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M12 12L12.00 2.00M12.00 5.80L9.74 3.54M12.00 5.80L14.26 3.54M12 12L3.34 7.00M6.63 8.90L3.54 9.73M6.63 8.90L5.80 5.81M12 12L3.34 17.00M6.63 15.10L5.80 18.19M6.63 15.10L3.54 14.27M12 12L12.00 22.00M12.00 18.20L14.26 20.46M12.00 18.20L9.74 20.46M12 12L20.66 17.00M17.37 15.10L20.46 14.27M17.37 15.10L18.20 18.19M12 12L20.66 7.00M17.37 8.90L18.20 5.81M17.37 8.90L20.46 9.73%27/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .sp-foot a{font:600 16px/1.5 var(--body); color:var(--text)}
 
-  /* ── Toys for Tots ─────────────────────────────────────── */
+  /* ── TOYS FOR TOTS — a snowdrift instead of a torn edge ─────── */
+  .sp-drift{
+    display:block; height:44px; margin:60px 0 -1px; pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 44%27 preserveAspectRatio=%27none%27%3E%3Cpath fill=%27%23CFE0EF%27 d=%27M0 44V20C34 6 74 5 116 17C158 29 192 4 240 10C290 16 318 1 360 9C380 13 394 16 400 15V44Z%27/%3E%3Cpath fill=%27%23F8F8F6%27 d=%27M0 44V25C36 12 76 11 118 22C160 33 194 10 242 16C290 22 320 7 362 15C382 19 395 21 400 20V44Z%27/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  }
   .sp-t4t{padding-bottom:calc(44px + env(safe-area-inset-bottom))}
   .sp-t4t__line{max-width:32ch; margin:16px auto 0; font-size:16px; line-height:1.5; color:rgba(17,17,16,.78)}
   .sp-t4t .t4t-logo{width:min(220px, 64%)}
@@ -246,19 +332,43 @@
 </head>
 <body data-page="christmas" class="sp">
 
-<header class="sp-top">
-  <a class="lockup" href="/" aria-label="Bar Scene Socials — home"><span class="logo lockup__logo" aria-hidden="true"></span></a>
-  <span class="sticker">Lanyard holders</span>
-</header>
+<!-- The ornaments, drawn once and reused by <use>. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="sp-flake" viewBox="0 0 24 24"><path d="M12 12L12.00 2.00M12.00 5.80L9.74 3.54M12.00 5.80L14.26 3.54M12 12L3.34 7.00M6.63 8.90L3.54 9.73M6.63 8.90L5.80 5.81M12 12L3.34 17.00M6.63 15.10L5.80 18.19M6.63 15.10L3.54 14.27M12 12L12.00 22.00M12.00 18.20L14.26 20.46M12.00 18.20L9.74 20.46M12 12L20.66 17.00M17.37 15.10L20.46 14.27M17.37 15.10L18.20 18.19M12 12L20.66 7.00M17.37 8.90L18.20 5.81M17.37 8.90L20.46 9.73" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="sp-twinkle" viewBox="0 0 24 24"><path d="M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z" fill="currentColor"/></symbol>
+</svg>
 
-<section class="sp-head">
+<div class="sp-poster">
+  <header class="sp-top">
+    <a class="lockup" href="/" aria-label="Bar Scene Socials — home"><span class="logo lockup__logo" aria-hidden="true"></span></a>
+    <span class="sticker">Lanyard holders</span>
+  </header>
+
+  <section class="sp-head">
+    <!-- Margins only: none of these may sit behind the type. Placed in px
+         against measured text boxes; checked at 320, 375 and 430 wide. -->
+    <span class="sp-deco" aria-hidden="true">
+      <svg class="fl" style="--s:28px; left:10px; top:0"><use href="#sp-flake"/></svg>
+      <svg class="tw" style="--s:14px; left:30px; top:40px"><use href="#sp-twinkle"/></svg>
+      <svg class="fl" style="--s:22px; left:14px; top:150px"><use href="#sp-flake"/></svg>
+      <svg class="tw" style="--s:18px; left:12px; top:240px"><use href="#sp-twinkle"/></svg>
+      <svg class="tw" style="--s:24px; right:12px; top:4px"><use href="#sp-twinkle"/></svg>
+      <svg class="fl" style="--s:14px; right:34px; top:44px"><use href="#sp-flake"/></svg>
+      <svg class="fl" style="--s:26px; right:10px; top:170px"><use href="#sp-flake"/></svg>
+      <svg class="tw" style="--s:16px; right:18px; top:262px"><use href="#sp-twinkle"/></svg>
+    </span>
+    <p class="kicker">The 13th annual<br>12 Bars of Christmas</p>
+    <h1 class="sp-h1">Today&rsquo;s <em>Specials</em></h1>
+    <!-- Filled by the script from POSTER_NAME: the picked street's name,
+         as its poster sets it. Empty (and hidden) with no street split. -->
+    <p class="sp-street" id="sp-street"></p>
+    <p class="sp-lead">Show your lanyard at the bar. No cover at any bar on your street.</p>
+  </section>
+
   <!-- PLACEHOLDER: 5pm is last year's finish — same note as on
        12barsofchristmas.html. Change both together. -->
-  <p class="kicker">12 Bars of Christmas<br>Sat 12/12/26 · 12–5pm</p>
-  <h1 class="d1">Today&rsquo;s <em class="scr">specials</em></h1>
-  <p>Show your lanyard at the bar. No cover at any bar on your street.</p>
-</section>
-<span class="tear tear--down" style="--tear-fill:var(--sp-head)"></span>
+  <div class="sp-date"><p class="sp-ribbon">Sat &middot; Dec 12 &middot; 12&ndash;5pm</p></div>
+</div>
 
 <!-- The same partners carousel as the homepage and /12barsofchristmas,
      drawn from XMAS_PARTNERS in js/bss.js. Above the street switcher, so
@@ -279,21 +389,27 @@
 
   <div class="sp-wrap">
     <section class="sp-section" aria-labelledby="sp-drinks">
-      <h2 class="sp-title" id="sp-drinks">Drink specials</h2>
+      <h2 class="sp-title" id="sp-drinks"><span class="sp-ribbon">Drink specials</span></h2>
       <ul class="sp-list" id="sp-list"></ul>
       <p class="sp-empty" id="sp-empty" hidden>No drink specials on this street &mdash; ask your bartender what&rsquo;s on.</p>
     </section>
 
     <section class="sp-section" aria-labelledby="sp-eats">
-      <h2 class="sp-title" id="sp-eats">Food specials</h2>
+      <h2 class="sp-title" id="sp-eats"><span class="sp-ribbon">Food specials</span></h2>
       <ul class="sp-list" id="sp-food"></ul>
       <p class="sp-empty" id="sp-food-empty" hidden>No food specials on this street &mdash; ask your bartender.</p>
     </section>
 
     <!-- Same for every street, so it is plain markup, not data. -->
     <section class="sp-section" aria-labelledby="sp-party">
-      <h2 class="sp-title" id="sp-party">After party <span class="sp-title__time">5pm</span></h2>
-      <div class="stub sp-after">
+      <h2 class="sp-title" id="sp-party"><span class="sp-ribbon">After party<span class="sp-title__time">5pm</span></span></h2>
+      <div class="sp-after">
+        <span class="sp-deco" aria-hidden="true">
+          <svg class="tw" style="--s:22px; left:12px; top:62px"><use href="#sp-twinkle"/></svg>
+          <svg class="fl" style="--s:16px; left:12px; bottom:8px"><use href="#sp-flake"/></svg>
+          <svg class="fl" style="--s:26px; right:12px; top:70px"><use href="#sp-flake"/></svg>
+          <svg class="tw" style="--s:14px; right:14px; bottom:8px"><use href="#sp-twinkle"/></svg>
+        </span>
         <p class="sp-after__venue">90s2K</p>
         <p class="sp-after__what">3rd &amp; MLK, with a DJ</p>
         <p class="sp-after__when">Right as the crawl wraps</p>
@@ -332,7 +448,7 @@
        as the same cause. Kept to one number, one line and the logo: people
        are reading this mid-crawl. If the total changes, change it on all
        three pages. -->
-  <span class="tear tear--down" style="--tear-fill:#F8F8F6; margin-top:56px"></span>
+  <span class="sp-drift" aria-hidden="true"></span>
   <section class="band band--tight on-white sp-t4t">
     <div class="shell" style="text-align:center">
       <p class="kicker">The good cause</p>
@@ -391,10 +507,13 @@ var FOOD = [
       { what:'7″ cheese pizza',  price:'$7' },
       { what:'Cheese curds, pickle fries and onion rings', price:'$2 off' } ] },
   { bar:'Lucky Clover', street:'mlk', dishes:[
-      { what:'Elf-size Irish Goodbye crepes', price:'$5' } ] }
+      { what:'Pub fries basket', price:'$5' },
+      { what:'Cheese curds',     price:'$7' } ] }
 ];
 
 var STREET_LABEL = { brady:'Brady Street', water:'Water Street', mlk:'MLK & Third' };
+/* the header's big name, one entry per line, as the posters stack it */
+var POSTER_NAME = { brady:['Brady','Street'], water:['Water','Street'], mlk:['MLK &','Third'] };
 
 (function () {
   var KEY = 'bss-12bars-street';
@@ -410,6 +529,7 @@ var STREET_LABEL = { brady:'Brady Street', water:'Water Street', mlk:'MLK & Thir
   function store(k, v){ try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (e) {} return v; }
 
   var food = document.getElementById('sp-food');
+  var streetName = document.getElementById('sp-street');
   var foodEmpty = document.getElementById('sp-food-empty');
 
   /* food is always per street, so any food at all means the switcher */
@@ -460,9 +580,10 @@ var STREET_LABEL = { brady:'Brady Street', water:'Water Street', mlk:'MLK & Thir
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-street') === street)); });
     if (byStreet) {
       document.body.setAttribute('data-sp-street', street);
-      /* the phone's own status bar follows the header colour */
+      streetName.innerHTML = POSTER_NAME[street].map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('');
+      /* the phone's own status bar follows the top of the poster field */
       var tc = document.querySelector('meta[name="theme-color"]');
-      if (tc) tc.setAttribute('content', getComputedStyle(document.body).getPropertyValue('--sp-head').trim() || '#B8141C');
+      if (tc) tc.setAttribute('content', getComputedStyle(document.body).getPropertyValue('--sp-top').trim() || '#7E0A12');
     }
   }
 
