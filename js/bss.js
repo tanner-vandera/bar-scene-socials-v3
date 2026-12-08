@@ -1386,6 +1386,9 @@
   function drift() {
     if (window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* the stylesheet runs the drift itself where scroll-linked animation
+       is supported (see HERO DRIFT in bss.css) — smoother, no work here */
+    if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) return;
 
     var media = document.querySelector('.hero--shot .hero__media--shot');
     if (!media) return;

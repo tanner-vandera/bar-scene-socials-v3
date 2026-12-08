@@ -1141,6 +1141,29 @@ img{max-width:100%; height:auto; display:block}
      ground: any gap now reads as the site continuing, not as a flash. */
   background:linear-gradient(152deg,#231009 0%,#170c0a 46%,var(--ink-deep) 100%);
 }
+/* HERO DRIFT, compositor edition. Where the browser can tie an animation
+   to scroll position (Safari 26+, Chrome 115+), the drift runs here and
+   moves in lockstep with the finger instead of a frame behind it. Same
+   numbers as the script fallback in bss.js drift(): 12% of the hero's
+   height across the scroll that takes the hero off screen, scaled 1.06
+   so no edge shows. Off under reduced motion, like the script. */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    /* the timeline is measured on the HERO against the page scroll: the
+       hero clips its own overflow, so a timeline on the picture would
+       measure against the hero and never move */
+    .hero--shot{view-timeline:--hero-drift block}
+    .hero > .hero__media--shot{
+      animation:hero-drift linear both;
+      animation-timeline:--hero-drift;
+      animation-range:exit 0% exit 100%;
+    }
+  }
+}
+@keyframes hero-drift{
+  from{transform:translate3d(0,0,0) scale(1.06)}
+  to{transform:translate3d(0,12%,0) scale(1.06)}
+}
 .hero__media--shot img{
   width:100%; height:100%; object-fit:cover; display:block;
   /* IN COLOUR. These were fully desaturated and pulled down two stops;
@@ -1781,8 +1804,11 @@ body.has-hero #chrome-header:empty{background:transparent}
    edge, but a glyph overhang, a slow font swap or a fixed bar a few px too
    wide is enough for iOS Safari to let the whole page pan left and right.
    clip, not hidden: hidden would make <body> a scroll container and break
-   every position:sticky inside it (the specials street switcher). */
-html,body{overflow-x:clip}
+   every position:sticky inside it (the specials street switcher).
+   On the page content and footer, NOT on html/body: overflow on the root
+   is handed to the browser window itself, and on iPhone that made the
+   main scroll (and the hero drift riding on it) feel heavier. */
+main,#chrome-footer{overflow-x:clip}
 body{padding-top:var(--hdr-h)}
 body.has-hero{padding-top:0}
 .hdr__in{
