@@ -53,8 +53,114 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
 <!-- SEO:end -->
 <link rel="stylesheet" href="css/fonts.css?v=1796488389">
 <link rel="stylesheet" href="css/bss.css?v=1796488389">
+<style>
+  /* ── POSTER ACCENTS (12/8) ────────────────────────────────────────
+     Borrowed from the lanyard specials page (12barsofchristmas/specials),
+     which mirrors the three street posters. Here they are accents, not a
+     takeover: the hero, the site headlines and the near-black ground are
+     the site's own and stay. Page-local, under body.xm, because the
+     street tickets' shared styles (.stubs--streets) also draw the
+     homepage and /tickets, which keep their current look.
+       1  each street ticket opens on its poster: the street's colour
+          field, icicles, the name stacked in Lilita One
+       2  icicles along the top of the two red bands
+       3  a snowdrift into the Toys for Tots band
+       4  the closing line on a ribbon, with a few static snowflakes
+     Legibility: white on each field is 4.8–5.5:1; Water's gold name is
+     4.1:1 at display size only. No ornament sits behind text; nothing
+     new moves. */
+  /* Lilita One (OFL 1.1, self-hosting allowed) — this page only, so it is
+     declared here rather than in css/fonts.css. latin + latin-ext only. */
+  @font-face{
+    font-family:'Lilita One'; font-style:normal; font-weight:400; font-display:swap;
+    src:url('/fonts/lilita-one-400-latin-ext.woff2') format('woff2');
+    unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face{
+    font-family:'Lilita One'; font-style:normal; font-weight:400; font-display:swap;
+    src:url('/fonts/lilita-one-400-latin.woff2') format('woff2');
+    unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  /* 1 ── STREET TICKETS AS MINI POSTERS ───────────────────────────
+     The name bleeds to the card's edges (negative margins equal to the
+     card's own padding, which is restated here so the two stay in step).
+     The torn strip along the top is retired: the whole field replaces
+     it. The field runs from a deeper shade into the street colour, the
+     same two stops as the specials page header. */
+  body.xm .stubs--streets .stub{
+    --pt:clamp(26px,3vw,38px); --px:clamp(22px,2.6vw,32px);
+    padding:var(--pt) var(--px) clamp(28px,3.2vw,40px);
+  }
+  body.xm .stubs--streets .stub::before{display:none}
+  body.xm .stubs--streets .stub[data-street="brady"]{--st-top:#7F3A03; --st-field:var(--st-brady-on); --st-name:#F8F8F6}
+  body.xm .stubs--streets .stub[data-street="water"]{--st-top:#6E0817; --st-field:var(--st-water);    --st-name:var(--st-water-ink)}
+  body.xm .stubs--streets .stub[data-street="mlk"]  {--st-top:#06420D; --st-field:var(--st-mlk-on);  --st-name:#F8F8F6}
+  body.xm .stubs--streets .stub__tier{
+    margin:calc(-1 * var(--pt)) calc(-1 * var(--px)) 0;
+    padding:66px var(--px) 24px;
+    background:url("/images/12bars/icicles.svg") left top / 1800px 56px no-repeat,
+               linear-gradient(180deg, var(--st-top) 0%, var(--st-field) 80%);
+    color:var(--st-name);
+    font:400 clamp(40px, 4.3vw, 62px)/.9 'Lilita One', var(--display);
+    letter-spacing:.01em; text-transform:uppercase;
+  }
+  @media (max-width:900px){
+    body.xm .stubs--streets .stub__tier{font-size:clamp(52px, 14vw, 80px)}
+  }
+
+  /* 2 ── ICICLES ON THE RED BANDS ─────────────────────────────────
+     A background layer of the band itself (the same 1800px strip,
+     never tiled — a repeating tile bleeds a faint line under the
+     drips). The torn edge that used to top these bands is gone; their
+     bottom edges keep it. Extra top padding so the longest drip
+     (~55px) never reaches the type. */
+  body.xm .xm-ice{
+    background-image:url("/images/12bars/icicles.svg");
+    background-repeat:no-repeat; background-position:left top; background-size:1800px 56px;
+    padding-top:calc(clamp(56px,7.5vw,120px) + 34px);
+  }
+
+  /* 3 ── SNOWDRIFT INTO TOYS FOR TOTS ─────────────────────────────
+     Pulled up over the bottom of the street picker, as the torn edge
+     was, so the drift reads as snow piled on the white band. */
+  .xm-drift{
+    position:relative; z-index:1; display:block; height:44px;
+    margin:-44px 0 -1px; pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 44%27 preserveAspectRatio=%27none%27%3E%3Cpath fill=%27%23CFE0EF%27 d=%27M0 44V20C34 6 74 5 116 17C158 29 192 4 240 10C290 16 318 1 360 9C380 13 394 16 400 15V44Z%27/%3E%3Cpath fill=%27%23F8F8F6%27 d=%27M0 44V25C36 12 76 11 118 22C160 33 194 10 242 16C290 22 320 7 362 15C382 19 395 21 400 20V44Z%27/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  }
+
+  /* 4 ── CLOSING RIBBON + ORNAMENTS ───────────────────────────────
+     The poster's date banner, in the event red. The tails sit behind
+     the band (z-index:-1 inside the isolated row) and drop below it. */
+  .xm-ribbon-row{margin:30px 0 0; isolation:isolate}
+  .xm-ribbon{
+    position:relative; display:inline-block;
+    padding:11px 20px 10px; background:#C8102E; color:#F8F8F6;
+    font:400 clamp(16px, 5.2vw, 26px)/1 'Lilita One', var(--display);
+    text-transform:uppercase; letter-spacing:.04em; white-space:nowrap;
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.16);
+  }
+  .xm-ribbon::before,.xm-ribbon::after{
+    content:""; position:absolute; z-index:-1; top:9px; bottom:-9px; width:30px; background:#850A1D;
+  }
+  .xm-ribbon::before{left:-22px; clip-path:polygon(0 0,100% 0,100% 100%,0 100%,34% 50%)}
+  .xm-ribbon::after{right:-22px; clip-path:polygon(0 0,100% 0,66% 50%,100% 100%,0 100%)}
+  /* corners only on a phone (inside the band's padding, clear of the
+     headline); two more beside the headline once there is margin */
+  .xm-close > .shell{position:relative; z-index:1}
+  .xm-deco{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+  .xm-deco svg{position:absolute; width:var(--s); height:var(--s); color:#F8F8F6; opacity:.9}
+  .xm-deco .wide{display:none}
+  @media (min-width:900px){ .xm-deco .wide{display:block} }
+</style>
 </head>
-<body data-page="christmas" class="has-hero">
+<body data-page="christmas" class="has-hero xm">
+<!-- Snowflake and twinkle, drawn once and reused by <use> (closing band). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="xm-flake" viewBox="0 0 24 24"><path d="M12 12L12.00 2.00M12.00 5.80L9.74 3.54M12.00 5.80L14.26 3.54M12 12L3.34 7.00M6.63 8.90L3.54 9.73M6.63 8.90L5.80 5.81M12 12L3.34 17.00M6.63 15.10L5.80 18.19M6.63 15.10L3.54 14.27M12 12L12.00 22.00M12.00 18.20L14.26 20.46M12.00 18.20L9.74 20.46M12 12L20.66 17.00M17.37 15.10L20.46 14.27M17.37 15.10L18.20 18.19M12 12L20.66 7.00M17.37 8.90L18.20 5.81M17.37 8.90L20.46 9.73" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="xm-twinkle" viewBox="0 0 24 24"><path d="M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z" fill="currentColor"/></symbol>
+</svg>
 <div id="chrome-header"></div>
 <main>
   <!-- ── HERO — full bleed, centred ──────────────────────── -->
@@ -91,9 +197,9 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
       <span class="sticker sticker--flat sticker--onsale">On sale now</span>
     </div>
   </section>
-  <span class="tear tear--down" style="--tear-fill:var(--red-d)"></span>
   <!-- ── 01 WHAT THIS IS ─────────────────────────────────── -->
-  <section class="band on-accent on-accent--red">
+  <!-- xm-ice: icicles along the top (see the page styles) -->
+  <section class="band on-accent on-accent--red xm-ice">
     <div class="shell">
       <div class="cols c-offset" data-reveal>
         <div class="stack stack--lg">
@@ -191,7 +297,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
       </div>
       <div class="stubs stubs--streets" data-reveal>
         <a class="stub on-white" data-street="brady" href="https://www.ticketsignup.io/TicketEvent/12barsofchristmasBradySt" target="_blank" rel="noopener noreferrer">
-          <p class="stub__tier">Brady Street</p>
+          <p class="stub__tier">Brady<br>Street</p>
           <p class="stub__amt"><sup>$</sup>15.63<span class="stub__ea">general admission</span></p>
           <p class="stub__amt"><sup>$</sup>52.67<span class="stub__ea">team of four</span></p>
           <p class="stub__note">Mug &amp; lanyard pickup at Up-Down, 10:30&ndash;11:30am.</p>
@@ -199,7 +305,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
           <span class="ticket ticket--sm" data-ticket data-main="Get Brady" data-sub="On sale now" data-fill="#E87A10"></span>
         </a>
         <a class="stub on-white" data-street="water" href="https://www.ticketsignup.io/TicketEvent/12BarsOfChristmasWaterSt" target="_blank" rel="noopener noreferrer">
-          <p class="stub__tier">Water Street</p>
+          <p class="stub__tier">Water<br>Street</p>
           <p class="stub__amt"><sup>$</sup>15.63<span class="stub__ea">general admission</span></p>
           <p class="stub__amt"><sup>$</sup>52.67<span class="stub__ea">team of four</span></p>
           <p class="stub__note">Mug &amp; lanyard pickup at Brothers, 10:30&ndash;11:30am.</p>
@@ -207,7 +313,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
           <span class="ticket ticket--sm" data-ticket data-main="Get Water" data-sub="On sale now" data-fill="#C8102E" data-ink="#FFD21F"></span>
         </a>
         <a class="stub on-white" data-street="mlk" href="https://www.ticketsignup.io/TicketEvent/12BarsOfChristmasThirdSt" target="_blank" rel="noopener noreferrer">
-          <p class="stub__tier">MLK &amp; Third</p>
+          <p class="stub__tier">MLK &amp;<br>Third</p>
           <p class="stub__amt"><sup>$</sup>15.63<span class="stub__ea">general admission</span></p>
           <p class="stub__amt"><sup>$</sup>52.67<span class="stub__ea">team of four</span></p>
           <p class="stub__note">Mug &amp; lanyard pickup at The New Fashioned, 10:30&ndash;11:30am.</p>
@@ -221,7 +327,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
   <!-- The owners asked for this to look like the Shamrock figure, so it is
        the same block: white, plain, one number and one line. --red-d is the
        red that carries on white (6.3:1); --red is too light for it. -->
-  <span class="tear tear--down" style="--tear-fill:#F8F8F6"></span>
+  <span class="xm-drift" aria-hidden="true"></span>
   <section class="band on-white">
     <div class="shell" style="text-align:center">
       <div data-reveal>
@@ -253,8 +359,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
   <!-- ── 06 THE DAY OF ───────────────────────────────────── -->
   <!-- From last year's attendee sheet. The pickup window is confirmed
        for this year by the TicketSignup pages (11/2). -->
-  <span class="tear tear--down" style="--tear-fill:var(--red-d)"></span>
-  <section class="band on-accent on-accent--red">
+  <section class="band on-accent on-accent--red xm-ice">
     <div class="shell">
       <div class="row row--between" style="align-items:baseline; margin-bottom:clamp(24px,3vw,42px)">
         <div>
@@ -274,13 +379,23 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
   </section>
   <span class="tear tear--up" style="--tear-fill:var(--red-d)"></span>
   <!-- ── 07 CLOSING ──────────────────────────────────────── -->
-  <section class="band band--ink grain grain--dark" style="text-align:center">
+  <section class="band band--ink grain grain--dark xm-close" style="text-align:center">
+    <span class="xm-deco" aria-hidden="true">
+      <svg style="--s:26px; left:16px;  top:14px"><use href="#xm-flake"/></svg>
+      <svg style="--s:18px; right:20px; top:16px"><use href="#xm-twinkle"/></svg>
+      <svg style="--s:16px; left:22px;  bottom:16px"><use href="#xm-twinkle"/></svg>
+      <svg style="--s:24px; right:16px; bottom:14px"><use href="#xm-flake"/></svg>
+      <svg class="wide" style="--s:34px; left:9%;  top:38%"><use href="#xm-flake"/></svg>
+      <svg class="wide" style="--s:22px; left:15%; top:62%"><use href="#xm-twinkle"/></svg>
+      <svg class="wide" style="--s:26px; right:10%; top:34%"><use href="#xm-twinkle"/></svg>
+      <svg class="wide" style="--s:30px; right:14%; top:60%"><use href="#xm-flake"/></svg>
+    </span>
     <div class="shell shell--tight">
       <h2 class="d1 fx fx--red fx--split" style="max-width:9ch; margin-inline:auto"><span class="ink ink--white">Deck the</span> <em class="scr ink ink--red">bars</em></h2>
       <div class="row" style="justify-content:center; margin-top:clamp(30px,3.6vw,52px)">
         <a class="ticket" href="#streets" data-ticket data-main="Get tickets" data-sub="12 Bars of Christmas · 12/12/26" data-fill="#91EC8E"></a>
       </div>
-      <p class="small" style="color:#FFFFFF; margin-top:26px">12&ndash;5pm · 21+ · Three streets</p>
+      <p class="xm-ribbon-row"><span class="xm-ribbon">12&ndash;5pm &middot; 21+ &middot; Three streets</span></p>
     </div>
   </section>
 </main>
