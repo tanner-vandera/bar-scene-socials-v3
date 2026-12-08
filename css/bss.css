@@ -1777,6 +1777,12 @@ body.has-hero #chrome-header:empty{background:transparent}
 .hdr--over .burger:hover{background:var(--ink); color:var(--on-accent)}
 /* everything below the header needs the height back, except full-bleed heroes
    which deliberately run underneath it */
+/* NO SIDEWAYS SCROLL. Nothing on the site is meant to run past the screen
+   edge, but a glyph overhang, a slow font swap or a fixed bar a few px too
+   wide is enough for iOS Safari to let the whole page pan left and right.
+   clip, not hidden: hidden would make <body> a scroll container and break
+   every position:sticky inside it (the specials street switcher). */
+html,body{overflow-x:clip}
 body{padding-top:var(--hdr-h)}
 body.has-hero{padding-top:0}
 .hdr__in{
@@ -1917,6 +1923,13 @@ body.has-hero{padding-top:0}
     font:700 13px/1 var(--body); letter-spacing:.01em;
   }
   .burger:hover{background:var(--ink); color:var(--paper)}
+}
+/* The narrowest phones (320px, e.g. the first iPhone SE). Logo + "Get
+   tickets" + Menu measured 342px there, 22px past the screen, and a fixed
+   bar wider than the screen lets iOS Safari pan the page sideways. Both
+   buttons lose the same 10px a side, so they still read as one pair. */
+@media (max-width:360px){
+  .hdr__cta .btn,.hdr .burger{padding-left:16px; padding-right:16px}
 }
 .drawer{
   position:fixed; inset:0; z-index:90; background:var(--paper);

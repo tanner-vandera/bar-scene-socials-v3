@@ -1,0 +1,108 @@
+/* ============================================================
+ 12 BARS OF CHRISTMAS — POSTER ACCENTS (12/8)
+ Loaded by 12barsofchristmas.html and index.html, which both carry the
+ 12 Bars sections, and switched on by class="xm" on <body>. Borrowed
+ from the lanyard specials page (12barsofchristmas/specials), which
+ mirrors the three street posters and keeps its own copy of these
+ styles so it stays easy to delete. Here they are accents, not a
+ takeover: the hero, the site headlines and the near-black ground are
+ the site's own and stay. Delete this file, its two <link>s and the
+ "xm" classes to retire the season.
+ /tickets also draws the street cards (.stubs--streets) and does not
+ load this file, so it keeps the plain look.
+   1  each street ticket opens on its poster: the street's colour
+      field, icicles, the name stacked in Lilita One
+   2  icicles along the top of the red bands
+   3  a snowdrift into the Toys for Tots band
+   4  the closing line on a ribbon, with a few static snowflakes
+      (12 Bars page only; the homepage closing is site-wide)
+
+ Legibility: white on each field is 4.8–5.5:1; Water's gold name is
+ 4.1:1 at display size only. No ornament sits behind text; nothing
+ new moves.
+ ============================================================ */
+/* Lilita One (OFL 1.1, self-hosting allowed) — only the 12 Bars pieces use
+   it, so it is declared here rather than in css/fonts.css. latin +
+   latin-ext only. */
+@font-face{
+  font-family:'Lilita One'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('/fonts/lilita-one-400-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+  font-family:'Lilita One'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('/fonts/lilita-one-400-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* 1 ── STREET TICKETS AS MINI POSTERS ───────────────────────────
+   The name bleeds to the card's edges (negative margins equal to the
+   card's own padding, which is restated here so the two stay in step).
+   The torn strip along the top is retired: the whole field replaces
+   it. The field runs from a deeper shade into the street colour, the
+   same two stops as the specials page header. */
+body.xm .stubs--streets .stub{
+  --pt:clamp(26px,3vw,38px); --px:clamp(22px,2.6vw,32px);
+  padding:var(--pt) var(--px) clamp(28px,3.2vw,40px);
+}
+body.xm .stubs--streets .stub::before{display:none}
+body.xm .stubs--streets .stub[data-street="brady"]{--st-top:#7F3A03; --st-field:var(--st-brady-on); --st-name:#F8F8F6}
+body.xm .stubs--streets .stub[data-street="water"]{--st-top:#6E0817; --st-field:var(--st-water);    --st-name:var(--st-water-ink)}
+body.xm .stubs--streets .stub[data-street="mlk"]  {--st-top:#06420D; --st-field:var(--st-mlk-on);  --st-name:#F8F8F6}
+body.xm .stubs--streets .stub__tier{
+  margin:calc(-1 * var(--pt)) calc(-1 * var(--px)) 0;
+  padding:66px var(--px) 24px;
+  background:url("/images/12bars/icicles.svg") left top / 1800px 56px no-repeat,
+             linear-gradient(180deg, var(--st-top) 0%, var(--st-field) 80%);
+  color:var(--st-name);
+  font:400 clamp(40px, 4.3vw, 62px)/.9 'Lilita One', var(--display);
+  letter-spacing:.01em; text-transform:uppercase;
+}
+@media (max-width:900px){
+  body.xm .stubs--streets .stub__tier{font-size:clamp(52px, 14vw, 80px)}
+}
+
+/* 2 ── ICICLES ON THE RED BANDS ─────────────────────────────────
+   A background layer of the band itself (the same 1800px strip,
+   never tiled — a repeating tile bleeds a faint line under the
+   drips). The torn edge that used to top these bands is gone; their
+   bottom edges keep it. Extra top padding so the longest drip
+   (~55px) never reaches the type. */
+body.xm .xm-ice{
+  background-image:url("/images/12bars/icicles.svg");
+  background-repeat:no-repeat; background-position:left top; background-size:1800px 56px;
+  padding-top:calc(clamp(56px,7.5vw,120px) + 34px);
+}
+
+/* 3 ── SNOWDRIFT INTO TOYS FOR TOTS ─────────────────────────────
+   Pulled up over the bottom of the street picker, as the torn edge
+   was, so the drift reads as snow piled on the white band. */
+.xm-drift{
+  position:relative; z-index:1; display:block; height:44px;
+  margin:-44px 0 -1px; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 400 44%27 preserveAspectRatio=%27none%27%3E%3Cpath fill=%27%23CFE0EF%27 d=%27M0 44V20C34 6 74 5 116 17C158 29 192 4 240 10C290 16 318 1 360 9C380 13 394 16 400 15V44Z%27/%3E%3Cpath fill=%27%23F8F8F6%27 d=%27M0 44V25C36 12 76 11 118 22C160 33 194 10 242 16C290 22 320 7 362 15C382 19 395 21 400 20V44Z%27/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+}
+
+/* 4 ── CLOSING RIBBON + ORNAMENTS ───────────────────────────────
+   The poster's date banner, in the event red. The tails sit behind
+   the band (z-index:-1 inside the isolated row) and drop below it. */
+.xm-ribbon-row{margin:30px 0 0; isolation:isolate}
+.xm-ribbon{
+  position:relative; display:inline-block;
+  padding:11px 20px 10px; background:#C8102E; color:#F8F8F6;
+  font:400 clamp(16px, 5.2vw, 26px)/1 'Lilita One', var(--display);
+  text-transform:uppercase; letter-spacing:.04em; text-wrap:balance;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.16);
+}
+.xm-ribbon::before,.xm-ribbon::after{
+  content:""; position:absolute; z-index:-1; top:9px; bottom:-9px; width:30px; background:#850A1D;
+}
+.xm-ribbon::before{left:-22px; clip-path:polygon(0 0,100% 0,100% 100%,0 100%,34% 50%)}
+.xm-ribbon::after{right:-22px; clip-path:polygon(0 0,100% 0,66% 50%,100% 100%,0 100%)}
+/* corners only on a phone (inside the band's padding, clear of the
+   headline); two more beside the headline once there is margin */
+.xm-close > .shell{position:relative; z-index:1}
+.xm-deco{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+.xm-deco svg{position:absolute; width:var(--s); height:var(--s); color:#F8F8F6; opacity:.9}
+.xm-deco .wide{display:none}
+@media (min-width:900px){ .xm-deco .wide{display:block} }
