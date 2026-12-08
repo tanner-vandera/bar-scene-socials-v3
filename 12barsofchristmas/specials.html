@@ -40,8 +40,8 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/fonts.css?v=1796488389">
-<link rel="stylesheet" href="/css/bss.css?v=1796488389">
+<link rel="stylesheet" href="/css/fonts.css?v=1796691771">
+<link rel="stylesheet" href="/css/bss.css?v=1796691771">
 <style>
   /* Page-local on purpose: nothing else on the site uses these, and the
      page is meant to be easy to delete after the event. Built from the
@@ -149,10 +149,10 @@
      pairing as every event headline on the site, at poster scale */
   .sp-h1{
     margin:14px 0 0; font:400 clamp(24px, 8vw, 30px)/1 var(--poster); text-transform:uppercase;
-    letter-spacing:.02em; color:#F8F8F6; white-space:nowrap;
+    letter-spacing:.02em; color:#F8F8F6; text-wrap:balance;
   }
   .sp-h1 em{
-    font-family:var(--script); font-style:normal; text-transform:none;
+    font-family:var(--script); font-style:normal; text-transform:capitalize;
     font-size:1.75em; letter-spacing:0; color:var(--sp-scr); margin-left:.06em;
   }
   /* The street's name IS the headline, as on its poster. 23vw keeps
@@ -244,8 +244,8 @@
   .sp-section{padding-top:52px}
   .sp-section:first-child{padding-top:40px}
   .sp-title{margin:0 0 24px; padding-left:22px; isolation:isolate}
-  .sp-title .sp-ribbon{font-size:clamp(22px, 7.4vw, 28px); padding:11px 18px 10px; white-space:nowrap}
-  .sp-title__time{color:var(--sp-time); margin-left:.18em}
+  .sp-title .sp-ribbon{font-size:clamp(22px, 7.4vw, 28px); padding:11px 18px 10px; text-wrap:balance}
+  .sp-title__time{color:var(--sp-time)}
   .sp-list{list-style:none; margin:0; padding:0; display:grid; gap:12px}
   .sp-empty{margin:0; font:400 16px/1.5 var(--body); color:var(--text-2)}
 
@@ -353,12 +353,12 @@
       <svg class="fl" style="--s:22px; left:14px; top:150px"><use href="#sp-flake"/></svg>
       <svg class="tw" style="--s:18px; left:12px; top:240px"><use href="#sp-twinkle"/></svg>
       <svg class="tw" style="--s:24px; right:12px; top:4px"><use href="#sp-twinkle"/></svg>
-      <svg class="fl" style="--s:14px; right:34px; top:44px"><use href="#sp-flake"/></svg>
+      <svg class="fl" style="--s:14px; right:12px; top:46px"><use href="#sp-flake"/></svg>
       <svg class="fl" style="--s:26px; right:10px; top:170px"><use href="#sp-flake"/></svg>
-      <svg class="tw" style="--s:16px; right:18px; top:262px"><use href="#sp-twinkle"/></svg>
+      <svg class="tw" style="--s:16px; right:18px; top:226px"><use href="#sp-twinkle"/></svg>
     </span>
-    <p class="kicker">The 13th annual<br>12 Bars of Christmas</p>
-    <h1 class="sp-h1">Today&rsquo;s <em>Specials</em></h1>
+    <p class="kicker">12 Bars of Christmas</p>
+    <h1 class="sp-h1">Today&rsquo;s <em>specials</em></h1>
     <!-- Filled by the script from POSTER_NAME: the picked street's name,
          as its poster sets it. Empty (and hidden) with no street split. -->
     <p class="sp-street" id="sp-street"></p>
@@ -367,7 +367,7 @@
 
   <!-- PLACEHOLDER: 5pm is last year's finish — same note as on
        12barsofchristmas.html. Change both together. -->
-  <div class="sp-date"><p class="sp-ribbon">Sat &middot; Dec 12 &middot; 12&ndash;5pm</p></div>
+  <div class="sp-date"><p class="sp-ribbon">Sat 12/12/26 &middot; 12&ndash;5pm</p></div>
 </div>
 
 <!-- The same partners carousel as the homepage and /12barsofchristmas,
@@ -402,7 +402,7 @@
 
     <!-- Same for every street, so it is plain markup, not data. -->
     <section class="sp-section" aria-labelledby="sp-party">
-      <h2 class="sp-title" id="sp-party"><span class="sp-ribbon">After party<span class="sp-title__time">5pm</span></span></h2>
+      <h2 class="sp-title" id="sp-party"><span class="sp-ribbon">After party <span class="sp-title__time">5pm</span></span></h2>
       <div class="sp-after">
         <span class="sp-deco" aria-hidden="true">
           <svg class="tw" style="--s:22px; left:12px; top:62px"><use href="#sp-twinkle"/></svg>
@@ -462,7 +462,7 @@
 
 <!-- bss.js BEFORE the page script: it defines window.BSS_PARTNERS, which
      the specials read their logos and names from. -->
-<script src="/js/bss.js?v=1796488389"></script>
+<script src="/js/bss.js?v=1796691771"></script>
 <script>
 /* ── THE SPECIALS ────────────────────────────────────────────────
    The only thing that needs editing when the real specials come in.
