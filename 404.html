@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrong turn — Bar Scene Socials</title>
+<meta name="description" content="That page isn't on the route. Head back to Bar Scene Socials for Milwaukee's bar crawls.">
+<!-- 404 PAGE. Vercel serves this file automatically, with a real 404
+     status, for any URL that matches nothing — it replaces Vercel's own
+     grey "404: NOT_FOUND" screen. Two things differ from every other page:
+     1. Every asset and link path starts with "/". This page can be served
+        at any depth (/a/b/c), where a relative "css/bss.css" would resolve
+        to /a/b/css/bss.css and the page would load unstyled.
+     2. It is noindex and is NOT in bin-seo.py's PAGES, so search engines
+        never list it and the SEO script never rewrites its head. -->
+<meta name="robots" content="noindex">
+<script>/* Same reveal / font gate as every other page — see about.html. */
+(function(d,w){var r=d.documentElement;
+function add(c){r.className+=(r.className?' ':'')+c}
+function del(c){r.className=r.className.replace(new RegExp('\\s*\\b'+c+'\\b'),'')}
+add('fonts-pending');
+function faced(){del('fonts-pending')}
+if(d.fonts&&d.fonts.ready)d.fonts.ready.then(faced);else faced();
+w.setTimeout(faced,1500);
+if(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+add('has-js');
+w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
+})(document,window);</script>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=1796785046" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#111110">
+<link rel="stylesheet" href="/css/fonts.css?v=1796785046">
+<link rel="stylesheet" href="/css/bss.css?v=1796785046">
+<style>
+  /* the escape hatches under the headline */
+  .lost__ctas{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:clamp(6px,1vw,12px)}
+  .lost__code{letter-spacing:.18em}
+</style>
+</head>
+<body data-page="404">
+<div id="chrome-header"></div>
+<main>
+  <section class="hero hero--shot grain" style="--hero-b:.5; --hero-pos:50%">
+    <div class="hero__media hero__media--shot">
+      <img src="/images/haunted-bar-hop-crowd.jpg" alt="" decoding="async" fetchpriority="high">
+    </div>
+    <div class="hero__scrim"></div>
+    <div class="hero__inner">
+      <p class="hero__meta lost__code">Error 404</p>
+      <h1 class="d1 fx fx--orange fx--neon fx--split"><span class="ink ink--white">Wrong</span> <br><em class="scr ink ink--orange">turn</em></h1>
+      <p class="hero__meta">This page isn&rsquo;t on the route. The next bar is, though.</p>
+      <div class="lost__ctas">
+        <a class="btn btn--white" href="/">Back to the home page</a>
+        <a class="btn btn--orange" href="/12barsofchristmas#streets">Get tickets</a>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="chrome-footer"></div>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="/js/bss.js?v=1796785046"></script>
+</body>
+</html>
