@@ -12,7 +12,8 @@ Nine pages, raw HTML/CSS/JS, no build step. The architecture from
 Then <http://localhost:5173>. Or use the `bar-scene-socials` config in
 `.claude/launch.json`, which runs the same thing. `_serve.py` reads
 `vercel.json`, so extension-less URLs and the redirects behave as they do on
-Vercel — a plain `http.server` 404s on `/12barsofchristmas`. (Plain `python3`
+Vercel — a plain `http.server` 404s on `/12barsofchristmas`. Unknown URLs get
+`404.html` with a 404 status, as on Vercel. (Plain `python3`
 in this folder can fail on an asdf version check; `/usr/bin/python3` avoids it.)
 
 ## Direction
@@ -110,6 +111,23 @@ matching, and a rename is a URL change.
 | `/featured` | `featured.html` |
 | `/about` | `about.html` |
 | `/contact` | `contact.html` |
+| any URL that matches nothing | `404.html` |
+
+**`404.html` is the not-found page.** Vercel serves it automatically, with a
+real 404 status, for any URL that matches no file or redirect — it replaces
+Vercel's own grey "404: NOT_FOUND" screen, so a mistyped link never shows the
+host. No `vercel.json` entry is needed. It differs from every other page in
+three ways, all deliberate:
+
+- **Every path in it starts with `/`** (`/css/bss.css`, `/images/…`). It can be
+  served at any depth (`/a/b/c`), where a relative `css/bss.css` would resolve
+  to `/a/b/css/bss.css` and the page would load unstyled. For the same reason
+  `js/bss.js` builds its cursor and sticker image paths from `/`.
+- **`noindex`, and not in `sitemap.xml` or `bin-seo.py`'s `PAGES`.** Search
+  engines should never list it, and the SEO script must not rewrite its head.
+  `bin-bump.sh` still covers it (it globs `*.html`).
+- **`data-page="404"`** matches no nav key, so nothing in the nav lights up and
+  it gets the default logo cursor.
 
 Five of these were renamed on 2026-09-10 (`haunted-bar-hop`, `christmas`,
 `shamrock`, `happening-now`, `featured-bars`). `cleanUrls` cannot redirect a

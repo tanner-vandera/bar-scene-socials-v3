@@ -720,7 +720,7 @@
       return '<span class="' + cls + ' pin--snow" aria-hidden="true" style="' + st +
         ';--mk:' + (p.ink || '#5DA4F0') + '"><i></i></span>';
     }
-    return '<img class="' + cls + '" src="images/stickers/' + p.img + '" alt="" ' +
+    return '<img class="' + cls + '" src="/images/stickers/' + p.img + '" alt="" ' +
       'loading="lazy" decoding="async" style="' + st + '">';
   }
 
@@ -1439,11 +1439,11 @@
      in this file. Because they are <img>, the native arrow must not be
      hidden until one has actually loaded — see `ready` in cursor(). */
   var CURSOR_SRC = {
-    ghost:     'images/cursors/ghost.svg',
-    clover:    'images/cursors/clover.svg',
-    snowflake: 'images/cursors/snowflake.svg',
+    ghost:     '/images/cursors/ghost.svg',
+    clover:    '/images/cursors/clover.svg',
+    snowflake: '/images/cursors/snowflake.svg',
     /* the logo mark, and the default — the only one that is not seasonal */
-    logo:      'images/cursors/logo.svg'
+    logo:      '/images/cursors/logo.svg'
   };
   var CURSOR_FOR = {
     home:      'snowflake',
