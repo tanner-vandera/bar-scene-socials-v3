@@ -53,8 +53,11 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
 <!-- SEO:end -->
 <link rel="stylesheet" href="css/fonts.css?v=1797470419">
 <link rel="stylesheet" href="css/bss.css?v=1797470419">
+<!-- the Shamrock skin: the event's colours and type over the house (see the
+     note at the top of the file, and README "Event skins") -->
+<link rel="stylesheet" href="css/event-skin.css?v=1797470419">
 </head>
-<body data-page="shamrock" class="has-hero">
+<body data-page="shamrock" class="has-hero" data-skin="shamrock">
 <div id="chrome-header"></div>
 <main>
   <!-- ── HERO — full bleed, centred, locked ──────────────── -->
@@ -84,32 +87,33 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
       <span class="sticker sticker--ghost-paper sticker--flat">Not on sale yet</span>
     </div>
   </section>
-  <span class="tear tear--down" style="--tear-fill:var(--green-band)"></span>
+  <span class="tear tear--down" style="--tear-fill:var(--sk-ground)"></span>
   <!-- ── THE ONLY INTERACTION ON THIS PAGE ───────────────── -->
-  <section class="band on-accent on-accent--green">
+  <section class="band sk-light">
     <div class="shell">
-      <div class="cols c-wide-left wash wash--green wash--rtl wash--bleed wash--pad" data-reveal style="align-items:center">
+      <div class="cols c-wide-left" data-reveal style="align-items:center">
         <div class="stack">
-          <h2 class="d2 fx" style="max-width:12ch">Stay up <br>to <em class="scr">date</em></h2>
+          <p class="sk-eyebrow">Saturday 3/6/27</p>
+          <h2 class="sk-h2" style="max-width:12ch">Stay up to date</h2>
           <p class="lede" style="max-width:36ch">Milwaukee’s most anticipated bar crawl celebration &mdash; 18 years and counting. Celebrate the Irish with a Milwaukee tradition like no other, bringing thousands together for drinks, music, friends, and unforgettable memories!</p>
         </div>
         <!-- Was an email capture with no list behind it. The date genuinely
              breaks on Instagram first, so this points at the real channel
              instead of collecting addresses nothing was going to send to. -->
         <div class="stack">
-          <a class="btn btn--red" href="https://www.instagram.com/barscenesocials/" target="_blank" rel="noopener noreferrer" style="justify-self:start">Follow @barscenesocials</a>
+          <a class="btn btn--sk" href="https://www.instagram.com/barscenesocials/" target="_blank" rel="noopener noreferrer" style="justify-self:start">Follow @barscenesocials</a>
           <p class="small">Keep up with Bar Scene Socials for the drop &amp; latest specials.</p>
         </div>
       </div>
     </div>
   </section>
-  <span class="tear tear--up" style="--tear-fill:var(--green-band)"></span>
+  <span class="tear tear--down" style="--tear-fill:var(--sk-ground-2)"></span>
   <!-- ── WHAT IT'LL BE ───────────────────────────────────── -->
-  <section class="band">
+  <section class="band sk-mint">
     <div class="shell">
-      <div class="row row--between" style="align-items:baseline; margin-bottom:clamp(24px,3vw,42px)">
-        <div>
-          <h2 class="d3 fx">What it'll <em class="scr">be</em></h2></div>
+      <div class="sk-head">
+        <p class="sk-eyebrow">Last March</p>
+        <h2 class="sk-h2">What it’ll be</h2>
       </div>
       <!-- Three real photographs from last year's Shuffle, replacing the
            three flat colour placeholders. Each keeps its own orientation —
@@ -138,22 +142,17 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
     </div>
   </section>
   <!-- ── RAISED FOR CHARITY — SHAMROCK ONLY ──────────────── -->
-  <!-- Deliberately the only white surface on this page, and deliberately
-       plain: one figure, one line under it. The older version of this
-       section counted the number up from $0 on scroll and sat on a canvas
-       of falling shamrocks; both are gone. A charity total is a fact, and a
-       fact that animates reads as a sales device.
+  <!-- Deliberately plain: one figure, one line under it. A charity total
+       is a fact; the only motion is the count-up the owners asked for
+       (README, 2026-09-20), and the number in the markup IS the final
+       value, so a blocked script still shows the real figure.
 
-       The tears above and below are the same #F8F8F6 as the fill, so the
-       torn edge belongs to THIS section — see the Happening Now block on
-       index.html, which is the pattern this follows.
-
-       .on-white re-points --green-on at --green-d (#00873A). That swap is
-       what makes the figure legible: the electric --green (#00C24E) is a
-       dark-ground colour and measures about 2:1 on white. Do not hardcode
+       The tear above is the cream of this band, so the torn edge belongs
+       to THIS section. Inside the skin, --green-on is kelly-as-type
+       (6.3:1 on cream — css/event-skin.css, section 2). Do not hardcode
        a green here; use the token and let the surface decide. -->
-  <span class="tear tear--down" style="--tear-fill:#F8F8F6"></span>
-  <section class="band on-white">
+  <span class="tear tear--down" style="--tear-fill:var(--sk-ground)"></span>
+  <section class="band sk-light">
     <div class="shell" style="text-align:center">
       <div data-reveal>
         <!-- The figure in the markup IS the final value, so a blocked or
@@ -164,7 +163,6 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
       </div>
     </div>
   </section>
-  <span class="tear tear--up" style="--tear-fill:#F8F8F6"></span>
   <!-- ── NEVER A DEAD END — came off 12/16/26 ─────────────── -->
   <!-- This pointed at 12 Bars of Christmas ("One to join now", with a
        ticket to its street picker). 12 Bars has wrapped, and Shamrock

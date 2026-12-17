@@ -1,0 +1,170 @@
+/* The logo stand-in face, Shrikhand (OFL 1.1). It loads from Google
+   Fonts for now — the one font on the site that is not self-hosted. Self-host
+   it in fonts/ (see css/fonts.css for why) or swap the lockup for the real
+   logo art before the Shamrock page goes live. An @import has to be the
+   first rule in the file, which is why it sits above the header. */
+@import url('https://fonts.googleapis.com/css2?family=Shrikhand&display=swap');
+
+/* ============================================================
+   EVENT SKINS — "one house, a poster for each event"
+   Brought over from the Shamrock "Day Party" prototype (12/9) onto the
+   live site (12/16), piece by piece. See README, "Event skins".
+
+   The house (css/bss.css) is Bar Scene Socials itself: seasonless, the
+   venue, near-black. A SKIN is one event's poster laid over it: the
+   event's colours, its type, its mark. It is switched on by
+   data-skin="<event>" on any element — <body> for a whole event page, or
+   one card (<a class="event" data-skin="shamrock">) anywhere else.
+
+   What a skin does NOT replace — the house keeps these on every page:
+     the header, menu and footer (js/bss.js), the photo hero, buttons
+     (.btn), tickets ([data-ticket]), stickers, the taped polaroids, the
+     torn edges (.tear), the reveal and the count-up.
+   A skin only re-points the house's own colour tokens inside its
+   surfaces (the same move .on-white makes in bss.css), so those house
+   pieces read correctly on the event's grounds without being rebuilt.
+
+   12 Bars' css/xmas-poster.css is the older one-off version of this idea
+   and can move onto these settings later.
+
+   ── RULES ───────────────────────────────────────────────────────
+   · Two event faces at most, and each has one job:
+       Lilita One  section headlines, district names, the big figure
+       Shrikhand   the event's lockup (the logo) and nothing else
+     Body copy, buttons, chips and labels stay in the house's Space
+     Grotesk. No event face below 22px.
+   · Lime and gold are FILLS on the light ground (1.8:1 as type). Type
+     on them is --sk-ink. Every reading pairing below is ≥4.5:1.
+   · No hard outlines and no offset "sticker" shadows on cards, photos or
+     buttons. Edges come from colour changes and the house's torn paper.
+   · Decoration (the clovers) lives in margins and corners, aria-hidden,
+     never under words or prices.
+   · Motion: ONE signature moment per skin (Shamrock: the lockup's
+     sway) on top of the house's reveal and count-up. The owners have
+     said motion was "too much" before. Reduced motion turns it off.
+   ============================================================ */
+
+/* Lilita One — self-hosted for 12 Bars already (OFL 1.1). Declared here
+   too so a page can load this file without xmas-poster.css; the same
+   URL, so the browser fetches it once. */
+@font-face{
+  font-family:'Lilita One'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('/fonts/lilita-one-400-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+  font-family:'Lilita One'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('/fonts/lilita-one-400-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ============================================================
+   1. SHAMROCK SHUFFLE — the settings
+   Colours sampled from the 2026 poster and the original Shuffle landing
+   page (prototype, 12/8). Contrast is measured, not estimated.
+   ============================================================ */
+[data-skin="shamrock"]{
+  --sk-ground:     #FFFDF2;   /* cream — the poster's white, warmed */
+  --sk-ground-2:   #E7F2DF;   /* the poster's mint stripe */
+  --sk-stripe:     #F1F7EB;   /* the second stripe tone */
+  --sk-ink:        #17301A;   /* 14.0:1 on cream, 12.3:1 on mint */
+  --sk-ink-2:      #2F542A;   /* body copy: 8.5 on cream, 7.5 on mint */
+  --sk-brand:      #3C8B3F;   /* kelly, as a FILL (white on it 4.2: display only) */
+  --sk-brand-text: #2E6B31;   /* kelly as type: 6.3 on cream, 5.6 on mint */
+  --sk-leaf:       #457637;   /* deep clover — the drawn shamrocks */
+  --sk-lime:       #A3CC55;   /* rules and fills, never type on light */
+  --sk-deep:       #00624B;   /* pub green, from the original landing page */
+  --sk-deep-2:     #004636;
+  --sk-deep-ink:   #FFF1CB;   /* type on pub green: 6.6:1 */
+  --sk-deep-hi:    #ADDE43;   /* lime headlines on pub green: 4.7:1 */
+  --sk-pop:        #FF863A;   /* flag orange — the one sharp accent */
+  --sk-display:    'Lilita One', 'Arial Rounded MT Bold', var(--display);
+  --sk-mark:       'Shrikhand', 'Cooper Black', Georgia, serif;
+}
+/* DISTRICTS — one colour each, like the 12 Bars lanyards. Owners' brief
+   (12/9): one orange, one golden, two greens. Which district gets which
+   is a placeholder until the lanyards are printed.
+     --pick       the district's fill       --pick-ink  type ON the fill
+     --pick-text  the colour as type on cream (all ≥5.0:1) */
+[data-skin="shamrock"] [data-pick="third"]  {--pick:#23873A; --pick-ink:#FFFFFF; --pick-text:#1E7433}  /* white 4.6, display only */
+[data-skin="shamrock"] [data-pick="brady"]  {--pick:#9BCF45; --pick-ink:#17301A; --pick-text:#4E7A17}  /* 7.7 */
+[data-skin="shamrock"] [data-pick="water"]  {--pick:#F47B2A; --pick-ink:#17301A; --pick-text:#B4500F}  /* 5.2 */
+[data-skin="shamrock"] [data-pick="walkers"]{--pick:#F2B62A; --pick-ink:#17301A; --pick-text:#8A6200}  /* 7.8 */
+
+/* ============================================================
+   2. SURFACES — the event's grounds, as house tokens
+   Each re-points the house's colour tokens the way .on-white does, so
+   house pieces inside (.btn, .lede, .small, .sticker, .tiny, .tear
+   fills, the count-up figure) take the event's colours with no rules of
+   their own. --green-on is the house's "green as type" token; here it
+   becomes kelly-as-type, so the charity figure needs no inline colour.
+   ============================================================ */
+body[data-skin]{background:var(--sk-ground)}
+.sk-light,.sk-mint,.sk-stripe{
+  --paper:var(--sk-ground); --paper-2:var(--sk-ground-2); --paper-3:var(--sk-ground-2);
+  --ink:var(--sk-ink); --ink-deep:var(--sk-ground);
+  --text:var(--sk-ink); --text-2:var(--sk-ink-2); --text-3:var(--sk-ink-2);
+  --rule:rgba(23,48,26,.16); --rule-hard:rgba(23,48,26,.72);
+  --orange-on:#B4500F; --green-on:var(--sk-brand-text);
+  /* the event's solid button on this ground (see .btn--sk) */
+  --sk-btn:var(--sk-deep); --sk-btn-ink:var(--sk-deep-ink); --sk-btn-hover:var(--sk-deep);
+  color:var(--text-2);
+}
+.sk-light{background:var(--sk-ground)}
+.sk-mint{background:var(--sk-ground-2)}
+.sk-stripe{background:repeating-linear-gradient(90deg,var(--sk-ground-2) 0 56px,var(--sk-stripe) 56px 112px)}
+.sk-deep{
+  --paper:var(--sk-deep); --paper-2:var(--sk-deep-2); --paper-3:var(--sk-deep-2);
+  --ink:var(--sk-deep-ink); --ink-deep:var(--sk-deep-2);
+  --text:var(--sk-deep-ink); --text-2:rgba(255,241,203,.86); --text-3:rgba(255,241,203,.76);
+  --rule:rgba(255,241,203,.2); --rule-hard:rgba(255,241,203,.7);
+  --on-accent:var(--sk-deep);
+  --sk-btn:var(--sk-deep-hi); --sk-btn-ink:var(--sk-ink); --sk-btn-hover:var(--sk-deep-hi);
+  background:var(--sk-deep); color:var(--text-2);
+}
+.sk-light,.sk-mint,.sk-stripe,.sk-deep{position:relative; isolation:isolate}
+/* The house glow and grain are tuned to lift type off near-black. On a
+   flat event ground they only muddy it — the same call .on-white makes. */
+.sk-light .fx,.sk-mint .fx,.sk-stripe .fx,.sk-deep .fx{--neon:none}
+.sk-light.grain::after,.sk-mint.grain::after,.sk-stripe.grain::after{display:none}
+
+/* House buttons on a light event ground: the hover fill is the ink, so
+   its type takes the ground (the .on-white move). */
+.sk-light .btn:hover,.sk-mint .btn:hover,.sk-stripe .btn:hover{color:var(--paper)}
+/* The event's solid button. The house's own .btn shape, metrics and
+   hover, filled in the event colour for its ground: pub green with cream
+   type on light (6.6:1), lime with near-black type on pub green (9.0:1).
+   Hover drains to the outline, as .btn--white does. */
+.btn--sk{background:var(--sk-btn); border-color:var(--sk-btn); color:var(--sk-btn-ink)}
+.btn--sk:hover{background:transparent; border-color:var(--sk-btn-hover); color:var(--sk-btn-hover)}
+/* A chip on a light event ground: the house's frosted-white fill vanishes
+   on cream, so it takes a tint of the ink instead. */
+.sk-light .sticker,.sk-mint .sticker,.sk-stripe .sticker{background:rgba(23,48,26,.08); color:var(--sk-brand-text)}
+.sk-deep .sticker{background:rgba(255,241,203,.12); color:var(--sk-deep-ink)}
+
+/* The taped polaroids stay the house's (a white print on the wall), but
+   their hard black drop is tuned for a near-black wall. On mint it reads
+   as a heavy outline, so it softens into the ground's own ink. */
+.sk-light .taped,.sk-mint .taped,.sk-stripe .taped{box-shadow:3px 5px 0 rgba(23,48,26,.2)}
+
+/* ============================================================
+   3. TYPE — Lilita One for the event's headlines
+   ============================================================ */
+.sk-h2,.sk-h3{font-family:var(--sk-display); font-weight:400; letter-spacing:.005em; margin:0; text-wrap:balance; color:var(--sk-ink)}
+.sk-h2{font-size:clamp(38px,4.6vw,64px); line-height:.98}
+.sk-h3{font-size:clamp(22px,2vw,28px); line-height:1.05}
+.sk-deep .sk-h2{color:var(--sk-deep-hi)}
+.sk-deep .sk-h3{color:var(--sk-deep-ink)}
+/* the label over a headline: the house's own small-caps voice, in the
+   event colour — not a third face */
+.sk-eyebrow{font:600 13px/1.2 var(--body); letter-spacing:.18em; text-transform:uppercase; color:var(--sk-brand-text); margin:0 0 14px}
+.sk-deep .sk-eyebrow{color:var(--sk-deep-hi)}
+.sk-head{display:grid; gap:4px; margin-bottom:clamp(28px,3.6vw,48px)}
+.sk-head .lede{margin-top:14px; max-width:44ch}
+.sk-head--center{justify-items:center; text-align:center}
+.sk-head--center .lede{margin-inline:auto}
+
+/* The charity figure: the house's .stat__n, set in the event face. Lilita
+   has a normal cap height, so Jomhuria's .373 leading would crush it. */
+body[data-skin="shamrock"] .stat__n{font-family:var(--sk-display); font-size:clamp(72px,11vw,160px); line-height:.92; letter-spacing:-.005em}
+body[data-skin="shamrock"] .stat__cap{color:var(--sk-ink)}
