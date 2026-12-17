@@ -29,7 +29,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
 <!-- SEO:begin — generated, see README "Search & sharing" -->
 <link rel="canonical" href="https://www.barscenesocials.com/happeningnow">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/favicon.svg?v=1797475872" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=1797478907" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#111110">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -39,36 +39,36 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
 <meta property="og:url" content="https://www.barscenesocials.com/happeningnow">
 <meta property="og:title" content="Happening Now — Milwaukee Events, November &amp; December 2026">
 <meta property="og:description" content="A very short answer to “is anything on in Milwaukee?” — what is worth leaving the house for this month, picked by the people who run the bar crawls.">
-<meta property="og:image" content="https://www.barscenesocials.com/images/og/default.jpg?v=1797475872">
+<meta property="og:image" content="https://www.barscenesocials.com/images/og/default.jpg?v=1797478907">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Happening Now — Milwaukee Events, November &amp; December 2026">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Happening Now — Milwaukee Events, November &amp; December 2026">
 <meta name="twitter:description" content="A very short answer to “is anything on in Milwaukee?” — what is worth leaving the house for this month, picked by the people who run the bar crawls.">
-<meta name="twitter:image" content="https://www.barscenesocials.com/images/og/default.jpg?v=1797475872">
+<meta name="twitter:image" content="https://www.barscenesocials.com/images/og/default.jpg?v=1797478907">
 <meta name="geo.region" content="US-WI">
 <meta name="geo.placename" content="Milwaukee">
 <!-- SEO:end -->
-<link rel="stylesheet" href="css/fonts.css?v=1797475872">
-<link rel="stylesheet" href="css/bss.css?v=1797475872">
+<link rel="stylesheet" href="css/fonts.css?v=1797478907">
+<link rel="stylesheet" href="css/bss.css?v=1797478907">
+<link rel="stylesheet" href="css/board.css?v=1797478907">
 </head>
 <body data-page="happening">
 <div id="chrome-header"></div>
 <main class="on-white">
-  <!-- ── MONTH SWITCHER + CALENDAR — one white sheet ─────── -->
-  <section class="band band--tight">
-    <div class="shell">
-      <div class="pagehead pagehead--slim">
-        <h1 class="d3 fx">Happening <em class="scr">now</em></h1>
-      </div>
-
-      <div class="sheet" data-reveal>
-        <!-- The month switcher. bss.js draws the month name, the arrows
-             and a tab per month in here, and the grid below follows it —
-             see monthSwitch() and MONTHS. -->
-        <div data-month-switch></div>
-        <div data-calendar></div>
+  <!-- ── THE CALENDAR ──────────────────────────────────────── -->
+  <!-- The events calendar (12/16/26, branch
+       calendar-board). js/board.js draws everything inside [data-board]
+       from the list in js/board-events.js — add events there, nowhere
+       else. The title note below is the page's h1 and is kept as it is;
+       the script moves it into the calendar's head. The homepage still
+       shows the old collage calendar (MONTHS in js/bss.js) for now. -->
+  <section class="band band--board">
+    <div class="shell shell--board">
+      <div data-board>
+        <div class="bd__title" data-board-title><h1>Happening <em>now</em></h1></div>
+        <noscript><p class="bd__noscript">The calendar needs JavaScript. Everything we post goes up on Instagram first: <a href="https://www.instagram.com/barscenesocials/">@barscenesocials</a>.</p></noscript>
       </div>
     </div>
   </section>
@@ -111,6 +111,8 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
      deployment, so there is no key to configure and nothing to build.
      It 404s harmlessly on localhost — data only appears once deployed. -->
 <script defer src="/_vercel/insights/script.js"></script>
-<script src="js/bss.js?v=1797475872"></script>
+<script src="js/bss.js?v=1797478907"></script>
+<script src="js/board-events.js?v=1797478907"></script>
+<script src="js/board.js?v=1797478907"></script>
 </body>
 </html>
