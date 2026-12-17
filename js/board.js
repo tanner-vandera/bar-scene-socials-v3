@@ -12,6 +12,10 @@
    · Filters by category, a list view, Today, and Full screen, which
      lets the calendar take over the whole window.
    · Addressable: #december-2026 opens a month, #2026-12-19 a day.
+   · Anything that ended before today is left off (the data keeps it).
+   · `marker` entries (holidays, school breaks) are a light tag on the
+     day or a pale band across a run — never a card.
+   · Outside links open in a new tab; our own pages open in place.
 
    Motion is a short slide between months and a fade in the day panel,
    both off under reduced motion. */
@@ -54,12 +58,22 @@
   }
 
   /* ── the events ─────────────────────────────────────────────── */
+  /* a square shows only the start time ("10pm", not "10pm–2am");
+     the day panel shows it whole */
+  function startTime(t) {
+    var a = String(t).split(/\s*[–&-]\s*/)[0], ap = String(t).match(/[ap]m/i);
+    return /[ap]m$/i.test(a) || !ap ? a : a + ap[0].toLowerCase();   /* "12–6pm" → "12pm" */
+  }
+  function rank(e) { return (e.marker ? 0 : 10) + (e.cat === 'ours' ? 0 : 5) + (e.priority || 2); }
   var EVENTS = DATA.events.filter(function (e) { return (REVIEW || !e.sample) && CATS[e.cat]; })
     .map(function (e) {
       var s = parse(e.date), en = e.end ? parse(e.end) : s;
       return Object.assign({}, e, { s: s, e: Math.max(s, en), run: en > s });
     })
-    .sort(function (a, b) { return a.s - b.s || (a.cat === 'ours' ? -1 : b.cat === 'ours' ? 1 : 0) || a.e - b.e; });
+    /* the past drops off by itself; the entry stays in the data */
+    .filter(function (e) { return e.e >= TODAY; })
+    .sort(function (a, b) { return a.s - b.s || rank(a) - rank(b) || a.e - b.e; });
+  function isExt(h) { return /^https?:\/\//.test(h || ''); }
 
   /* The months on the calendar: the first event's to the last's, always
      including this month, so it opens on today. */
@@ -156,6 +170,10 @@
         '</div>' +
         '<aside class="bd__day" aria-live="polite" aria-label="The day you picked"></aside>' +
       '</div>' +
+      ((DATA.also || []).length ? '<p class="bd__also">' + DATA.also.map(function (a) {
+        return '<span>' + esc(a.text) + (a.href ? ' <a href="' + esc(a.href) + '"' + (isExt(a.href) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(a.cta || 'More info') +
+          (isExt(a.href) ? '<span class="bd__sr"> (opens in a new tab)</span>' : '') + '</a>' : '') + '</span>';
+      }).join('') + '</p>' : '') +
     '</div>';
   if (title) host.querySelector('.bd__lead').appendChild(title);
 
@@ -187,7 +205,8 @@
     var y = curY(), m = curM(), d = kd(k), wd = dow(k);
     var evs = eventsOn(k);
     var runs = evs.filter(function (e) { return e.run; });
-    var singles = evs.filter(function (e) { return !e.run; });
+    var singles = evs.filter(function (e) { return !e.run && !e.marker; });
+    var marks = evs.filter(function (e) { return !e.run && e.marker; });
     var bars = '', nLanes = L.weeks[Math.floor((L.lead + d - 1) / 7)] || 0;
     for (var i = 0; i < nLanes; i++) {
       var r = runs.filter(function (e) { return L.lane[e.id] === i; })[0];
@@ -195,7 +214,7 @@
       var label = k === r.s || wd === 0 || d === 1;
       /* how many squares this stretch covers, so its label can run along it */
       var span = Math.min(km(r.e) !== m || ky(r.e) !== y ? 99 : kd(r.e), d + (6 - wd), dim(y, m)) - d + 1;
-      bars += '<span class="bar' + (k === r.s ? ' bar--s' : '') + (k === r.e ? ' bar--e' : '') + (r.e < TODAY ? ' is-past' : '') +
+      bars += '<span class="bar' + (r.marker ? ' bar--mark' : '') + (k === r.s ? ' bar--s' : '') + (k === r.e ? ' bar--e' : '') + (r.e < TODAY ? ' is-past' : '') +
         '" style="' + color(r) + '">' + (label ? '<span class="bar__n" style="--span:' + span + '">' + esc(r.name) + '</span>' : '') + '</span>';
     }
     var shown = singles.slice(0, 4), more = singles.length - shown.length;
@@ -204,16 +223,18 @@
     return '<button type="button" class="dd' + (k < TODAY ? ' is-past' : '') + (k === TODAY ? ' is-today' : '') +
       (k === sel ? ' is-sel' : '') + (evs.length ? ' has-ev' : '') +
       '" data-k="' + k + '" tabindex="' + (k === sel ? 0 : -1) + '" aria-pressed="' + (k === sel) + '" aria-label="' + esc(aria) + '">' +
-      '<span class="dd__n" aria-hidden="true">' + d + '</span>' +
+      '<span class="dd__top" aria-hidden="true"><span class="dd__n">' + d + '</span>' +
+        (marks.length ? '<span class="dd__mark">' + esc(marks.map(function (e) { return e.name; }).join(' · ')) + '</span>' : '') + '</span>' +
       (nLanes ? '<span class="dd__bars" aria-hidden="true">' + bars + '</span>' : '') +
       '<span class="dd__chips" aria-hidden="true" data-more="' + more + '">' +
         shown.map(function (e) {
           return '<span class="chip' + (e.cat === 'ours' ? ' chip--ours' : '') + (e.e < TODAY ? ' is-past' : '') + '" style="' + color(e) + '">' +
-            (e.time ? '<span class="chip__t">' + esc(e.time) + '</span>' : '') + '<span class="chip__n">' + esc(e.name) + '</span></span>';
+            (e.time ? '<span class="chip__t">' + esc(startTime(e.time)) + '</span>' : '') + '<span class="chip__n">' + esc(e.name) + '</span></span>';
         }).join('') +
         '<span class="dd__more"' + (more > 0 ? '' : ' hidden') + '>+' + more + ' more</span>' +
       '</span>' +
-      '<span class="dd__dots" aria-hidden="true">' + evs.slice(0, 4).map(function (e) { return '<i style="' + color(e) + '"></i>'; }).join('') + '</span>' +
+      '<span class="dd__dots" aria-hidden="true">' + evs.filter(function (e) { return !e.marker; }).slice(0, 4).map(function (e) { return '<i style="' + color(e) + '"></i>'; }).join('') +
+        (marks.length ? '<i class="is-mark"></i>' : '') + '</span>' +
     '</button>';
   }
 
@@ -265,10 +286,28 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 
   /* ── the day panel and the list ─────────────────────────────── */
+  var ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>';
+  var OUT = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h8v8M15 5 5.5 14.5"/></svg>';
+  function link(e, cls) {
+    if (!e.href) return '';
+    var ext = isExt(e.href);
+    return '<a class="' + cls + '" href="' + esc(e.href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+      esc(e.cta || (ext ? 'More info' : 'Details')) + (ext ? '<span class="bd__sr"> (opens in a new tab)</span>' + OUT : ARROW) + '</a>';
+  }
+  /* a date to note: one slim line, not a card */
+  function mark(e) {
+    var when = e.run ? short(e.s) + ' – ' + short(e.e) : '';
+    return '<div class="mk">' +
+      '<p class="mk__n"><span class="mk__k">' + esc(CATS[e.cat].label) + '</span>' + esc(e.name) + '</p>' +
+      (when || e.note ? '<p class="mk__d">' + [when, e.note].filter(Boolean).map(esc).join(' · ') + '</p>' : '') +
+      link(e, 'mk__go') +
+    '</div>';
+  }
   function card(e) {
+    if (e.marker) return mark(e);
     var c = CATS[e.cat], past = e.e < TODAY;
     var when = e.run ? short(e.s) + ' – ' + short(e.e) : '';
-    var meta = [when, e.time, e.where].filter(Boolean).map(esc).join('<span aria-hidden="true"> · </span>');
+    var meta = [when, e.time, e.where, e.price, e.age].filter(Boolean).map(esc).join('<span aria-hidden="true"> · </span>');
     return '<article class="ev' + (e.cat === 'ours' ? ' ev--ours' : '') + (past ? ' is-past' : '') + '" style="' + color(e) + '">' +
       (e.img ? '<div class="ev__ph"><img src="/images/' + esc(e.img) + '" alt="" loading="lazy" decoding="async"></div>' : '') +
       '<div class="ev__body">' +
@@ -278,14 +317,14 @@
         '<h3 class="ev__name">' + esc(e.name) + '</h3>' +
         (meta ? '<p class="ev__meta">' + meta + '</p>' : '') +
         (e.note ? '<p class="ev__note">' + esc(e.note) + '</p>' : '') +
-        (e.href ? '<a class="ev__go" href="' + esc(e.href) + '">' + esc(e.cta || 'Details') + '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>' : '') +
+        link(e, 'ev__go') +
       '</div>' +
     '</article>';
   }
 
   function nextUp(from) {
     var hit = null;
-    EVENTS.forEach(function (e) { if (on[e.cat] && e.e >= from && (!hit || Math.max(e.s, from) < Math.max(hit.s, from))) hit = e; });
+    EVENTS.forEach(function (e) { if (on[e.cat] && !e.marker && e.e >= from && (!hit || Math.max(e.s, from) < Math.max(hit.s, from))) hit = e; });
     return hit;
   }
 

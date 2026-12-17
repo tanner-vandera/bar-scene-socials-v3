@@ -540,9 +540,37 @@ always including the current month; it opens on today.
 folds what does not fit into "+N more" (trying one-line chips first). The
 calendar is one screen tall on desktops (never under 800px).
 
-**Sample events.** Entries marked `sample: true` are stand-ins that show ONLY
-in review (localhost, or `?review` on a deployed page), tagged "Sample". They
-are never shown to visitors — replace them with real events.
+**The events (loaded 2026-12-17)** come from the researched import list
+(Dec 18, 2026 → Nov 2027): New Year's Eve parties, Fiserv Forum and Landmark
+Credit Union Live shows, Marquette home games, Foo Fighters, Summerfest, school
+breaks and holidays. Categories: Ours · Live music · Game day · Nights out
+(parties, comedy, shows) · Festivals · Dates to know. Times the source had not
+published are left blank, never guessed. The Shamrock ticket drop (Jan 3) has
+no release time yet: add `time` to it in `js/board-events.js` once it's set.
+
+**Past events hide themselves.** Anything that ended before today is left off
+the calendar; its entry stays in the file as the archive.
+
+**Dates to know** (`marker: true`) — holidays and school breaks — are a grey
+label beside the day number, or a pale hatched band across a run, and a slim
+dashed line in the day panel. Never a card.
+
+**Links.** Our own pages open in place; outside addresses (tickets, venue
+pages) open in a new tab, with `rel="noopener"`. Buttons default to "More
+info" for outside links. `also` in the data file is the line under the
+calendar for things too regular to list (Bucks home games).
+
+**Priority** (1 feature · 2 list · 3 optional) orders a day's events; all are
+shown. **Monthly update:** add entries to `js/board-events.js`. Sources to
+check each month: fiservforum.com/events, landmarkculive.com/shows,
+gomarquette.com (men's basketball), marquette.edu/national-marquette-day,
+summerfest.com, milwaukeeworldfestival.com (PrideFest, Polish Fest, Festa,
+Irish Fest dates), the Marquette and UWM academic calendars, and Milwaukee
+Magazine / Urban Milwaukee for NYE, Valentine's and St. Patrick's roundups.
+
+**Sample events.** Entries marked `sample: true` show ONLY in review
+(localhost, or `?review` on a deployed page), tagged "Sample". There are none
+now.
 
 **Not yet.** The homepage still reads `MONTHS` in `js/bss.js`; moving it onto
 `js/board-events.js` is a follow-up, and until then a real event must be added
