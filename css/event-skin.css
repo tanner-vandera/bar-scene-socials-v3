@@ -389,7 +389,11 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
 /* block + absolute marker, not a grid: an inline placeholder tag inside
    an item would otherwise become a third grid cell and wrap under it */
 .sk-kit li{position:relative; padding-left:26px}
-.sk-kit li::before{content:""; position:absolute; left:4px; top:9px; width:7px; height:7px; border-radius:50%; background:var(--sk-brand)}
+/* the bullet is the shamrock, small (section 10) */
+.sk-kit li::before{
+  content:""; position:absolute; left:0; top:4px; width:16px; height:16px; background:var(--sk-brand);
+  -webkit-mask:var(--sk-glyph) center/contain no-repeat; mask:var(--sk-glyph) center/contain no-repeat;
+}
 
 /* ============================================================
    9. FAQ — quiet cream rows on the striped band, no outlines
@@ -405,3 +409,30 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
 .sk-faq details > div p{margin:0}
 .sk-faq a{color:var(--sk-brand-text)}
 @media (prefers-reduced-motion:reduce){ .sk-faq summary::after{transition:none} }
+
+/* ============================================================
+   10. THE SHAMROCKS — a few, in the margins
+   The redrawn clover (--sk-glyph, bin-shamrock.py), scattered with
+   restraint: corners and side margins only, aria-hidden, never under
+   words, prices or photos, and never moving. Two or three per band at
+   most, on the bands that are mostly empty space; none in the hero (the
+   lockup already carries one) and none on the cards.
+     <span class="sk-scatter" aria-hidden="true">
+       <i style="--x:4%; --y:12%; --s:64px; --r:-16deg"></i> …
+     </span>
+   --x/--y place it, --s sizes it, --r turns it. .l is lime, .k kelly,
+   the default is deep clover; --a sets an opacity (the dark band runs
+   them faint). .wide shows only where there is margin to hold it.
+   ============================================================ */
+:is(.sk-light,.sk-mint,.sk-stripe,.sk-deep) > .shell{position:relative; z-index:1}
+.sk-scatter{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+.sk-scatter i{
+  position:absolute; left:var(--x); top:var(--y); width:var(--s); height:var(--s); rotate:var(--r,0deg);
+  background:var(--c,var(--sk-leaf)); opacity:var(--a,1);
+  -webkit-mask:var(--sk-glyph) center/contain no-repeat; mask:var(--sk-glyph) center/contain no-repeat;
+}
+.sk-scatter i.l{--c:var(--sk-lime)}
+.sk-scatter i.k{--c:var(--sk-brand)}
+.sk-deep .sk-scatter i{--c:var(--sk-deep-hi); --a:.14}
+.sk-scatter .wide{display:none}
+@media (min-width:1100px){ .sk-scatter .wide{display:block} }
