@@ -503,12 +503,55 @@ literal in the markup. `TIX_DATE` was 12/12/26 from 11/2/26 and is 3/6/27 (the
 next crawl, Shamrock) since 12/16/26; in practice it only prints on the drawer
 ticket now. The Haunted page's tickets carry their own `data-date="10/31/26"`.
 
-## The calendar
+## The calendar (2026-12)
+
+Happening Now has a new events calendar (branch `calendar-board`); the
+homepage still shows the older collage calendar described in the next section.
+
+**Where things live.**
+- `js/board-events.js` — the list of events. **Add, change or remove events
+  here and nowhere else.** Each event has a `date` (YYYY-MM-DD), an optional
+  `end` for runs of several days, `time`, `name`, `where`, a category (`cat`),
+  and optionally `href`/`cta` (the button), `img` (a photo from /images, shown
+  in the day panel) and `note`. The six categories and their colours are at
+  the top of the same file.
+- `js/board.js` — draws the calendar. `css/board.css` — how it looks.
+
+**What a visitor gets.** A month grid with each event as a small chip on its
+day (a coloured edge per category; our own events in solid orange) and runs of
+days as one bar across them. Picking a day lists all its events in the panel
+beside the grid (below it on tablets and phones). Category filters (the first
+click shows just that kind), a Month/List switch, Today, back/forward arrows,
+and Full screen, which lets the calendar take the whole window (Esc or the
+browser's Back closes it). Arrow keys move day to day; PageUp/PageDown change
+month. On phones the grid shows a dot per event and swiping the day's events
+sideways walks day by day.
+
+**Months on the calendar** run from the first event's month to the last's,
+always including the current month; it opens on today.
+
+**Links.** `/happeningnow#march-2027` opens a month; `#2026-12-19` opens a day.
+
+**Squares never overflow.** After drawing, `fit()` measures each square and
+folds what does not fit into "+N more" (trying one-line chips first). The
+calendar is one screen tall on desktops (never under 800px).
+
+**Sample events.** Entries marked `sample: true` are stand-ins that show ONLY
+in review (localhost, or `?review` on a deployed page), tagged "Sample". They
+are never shown to visitors — replace them with real events.
+
+**Not yet.** The homepage still reads `MONTHS` in `js/bss.js`; moving it onto
+`js/board-events.js` is a follow-up, and until then a real event must be added
+to both. The layout ideas (month list, filters, runs as bars, arrow keys, dots
+on phones, `#month` links) came from the 2026 "Last Call" prototype
+(`~/bar-scene-socials`, branch `prototype/new-visual-direction`).
+
+## The calendar (homepage)
 
 `MONTHS` at the top of `js/bss.js` is the single definition of the calendar —
-October, November and December 2026 as of 2026-10-21. Both the homepage section
-and Happening Now render from it through `[data-calendar]`, so they cannot
-drift apart. A month names only its year and month (`{ y: 2026, m: 11 }`); the
+October, November and December 2026 as of 2026-10-21. Since 2026-12 only the
+homepage renders from it (`[data-calendar]`); Happening Now uses the new
+calendar above. A month names only its year and month (`{ y: 2026, m: 11 }`); the
 blank squares before the 1st and the day count are worked out from the date, so
 adding a month cannot mis-count the grid.
 
