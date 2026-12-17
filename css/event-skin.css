@@ -638,3 +638,40 @@ html.sk-reviewing .sk-review-only{display:block !important; outline:2px dashed r
   to{opacity:0; scale:1; rotate:220deg;
      translate:calc(cos(var(--a)) * clamp(170px,32vw,440px)) calc(sin(var(--a)) * clamp(110px,12vw,170px))}
 }
+
+/* ============================================================
+   13. THE PHOTO BAND — one section with a photograph for its ground
+   The house's .band--shot (bss.css, "SECTION PHOTOGRAPHY"), wearing
+   .sk-deep for its type colours, under a pub-green plate in place of
+   the house's near-black one: the picture stays green-lit, the plate
+   is darkest where the type sits. Pub green shows if the picture fails.
+   clip, not the house's hidden: hidden would make the band a scroll
+   container and stall any scroll-linked motion inside it.
+   ============================================================ */
+.sk-shot{overflow:clip; padding:clamp(110px,13vw,200px) 0}
+/* A GREEN DUOTONE. The picture keeps only its light and dark
+   (luminosity blend) over the pub-green ground, so it prints in the
+   event's own green — a crowd you can read as a crowd, that still sits
+   back behind a 160px figure. A colour photograph here put faces in
+   competition with the number. */
+.sk-shot > .band__bg{background:var(--sk-deep)}
+/* MEASURED, not by eye (12/16, the band rebuilt in a canvas with the
+   same blend, filter and plate, every pixel behind each line sampled):
+   the 13px lime label 4.7:1 at its worst pixel against 4.5, the figure
+   3.3:1 against 3.0, the caption 7:1. The first pass, with the picture
+   at full brightness, put the figure at 1.1:1 over the brightest faces
+   — keep the brightness down if the picture changes, and re-measure. */
+.sk-shot > .band__bg img{object-position:50% 38%; mix-blend-mode:luminosity; filter:contrast(1.05) brightness(.68)}
+/* the plate: darkest behind the type, lighter toward the edges */
+.sk-shot > .band__bg::after{
+  background:
+    radial-gradient(75% 70% at 50% 50%, rgba(0,34,26,.8) 0%, rgba(0,34,26,.5) 70%, rgba(0,34,26,.25) 100%),
+    linear-gradient(180deg, rgba(0,40,31,.45), rgba(0,40,31,0) 40%, rgba(0,40,31,.5));
+}
+/* the figure reads --green-on (inline, per the note in the markup):
+   here that token is the lime, 4.7:1 on bare pub green and far more on
+   the plate */
+.sk-shot{--green-on:var(--sk-deep-hi)}
+body[data-skin] .sk-shot .stat__cap{color:var(--sk-deep-ink)}
+/* the burst over a photograph: lime, orange and cream (kelly would sink) */
+.sk-shot .sk-burst i:nth-child(3n){--c:var(--sk-deep-ink)}
