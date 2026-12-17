@@ -341,7 +341,13 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
       <i class="wide" style="--x:85%; --y:70%; --s:40px; --r:-8deg"></i>
     </span>
     <div class="shell" data-reveal>
-      <h2 class="sk-h2">So, are we shuffling?</h2>
+      <!-- The closing line in the lockup's voice (css/event-skin.css,
+           section 4): the page opens and closes on the event's mark, and
+           "shuffling?" sways like "Shuffle!" does in the hero. -->
+      <h2 class="sk-lockup sk-lockup--line sk-closing" aria-label="So, are we shuffling?">
+        <span class="sk-lockup__row" aria-hidden="true">So, are we</span>
+        <span class="sk-lockup__row sk-wave" aria-hidden="true">shuffling?</span>
+      </h2>
       <p style="margin:clamp(24px,3vw,36px) 0 0" data-when="save"><a class="btn btn--sk" href="https://www.instagram.com/barscenesocials/" target="_blank" rel="noopener noreferrer">Follow for the drop</a></p>
       <p style="margin:clamp(24px,3vw,36px) 0 0" data-when="onsale selling"><a class="btn btn--sk" href="#districts">Get tickets</a></p>
       <p style="margin:clamp(24px,3vw,36px) 0 0" data-when="dayof recap"><a class="btn btn--sk" href="#photos">See the photos</a></p>

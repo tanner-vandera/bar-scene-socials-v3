@@ -30,7 +30,8 @@
    ── RULES ───────────────────────────────────────────────────────
    · Two event faces at most, and each has one job:
        Lilita One  section headlines, district names, the big figure
-       Shrikhand   the event's lockup (the logo) and nothing else
+       Shrikhand   the event's lockup (the logo), and the page's closing
+                   line in the same build — nothing else
      Body copy, buttons, chips and labels stay in the house's Space
      Grotesk. No event face below 22px.
    · Lime and gold are FILLS on the light ground (1.8:1 as type). Type
@@ -84,9 +85,12 @@
   --sk-mark-line:  #8CC63F;   /* ...a lime keyline inside the outline... */
   --sk-mark-edge:  #1E5A25;   /* ...a dark outline... */
   --sk-mark-drop:  #0F3416;   /* ...and a drop under it */
-  --sk-mark-glyph: #46A045;   /* the shamrock standing in for the "o": a step
-                                brighter than kelly, or at card size over a
-                                green crowd photo it read as a gap ("Shamr ck") */
+  /* the shamrock standing in for the "o". Lit, not flat: a bright spring
+     green falling to kelly, so it reads as the brightest thing in the
+     lockup rather than a hole in it (12/16 review: "increase the
+     brightness on the green shamrock"). At card size over the green
+     crowd photo a flat kelly read as a gap ("Shamr ck"). */
+  --sk-mark-glyph: linear-gradient(155deg, #B5F06A 0%, #6BD24A 38%, #34A847 100%);
   /* THE SHAMROCK, redrawn 12/16 from the prototype's. Three heart leaves
      that stop just short of each other, each with a hairline crease, a
      small knot where they meet and a stem with a slight curl. The leaves
@@ -209,7 +213,10 @@ body[data-skin="shamrock"] .stat__cap{color:var(--sk-ink)}
   --o:.042em;
   display:inline-grid; justify-items:center; margin:0;
   font:400 1em/.84 var(--sk-mark); letter-spacing:-.01em; text-transform:none;
-  color:var(--sk-mark-fill); transform:rotate(-5deg);
+  /* the tilt is the individual rotate property, not transform, so a
+     house hover that sets transform (the event cards' lift) adds to it
+     instead of wiping it flat */
+  color:var(--sk-mark-fill); rotate:-5deg;
   -webkit-text-stroke:.07em var(--sk-mark-line); paint-order:stroke fill;
   text-shadow:
     var(--o) 0 0 var(--sk-mark-edge), calc(-1*var(--o)) 0 0 var(--sk-mark-edge),
@@ -239,15 +246,30 @@ body[data-skin="shamrock"] .stat__cap{color:var(--sk-ink)}
 }
 /* the real letter: there for the text, never seen */
 .sk-o > b{display:inline-block; width:0; overflow:hidden; color:transparent; text-shadow:none; -webkit-text-stroke:0}
-/* one line, for a closing headline in the mark's voice */
-.sk-lockup--line{transform:rotate(-3deg); line-height:1}
+/* a closing headline in the mark's voice (shamrockshuffle.html, "So, are
+   we shuffling?") — the lockup's build without the clover */
+.sk-lockup--line{rotate:-3deg}
+.sk-closing{font-size:clamp(46px,7.6vw,112px); margin:0 0 .2em}
 
 /* In the photo hero the house hero and its scrim stay; the lockup takes
    the place of the house's neon headline. */
 .hero__inner .sk-lockup{font-size:clamp(56px,10.4vw,150px); margin:.12em 0 .2em}
+/* The clover turns once when the hero first appears, and again under the
+   pointer. Keyed to the font gate lifting (bss.css .fonts-pending), so it
+   plays when the lockup is actually on screen, not behind the gate. */
+@media (prefers-reduced-motion:no-preference){
+  /* fill "backwards" only: once it lands the animation lets go, so the
+     hover below (a transition on the same property) is free to act */
+  html:not(.fonts-pending) .hero__inner .sk-o{animation:skFlip .95s cubic-bezier(.3,1.5,.55,1) .35s backwards}
+  .hero__inner .sk-o{transition:rotate .8s cubic-bezier(.3,1.35,.5,1)}
+  @media (hover:hover){ .hero__inner .sk-lockup:hover .sk-o{rotate:360deg} }
+}
+@keyframes skFlip{0%{rotate:-200deg; scale:.4} 60%{scale:1.12} 100%{rotate:0deg; scale:1}}
 /* On event cards, anywhere on the site: replaces the house display title
    over the photo. The card's dark halo (.event__title .ink) is not needed
-   — the lockup carries its own outline. */
+   — the lockup carries its own outline. Hover is the house's (bss.css,
+   .event:hover): the picture pushes in, the title lifts 3px, keeping its
+   tilt — the same as the Haunted and 12 Bars cards. */
 .event__title.sk-lockup{
   font-family:var(--sk-mark); font-size:clamp(30px,12.4cqw,74px);
   padding:0 .3em; text-transform:none; line-height:.84; letter-spacing:-.01em;
@@ -255,7 +277,8 @@ body[data-skin="shamrock"] .stat__cap{color:var(--sk-ink)}
 
 /* THE SIGNATURE MOTION: "Shuffle!" sways, letter by letter, slowly.
    js/event-skin.js splits the word into letters; without it the word
-   simply stands still. Hero only — never on the cards. */
+   simply stands still. The hero's "Shuffle!" and the closing line's
+   "shuffling?" — never on the cards. */
 .sk-wave > span{display:inline-block}
 @media (prefers-reduced-motion:no-preference){
   .sk-wave > span{animation:skWave 4.2s cubic-bezier(.37,0,.63,1) infinite; animation-delay:calc(var(--i) * .12s)}
