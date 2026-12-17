@@ -168,10 +168,13 @@ Two traps already hit, do not undo them:
    page on its own cannot resolve a cross-document `@id`.
 2. **Shamrock carries a date-only `startDate` and NO `offers`.** Its running
    time is not announced and it is not on sale; a guessed time or a fake
-   `InStock` offer is worse than an absent one. **12 Bars of Christmas now has
-   times** (12–5pm, last year's, placeholder until confirmed) **and gets
-   `offers` automatically** once all three `XMAS_TIX` links in `bin-seo.py` are
-   filled — see "12 Bars of Christmas" below.
+   `InStock` offer is worse than an absent one. **12 Bars of Christmas has
+   times** (12–5pm, last year's finish, placeholder until confirmed). It
+   carried one `Offer` per street from 11/2/26 until the crawl; **since
+   12/16/26 it carries NO `offers`** — the `offers=xmas_offers()` argument
+   was taken off its `event(...)` call in `bin-seo.py`, the same as Haunted's
+   after 10/31. Put it back when next year's street links are live — see
+   "12 Bars of Christmas" below.
 
 **Timezones are hand-checked, not guessed.** `2026-10-31T15:00:00-05:00` is CDT
 because US DST ends Sun 11/01/2026 — the day AFTER the crawl. 12/12/26 and
@@ -481,8 +484,9 @@ images never load in an offscreen iframe, so anything auditing cards must force
 All dates are **MM/DD/YY** — including the ticket stubs. `MONTHS` in `js/bss.js`
 and `TIX_DATE` (the date a ticket prints on its stubs when the markup gives no
 `data-date`) are the two places a date is defined in code; everything else is
-literal in the markup. `TIX_DATE` is 12/12/26 from 11/2/26, so the Haunted page's
-four tickets carry their own `data-date="10/31/26"`.
+literal in the markup. `TIX_DATE` was 12/12/26 from 11/2/26 and is 3/6/27 (the
+next crawl, Shamrock) since 12/16/26; in practice it only prints on the drawer
+ticket now. The Haunted page's tickets carry their own `data-date="10/31/26"`.
 
 ## The calendar
 
@@ -613,7 +617,7 @@ marked `PLACEHOLDER` in a comment next to it:
 
 | what | value shown | where it lives |
 | --- | --- | --- |
-| finish time | 5pm (12pm start is confirmed) | hero + closing on `12barsofchristmas.html` and `index.html`, `tickets.html`, Happening Now listing, footer + calendar in `bss.js`, `endDate` in `bin-seo.py` |
+| finish time | 5pm (12pm start is confirmed) | hero + closing on `12barsofchristmas.html` and `index.html`, the 12 Bars search description and `endDate` in `bin-seo.py`. (Until 12/16/26 also `tickets.html`, the Happening Now listing and the footer, which no longer show it.) |
 
 The pickup bars, pickup window, bar lists and Toys for Tots logo were
 placeholders until 11/2 and are now real. The logo is
@@ -627,7 +631,10 @@ December 12th is confusing when both are numerals, so the year is words and the
 date stays MM/DD/YY like the rest of the site. Keep it that way in new copy.
 
 **Three streets means three checkouts.** TicketSignup has one event per street,
-so there is no single ticket link any more:
+so there is no single ticket link any more. (This is how it worked 11/2–12/16/26,
+while 12 Bars was on sale. Since the wrap the street picker and every link to
+`#streets` are gone — see "12 Bars is a wrap" below — but this is the setup to
+restore next December.)
 
 - Every "Get tickets" for 12 Bars — the hero, the closing, the header button,
   the drawer ticket, Shamrock's "one to join now", the Happening Now row — goes
@@ -649,10 +656,11 @@ so there is no single ticket link any more:
 | Water Street | `https://www.ticketsignup.io/TicketEvent/12BarsOfChristmasWaterSt` |
 | MLK & Third | `https://www.ticketsignup.io/TicketEvent/12BarsOfChristmasThirdSt` |
 
-They are on every `[data-street]` link (three on each of `12barsofchristmas.html`,
-`index.html`, `tickets.html`) and in `XMAS_TIX` in `bin-seo.py`, which now writes
-one `Offer` per street into the Event markup: $15.63 general admission, no
-`validThrough` (it runs to the event). The team-of-four ticket is on the pages
+Until 12/16/26 they were on every `[data-street]` link (three on each of
+`12barsofchristmas.html`, `index.html`, `tickets.html`); since the wrap they
+are only in `XMAS_TIX` in `bin-seo.py` (and git history). While on sale,
+`xmas_offers()` wrote one `Offer` per street into the Event markup: $15.63
+general admission, no `validThrough` (it runs to the event). The team-of-four ticket was on the pages
 but not in the markup, so Google's "from" price is the single ticket. Ask
 Google to re-crawl `/12barsofchristmas` in Search Console after a price change.
 
@@ -679,11 +687,52 @@ price change (or next year's early bird) knows where to look:
 `grep -rn '15\.63\|52\.67\|On sale now\|Fees included' *.html js/bss.js bin-seo.py`
 finds all of it.
 
+**12 Bars is a wrap, done 12/16/26.** The crawl was Saturday 12/12/26. It
+follows the Haunted wrap of 11/2/26 (below), with one difference: Haunted
+handed the site to an event that was ON SALE, and this one hands it to
+Shamrock, which is NOT on sale yet. So nothing on the site sells anything,
+and every "Get tickets" that pointed at `/12barsofchristmas#streets` now
+goes somewhere else. What moved:
+
+1. **12 Bars page and homepage hero** (kept identical): "Join us next
+   year!" in place of the date, hero ticket off, "That's a wrap" sticker
+   (`sticker--ghost-paper`). The street picker (`#streets`, the three
+   stubs with prices, pickup bars and bar lists) is off both pages; the
+   12 Bars page's red "The day of" band is off; the closing tickets are
+   off. The homepage closing now has a "Next up: Shamrock Shuffle" button.
+2. **"Up next"** at the foot of the 12 Bars and Haunted pages, a verbatim
+   pair: the Shamrock card alone, no ticket, because nothing is on sale.
+   The Shamrock page's own foot pitch (which sold 12 Bars) is off.
+3. **Event cards** (homepage, About): Shamrock first ("Save the date",
+   the big card on the homepage), then 12 Bars and Haunted, both locked
+   with "That's a wrap". **Tickets page**: the 12 Bars block stays on top
+   with "That's a wrap", a past-tense lede and a "nothing on sale" line;
+   its street stubs are off. **Happening Now**: the 12 Bars row came off
+   and, with nothing left, so did the list band.
+4. `bss.js`: `TIX` → `/tickets`, `TIX_SUB` "All tickets", `TIX_DATE`
+   3/6/27; the nav reads Shamrock, 12 Bars, Haunted; the Dec 12 calendar
+   chip reads "That's a wrap" (no `chipGo`); the footer When/Where is
+   Shamrock's. **404**: "Get tickets" → `/tickets`.
+5. `bin-seo.py`: no `offers` on the 12 Bars Event (`XMAS_TIX`,
+   `XMAS_PRICE` and `xmas_offers()` stay for next year); past-tense
+   descriptions for the homepage, 12 Bars and tickets; the tickets title
+   names no event. `sitemap.xml`: 12 Bars drops to 0.6, like Haunted did.
+   Ask Google to re-crawl `/12barsofchristmas` and `/tickets`.
+
+Untouched on purpose: the lanyard specials page (unlisted, still says
+"today"), the "Your ticket includes" block, the Toys for Tots figure,
+the partners carousel and the street-picker CSS (`.stubs--streets`,
+`#streets`), which next December's stubs will need. The removed markup is
+in the commit before this one. When Shamrock goes on sale, the "Up next"
+pair goes back to "One to join now" with a ticket, and `TIX` points at it.
+
 **The homepage** sections 01–05 are the 12 Bars page's own, verbatim: hero,
 the red "Ugly sweaters for a good cause" band with last year's two prints,
-"Your ticket includes", the street picker and the $22,000+ figure (which the
-owners asked to look like the Shamrock one). The event row leads with 12 Bars;
-Haunted moved to the small slot, locked, with a "That's a wrap" sticker. The
+"Your ticket includes", the street picker (until 12/16/26) and the $22,000+
+figure (which the owners asked to look like the Shamrock one). The event row
+led with 12 Bars from 11/2/26, with Haunted in the small slot, locked, "That's
+a wrap"; since 12/16/26 it leads with Shamrock ("Save the date", locked, because
+nothing is on sale) and 12 Bars sits above Haunted in the small slot. The
 **Event partners** carousel is back (11/22) with the 12 Bars partners, on the
 homepage, the 12 Bars page and the lanyard specials page. All three draw from
 ONE list, `XMAS_PARTNERS` near the top of `js/bss.js`: Miller Lite, Coors
@@ -713,14 +762,16 @@ tiers and the Event `offers` in `bin-seo.py` are all gone (git history has them
 for next year). The hero's "On sale" sticker is the same "That's a wrap" the
 Haunted cards carry elsewhere. Best solo's prize is "Gift cards & merch", with
 `images/stickers/sticker-gift-card.svg`. The orange "Halloween day" band
-(check-in, rules) is gone, and the page now ends on Shamrock's "One to join now"
-12 Bars pitch, copied verbatim — change the two together. The header's "Get
-tickets" is the site-wide 12 Bars one and stays. Everywhere else
+(check-in, rules) is gone. The page ended on Shamrock's "One to join now"
+12 Bars pitch until 12/16/26; it now ends on the "Up next" Shamrock card,
+a verbatim pair with the foot of `12barsofchristmas.html` — change the two
+together. The header's "Get tickets" is the site-wide one and stays. Everywhere else
 it reads as wrapped: last in the nav, "That's a wrap" on its cards and its
 calendar square, off the Happening Now list.
 
-**The calendar.** Dec 12 reads "3 streets · 12pm" / "On sale now" (it said
-"Early bird till 11/15" until general admission opened on 11/16).
+**The calendar.** Dec 12 reads "3 streets · 12pm" / "That's a wrap" since
+12/16/26 (it said "Early bird till 11/15" until general admission opened on
+11/16, then a bright green "On sale now" until the wrap).
 November (the month the homepage opens on until Dec 1) carries a sky-blue
 "12 Bars early bird · $11 · three streets" strip from 11/3 to 11/15, and a pink
 "12 Bars GA · Full price from today" sticker on 11/16 — strips and stickers,
@@ -735,6 +786,10 @@ Google's event results take a single location. **New share card**:
 `images/og/12barsofchristmas.jpg`, rendered from `_og-12bars.html` (local-only and git-ignored, like `_og-card.html`); the homepage
 and tickets page use it too while 12 Bars is the headline (the default card is a
 Halloween frame). `sitemap.xml` moves 12 Bars to priority 1.0 and Haunted to 0.6.
+Since the wrap (12/16/26) 12 Bars is at 0.6 too. The share card was left as it
+is: it says only "Saturday 12/12/26 · Three streets · Toys for Tots" — no price,
+no "on sale" — the same reasoning as the Haunted card, which kept its date
+after 10/31.
 
 **Brand note.** Last year's poster is the "legacy Swarmm-Events" look the brand
 guide says to move away from (3D clip-art Santa, bubble lettering). It was used
@@ -917,9 +972,14 @@ links to. It was "What's worth leaving for".
 
 ## Still open
 
-- **12 Bars, from the owners:** this year's finish time (5pm is last year's).
-  (The general admission and team-of-four prices came in 11/16 — see "12 Bars
-  of Christmas".)
+- **12 Bars, from the owners:** this year's finish time (5pm is last year's,
+  still on the wrapped page), and the Toys for Tots total including 2026 (the
+  site still says "$22,000+ since 2013"). (The general admission and
+  team-of-four prices came in 11/16 — see "12 Bars of Christmas".)
+- **Nothing on sale, 12/16/26 until Shamrock opens.** The header "Get tickets"
+  and the drawer ticket (stamped 3/6/27) go to `/tickets`, which says nothing
+  is on sale. Whether to relabel or hide them until Shamrock sells is open.
+  So is the lanyard specials page, which still says "Today's specials".
 - **On the owners' own TicketSignup pages** (not ours to fix, worth telling
   them): the Water Street page says "Saturday, December 13th" — the event is
   the 12th; the Brady Street page says "raised over $20,000" where the other

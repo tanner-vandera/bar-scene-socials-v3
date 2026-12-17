@@ -7,13 +7,13 @@
 | `haunted-bar-hop-hero.jpg` | **The official Haunted picture.** Homepage hero, Haunted page hero, and every Haunted event card (homepage, about, Christmas and Shamrock pitch cards). Three crawlers in Spider-Man suits. Portrait 2:3 — see the crop note below. |
 | `haunted-bar-hop-polaroid-1/2/3.jpg` | The three taped prints, on BOTH the homepage and the Haunted page. Those two rows are deliberately identical — change one, change the other. |
 | `haunted-bar-hop-crowd.jpg` | Both `.band--shot` backgrounds (homepage "Next up", Haunted "What you get") AND the square taped print on the tickets page, captioned "The floor". |
-| `12bars-of-christmas-hero-2.jpg` | **The official 12 Bars picture (11/22/26).** Christmas hero (homepage + 12 Bars page), every Christmas event card (homepage, about, Haunted and Shamrock pitch cards, the Happening Now calendar), and the 12 Bars share card. Cropped from the owners' IMG_9023 (portrait 1365x2048) to 1365x1200, faces centred; the crop also trims the photographer's and "12BOC" watermarks off the bottom. |
+| `12bars-of-christmas-hero-2.jpg` | **The official 12 Bars picture (11/22/26).** Christmas hero (homepage + 12 Bars page), every Christmas event card (homepage, about, the Happening Now calendar; the Haunted and Shamrock pitch cards until 12/16/26), and the 12 Bars share card. Cropped from the owners' IMG_9023 (portrait 1365x2048) to 1365x1200, faces centred; the crop also trims the photographer's and "12BOC" watermarks off the bottom. |
 | `12bars-of-christmas-sweaters.jpg` | The hero until 11/22/26 (renamed from `12bars-of-christmas-hero.jpg`). Now only the "The sweaters" print on the homepage and 12 Bars page. |
 | `12bars-of-christmas-polaroid-2.jpg` | "The mugs" print, homepage and 12 Bars page. The owners' IMG_9020, resized to 1800 wide. |
 | `12bars-of-christmas-polaroid.jpg` | "The cheer" print (homepage, 12 Bars page) and the tickets page print. |
 | `toys-for-tots-logo.webp` | The official Toys for Tots logo (owners cleared it, 11/2/26), under the $22,000+ figure on the 12 Bars page and homepage. Red on a SOLID WHITE box — drawn with `mix-blend-mode:multiply` (`.t4t-logo`) so the white drops out. Not our mark: do not recolour or crop it. |
 | `shamrock-shuffle-hero.jpg` | Shamrock hero. |
-| `shamrock-shuffle-card.jpg` | Shamrock event card. |
+| `shamrock-shuffle-card.jpg` | Shamrock event card (homepage, about, tickets) and, since 12/16/26, the "Up next" card at the foot of the 12 Bars and Haunted pages. |
 | `skeleton-hand.svg` | The pointing hand anchoring each of the three costume-contest prizes on the Haunted page. Painted as a **CSS mask** (`.prize__hand`), like `bss-logo.png`, so it takes its colour from the element — do not add a recoloured copy. Cropped tight and pointing UP at 0deg; the three angles are set per column in `bss.css`. |
 | `cursors/*.svg` | The drawn pointer — `logo` (default), `ghost`, `clover`, `snowflake`. One per page, picked by `CURSOR_FOR` in `bss.js`. Two-tone and untinted; see `cursors/README.md`. |
 | `TicketButtonEmpty.svg` | Source artwork the ticket silhouette in `bss.js` was traced from. Not loaded at runtime. |
