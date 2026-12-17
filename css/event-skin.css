@@ -126,7 +126,8 @@ body[data-skin]{background:var(--sk-ground)}
   --rule:rgba(23,48,26,.16); --rule-hard:rgba(23,48,26,.72);
   --orange-on:#B4500F; --green-on:var(--sk-brand-text);
   /* the event's solid button on this ground (see .btn--sk) */
-  --sk-btn:var(--sk-deep); --sk-btn-ink:var(--sk-deep-ink); --sk-btn-hover:var(--sk-deep);
+  --sk-btn:var(--sk-deep); --sk-btn-ink:var(--sk-deep-ink);
+  --sk-btn-h-bg:transparent; --sk-btn-h-line:var(--sk-deep); --sk-btn-h-ink:var(--sk-deep);
   color:var(--text-2);
 }
 .sk-light{background:var(--sk-ground)}
@@ -138,7 +139,10 @@ body[data-skin]{background:var(--sk-ground)}
   --text:var(--sk-deep-ink); --text-2:rgba(255,241,203,.86); --text-3:rgba(255,241,203,.76);
   --rule:rgba(255,241,203,.2); --rule-hard:rgba(255,241,203,.7);
   --on-accent:var(--sk-deep);
-  --sk-btn:var(--sk-deep-hi); --sk-btn-ink:var(--sk-ink); --sk-btn-hover:var(--sk-deep-hi);
+  /* flag orange on pub green: the Irish tricolour's two ends, and the
+     page's call to action wherever the ground is dark */
+  --sk-btn:var(--sk-pop); --sk-btn-ink:var(--sk-ink);
+  --sk-btn-h-bg:var(--sk-deep-ink); --sk-btn-h-line:var(--sk-deep-ink); --sk-btn-h-ink:var(--sk-ink);
   background:var(--sk-deep); color:var(--text-2);
 }
 .sk-light,.sk-mint,.sk-stripe,.sk-deep{position:relative; isolation:isolate}
@@ -152,10 +156,12 @@ body[data-skin]{background:var(--sk-ground)}
 .sk-light .btn:hover,.sk-mint .btn:hover,.sk-stripe .btn:hover{color:var(--paper)}
 /* The event's solid button. The house's own .btn shape, metrics and
    hover, filled in the event colour for its ground: pub green with cream
-   type on light (6.6:1), lime with near-black type on pub green (9.0:1).
-   Hover drains to the outline, as .btn--white does. */
+   type on light (6.6:1), flag orange with near-black type on pub green
+   (5.2:1). On light, hover drains to the outline, as .btn--white does;
+   on pub green it turns cream (an orange OUTLINE there would put its
+   type at 3.1:1). */
 .btn--sk{background:var(--sk-btn); border-color:var(--sk-btn); color:var(--sk-btn-ink)}
-.btn--sk:hover{background:transparent; border-color:var(--sk-btn-hover); color:var(--sk-btn-hover)}
+.btn--sk:hover{background:var(--sk-btn-h-bg); border-color:var(--sk-btn-h-line); color:var(--sk-btn-h-ink)}
 /* A chip on an event ground. The house's frosted-white fill vanishes on
    cream, so each surface names its own chip colours and the chip reads
    them. Custom properties, not one rule per surface, because surfaces
@@ -181,8 +187,16 @@ body[data-skin]{background:var(--sk-ground)}
 .sk-deep .sk-h2{color:var(--sk-deep-hi)}
 .sk-deep .sk-h3{color:var(--sk-deep-ink)}
 /* the label over a headline: the house's own small-caps voice, in the
-   event colour — not a third face */
+   event colour — not a third face. A small flag-orange clover leads it,
+   which puts the page's accent in every section without colouring any
+   type (orange as small type would need the burnt #B4500F). It pops in
+   with its heading (section 10). */
 .sk-eyebrow{font:600 13px/1.2 var(--body); letter-spacing:.18em; text-transform:uppercase; color:var(--sk-brand-text); margin:0 0 14px}
+.sk-eyebrow::before{
+  content:""; --tilt:-14deg; display:inline-block; width:15px; height:15px; margin:-3px 10px 0 0; vertical-align:middle;
+  background:var(--sk-pop); rotate:var(--tilt);
+  -webkit-mask:var(--sk-glyph) center/contain no-repeat; mask:var(--sk-glyph) center/contain no-repeat;
+}
 .sk-deep .sk-eyebrow{color:var(--sk-deep-hi)}
 .sk-head{display:grid; gap:4px; margin-bottom:clamp(28px,3.6vw,48px)}
 .sk-head .lede{margin-top:14px; max-width:44ch}
@@ -432,9 +446,12 @@ html.sk-reviewing .sk-review-only{display:block !important; outline:2px dashed r
 .sk-district.is-sold .sk-district__act{display:none}
 .sk-district.is-sold .sk-district__sold{display:flex}
 .sk-district.is-sold::after{
-  content:"Sold out"; position:absolute; right:16px; top:18px;
-  font:700 11px/1 var(--body); letter-spacing:.08em; text-transform:uppercase;
-  padding:8px 14px; border-radius:999px; background:var(--sk-ink); color:var(--sk-ground);
+  /* a rubber stamp across the corner of the colour field, in flag
+     orange — it lands with a thump when the card arrives (section 10) */
+  content:"Sold out"; position:absolute; right:12px; top:14px; z-index:2;
+  font:400 24px/1 var(--sk-display); letter-spacing:.02em; text-transform:uppercase;
+  padding:9px 14px 8px; border-radius:10px; background:var(--sk-pop); color:var(--sk-ink);
+  rotate:8deg;
 }
 #districts{scroll-margin-top:var(--hdr-h, 80px)}
 .sk-district{scroll-margin-top:calc(var(--hdr-h, 80px) + 24px)}
@@ -469,7 +486,7 @@ html.sk-reviewing .sk-review-only{display:block !important; outline:2px dashed r
 .sk-faq summary{list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 22px; font:600 clamp(17px,1.5vw,19px)/1.3 var(--body); color:var(--sk-ink)}
 .sk-faq summary::-webkit-details-marker{display:none}
 .sk-faq summary::after{content:"+"; flex:none; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--sk-ground-2); color:var(--sk-ink); font:500 22px/1 var(--body); transition:rotate .25s var(--quart)}
-.sk-faq details[open] summary::after{rotate:45deg; background:var(--sk-lime)}
+.sk-faq details[open] summary::after{rotate:45deg; background:var(--sk-pop)}
 .sk-faq summary:focus-visible{outline:3px solid var(--sk-pop); outline-offset:-3px; border-radius:18px}
 .sk-faq details > div{padding:0 22px 20px; font-size:16px; line-height:1.6; color:var(--sk-ink-2)}
 .sk-faq details > div p{margin:0}
@@ -499,6 +516,43 @@ html.sk-reviewing .sk-review-only{display:block !important; outline:2px dashed r
 }
 .sk-scatter i.l{--c:var(--sk-lime)}
 .sk-scatter i.k{--c:var(--sk-brand)}
+.sk-scatter i.o{--c:var(--sk-pop)}
 .sk-deep .sk-scatter i{--c:var(--sk-deep-hi); --a:.14}
+.sk-deep .sk-scatter i.o{--c:var(--sk-pop); --a:.4}
 .sk-scatter .wide{display:none}
 @media (min-width:1100px){ .sk-scatter .wide{display:block} }
+
+/* ============================================================
+   11. THE RIBBON — the event's facts on a flag-orange band
+   Laid across the seam where the cream info panel meets the pub-green
+   picker, at a slight angle, so green, cream and orange meet in one
+   place: the Irish tricolour, said without a flag. It repeats facts the
+   page already states, so it is aria-hidden.
+   It runs as a marquee, its clovers turning as they go, and
+   js/event-skin.js lets the page's scroll push it: scroll down and it
+   speeds up, scroll up and it runs backwards, then it eases back to its
+   own pace. Reduced motion: it stands still.
+   The track holds the same run three times and moves by one third, so
+   it loops without a seam on any screen up to ~2,900px wide.
+   ============================================================ */
+.sk-ribbon{
+  position:relative; z-index:4; overflow:hidden; pointer-events:none;
+  width:calc(100% + 120px); margin:-30px -60px -30px; rotate:-2deg;
+  padding:15px 0 13px; background:var(--sk-pop); color:var(--sk-ink);
+}
+.sk-ribbon__track{
+  display:flex; align-items:center; width:max-content; white-space:nowrap;
+  font:400 clamp(22px,2.3vw,32px)/1 var(--sk-display); text-transform:uppercase; letter-spacing:.02em;
+}
+.sk-ribbon__track > *{flex:none; margin-right:clamp(18px,1.8vw,28px)}
+.sk-ribbon__track i{
+  width:.86em; height:.86em; background:var(--sk-ink);
+  -webkit-mask:var(--sk-glyph) center/contain no-repeat; mask:var(--sk-glyph) center/contain no-repeat;
+}
+@media (prefers-reduced-motion:no-preference){
+  .sk-ribbon__track{animation:skMarquee 46s linear infinite}
+  .sk-ribbon__track i{animation:skTurn 4s linear infinite}
+  .sk-ribbon__track i:nth-of-type(even){animation-direction:reverse}
+}
+@keyframes skMarquee{to{translate:-33.3333% 0}}
+@keyframes skTurn{to{rotate:360deg}}
