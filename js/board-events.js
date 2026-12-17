@@ -50,11 +50,6 @@ window.BSS_BOARD = {
     dates:    { label: 'Dates to know', color: '#8A8A84' }
   },
 
-  /* A line under the calendar for things too regular to list one by one */
-  also: [
-    { text: 'Bucks home games, Dec 18 – Apr 8', href: 'https://www.nba.com/bucks/schedule', cta: 'Full schedule' }
-  ],
-
   events: [
     /* ── ARCHIVE — past, hidden automatically ─────────────── */
     { id: 'oktoberfest-2026', date: '2026-10-02', end: '2026-10-04', name: 'Oktoberfest', where: 'Henry Maier Festival Park', cat: 'festival' },

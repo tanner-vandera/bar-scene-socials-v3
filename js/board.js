@@ -32,6 +32,8 @@
   var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var PHONE = window.matchMedia('(max-width:759px)');
   var CATS = DATA.cats, CAT_KEYS = Object.keys(CATS);
+  /* data-board-hash="off" (the homepage): never read or write #month */
+  var HASH = host.getAttribute('data-board-hash') !== 'off';
   var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -114,6 +116,7 @@
 
   /* #december, #december-2026 or #2026-12-19 */
   function fromHash() {
+    if (!HASH) return false;
     var h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
     if (!h) return false;
     var d = h.match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -170,10 +173,6 @@
         '</div>' +
         '<aside class="bd__day" aria-live="polite" aria-label="The day you picked"></aside>' +
       '</div>' +
-      ((DATA.also || []).length ? '<p class="bd__also">' + DATA.also.map(function (a) {
-        return '<span>' + esc(a.text) + (a.href ? ' <a href="' + esc(a.href) + '"' + (isExt(a.href) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(a.cta || 'More info') +
-          (isExt(a.href) ? '<span class="bd__sr"> (opens in a new tab)</span>' : '') + '</a>' : '') + '</span>';
-      }).join('') + '</p>' : '') +
     '</div>';
   if (title) host.querySelector('.bd__lead').appendChild(title);
 
@@ -303,6 +302,21 @@
       link(e, 'mk__go') +
     '</div>';
   }
+  /* The ticket stub: the start time large ("7:30" over "PM"), a run's
+     length ("3" over "DAYS"), or "TBA" when no time has been published. */
+  function stub(e) {
+    var big, small;
+    if (e.time) {
+      var st = startTime(e.time), m = st.match(/^(.*?)\s*([ap]m)$/i);
+      big = m ? m[1] : st; small = m ? m[2].toUpperCase() : '';
+    } else if (e.run) {
+      var n = 0; for (var k = e.s; k <= e.e; k = addDays(k, 1)) n++;
+      big = String(n); small = 'Days';
+    } else { big = 'TBA'; small = 'Time'; }
+    return '<div class="ev__stub" aria-hidden="true"><b>' + esc(big) + '</b>' + (small ? '<small>' + esc(small) + '</small>' : '') + '</div>';
+  }
+  /* An event is a ticket: a tinted stub with the time, a perforation,
+     and the details. Our own events get the solid orange stub. */
   function card(e) {
     if (e.marker) return mark(e);
     var c = CATS[e.cat], past = e.e < TODAY;
@@ -310,6 +324,7 @@
     var meta = [when, e.time, e.where, e.price, e.age].filter(Boolean).map(esc).join('<span aria-hidden="true"> · </span>');
     return '<article class="ev' + (e.cat === 'ours' ? ' ev--ours' : '') + (past ? ' is-past' : '') + '" style="' + color(e) + '">' +
       (e.img ? '<div class="ev__ph"><img src="/images/' + esc(e.img) + '" alt="" loading="lazy" decoding="async"></div>' : '') +
+      '<div class="ev__tk">' + stub(e) +
       '<div class="ev__body">' +
         '<p class="ev__cat"><i aria-hidden="true"></i>' + esc(c.label) +
           (past ? '<span class="ev__tag">That’s a wrap</span>' : '') +
@@ -318,7 +333,7 @@
         (meta ? '<p class="ev__meta">' + meta + '</p>' : '') +
         (e.note ? '<p class="ev__note">' + esc(e.note) + '</p>' : '') +
         link(e, 'ev__go') +
-      '</div>' +
+      '</div></div>' +
     '</article>';
   }
 
@@ -347,9 +362,12 @@
     var y = curY(), m = curM(), a = K(y, m, 1), b = K(y, m, dim(y, m));
     var evs = EVENTS.filter(function (e) { return on[e.cat] && e.e >= a && e.s <= b; });
     list.innerHTML = evs.length
-      ? '<ol class="bd__rows">' + evs.map(function (e) {
-          return '<li><button type="button" class="bd__date" data-k="' + Math.max(e.s, a) + '" aria-label="Show ' + esc(DOW[dow(e.s)] + ', ' + short(e.s)) + ' on the month">' +
-            '<small>' + (e.s < a ? MN[km(e.s) - 1].slice(0, 3) : DOW[dow(e.s)].slice(0, 3)) + '</small><b>' + kd(e.s) + '</b></button>' + card(e) + '</li>';
+      ? '<ol class="bd__rows">' + evs.map(function (e, i) {
+          /* the date once per day, not once per event */
+          var same = i > 0 && evs[i - 1].s === e.s;
+          return '<li' + (same ? ' class="is-same"' : '') + '>' + (same ? '<span class="bd__date-gap" aria-hidden="true"></span>' :
+            '<button type="button" class="bd__date" data-k="' + Math.max(e.s, a) + '" aria-label="Show ' + esc(DOW[dow(e.s)] + ', ' + short(e.s)) + ' on the month">' +
+            '<small>' + (e.s < a ? MN[km(e.s) - 1].slice(0, 3) : DOW[dow(e.s)].slice(0, 3)) + '</small><b>' + kd(e.s) + '</b></button>') + card(e) + '</li>';
         }).join('') + '</ol>'
       : '<p class="bd__none">Nothing in ' + MN[m - 1] + ' for these filters.</p>';
   }
@@ -385,7 +403,7 @@
     drawDay();
   }
   function setHash() {
-    if (history.replaceState) history.replaceState(history.state, '', '#' + MN[curM() - 1].toLowerCase() + '-' + curY());
+    if (HASH && history.replaceState) history.replaceState(history.state, '', '#' + MN[curM() - 1].toLowerCase() + '-' + curY());
   }
   function goMonth(k, focus, idx) {
     var t = typeof idx === 'number' ? idx : -1;
@@ -504,7 +522,7 @@
     dayEl.addEventListener('pointercancel', function () { x0 = null; });
   })();
 
-  window.addEventListener('hashchange', function () { if (fromHash()) drawAll(); });
+  if (HASH) window.addEventListener('hashchange', function () { if (fromHash()) drawAll(); });
 
   /* ── go ─────────────────────────────────────────────────────── */
   if (!fromHash()) sel = defaultDay();

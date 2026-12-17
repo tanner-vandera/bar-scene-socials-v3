@@ -500,8 +500,8 @@ images never load in an offscreen iframe, so anything auditing cards must force
 
 ## Dates
 
-All dates are **MM/DD/YY** — including the ticket stubs. `MONTHS` in `js/bss.js`
-and `TIX_DATE` (the date a ticket prints on its stubs when the markup gives no
+All dates are **MM/DD/YY** — including the ticket stubs. `js/board-events.js`
+(the calendar) and `TIX_DATE` (the date a ticket prints on its stubs when the markup gives no
 `data-date`) are the two places a date is defined in code; everything else is
 literal in the markup. `TIX_DATE` was 12/12/26 from 11/2/26 and is 3/6/27 (the
 next crawl, Shamrock) since 12/16/26; in practice it only prints on the drawer
@@ -509,8 +509,12 @@ ticket now. The Haunted page's tickets carry their own `data-date="10/31/26"`.
 
 ## The calendar (2026-12)
 
-Happening Now has a new events calendar (branch `calendar-board`); the
-homepage still shows the older collage calendar described in the next section.
+One events calendar (branch `calendar-board`), on both the homepage and
+Happening Now — the same script, stylesheet and event list on each page, so
+the two cannot drift. The homepage's copy carries `data-board-hash="off"`
+so it never writes `#month` into the homepage's address. The older collage
+calendar (`MONTHS` in `js/bss.js` and the "RISO CALENDAR" styles) was
+removed on 2026-12-17.
 
 **Where things live.**
 - `js/board-events.js` — the list of events. **Add, change or remove events
@@ -557,8 +561,17 @@ dashed line in the day panel. Never a card.
 
 **Links.** Our own pages open in place; outside addresses (tickets, venue
 pages) open in a new tab, with `rel="noopener"`. Buttons default to "More
-info" for outside links. `also` in the data file is the line under the
-calendar for things too regular to list (Bucks home games).
+info" for outside links.
+
+**Event cards are tickets** (2026-12-17): a stub on the left in the
+category's tint with the start time large ("7:30 / PM"; a run's length,
+"3 / DAYS"; or "TBA / TIME" when none is published), a perforation with
+notches cut top and bottom, then the details and a text link underlined in
+the category colour. Our own events get a solid orange stub. The small
+chips on the grid are a plain tint — no coloured edge.
+
+**List view** is the whole month, so the day panel is hidden there; each
+date shows once, however many events share it.
 
 **Priority** (1 feature · 2 list · 3 optional) orders a day's events; all are
 shown. **Monthly update:** add entries to `js/board-events.js`. Sources to
@@ -572,100 +585,9 @@ Magazine / Urban Milwaukee for NYE, Valentine's and St. Patrick's roundups.
 (localhost, or `?review` on a deployed page), tagged "Sample". There are none
 now.
 
-**Not yet.** The homepage still reads `MONTHS` in `js/bss.js`; moving it onto
-`js/board-events.js` is a follow-up, and until then a real event must be added
-to both. The layout ideas (month list, filters, runs as bars, arrow keys, dots
+**Lineage.** The layout ideas (month list, filters, runs as bars, arrow keys, dots
 on phones, `#month` links) came from the 2026 "Last Call" prototype
 (`~/bar-scene-socials`, branch `prototype/new-visual-direction`).
-
-## The calendar (homepage)
-
-`MONTHS` at the top of `js/bss.js` is the single definition of the calendar —
-October, November and December 2026 as of 2026-10-21. Since 2026-12 only the
-homepage renders from it (`[data-calendar]`); Happening Now uses the new
-calendar above. A month names only its year and month (`{ y: 2026, m: 11 }`); the
-blank squares before the 1st and the day count are worked out from the date, so
-adding a month cannot mis-count the grid.
-
-**Which month shows.** The month today falls in, clamped to the ends of the
-list — so the homepage turns over to November on Nov 1 by itself, and stays on
-December after the last month runs out rather than showing nothing. Happening
-Now also honours a `#november`-style address, which is how to link straight to
-a month.
-
-**The switcher (Happening Now only).** The month's name in the display face,
-back/forward arrows, and one pill tab per month (`monthSwitch()` in bss.js).
-A tab carries a dot in the colour of any event of ours inside it. It is an ARIA
-tablist — arrow keys, Home and End move between months, the grid is the panel
-— and the address follows along via `replaceState`, without a history entry
-per click. It came back once there were real months to switch to; the old six
-dashed tabs went because five of them led nowhere.
-
-**A month with nothing on it** prints with a taped note over the grid
-("Nothing pinned up yet") so it reads as "not yet" rather than as a page that
-failed to load. It disappears as soon as the month has one event or run.
-
-**The World Series run.** The navy "MLB Playoffs" strip across Oct 1–14 became
-the World Series, Oct 23–31, in the Brewers' own yellow (`--stick-brew`). It is
-the one strip laid along the TOP of its squares (`top: true`), directly under
-the dates, because each game carries its own tag (`games` on the span, drawn by
-`gameTag()` in that day's square): on a bottom strip a Game 1 tag sat right
-above the NEXT week's numerals. Dashed tags with a star are "if necessary".
-Every game is 7pm Central (Games 3–5 are 8pm Eastern from Tampa), so the time is
-said once, on the title sticker on the 23rd (navy, Brewers yellow, the same
-label type as every other sticker). The strip itself is plain yellow — a dashed
-"stitch" along its edges came off, because dashed already means "if necessary"
-on the tags. Oct 31 is both Game 7 (if necessary) and Haunted Bar Hop; our card
-drops below the strip there rather than fighting it.
-
-**On phones (≤760px)** the purple confetti tickets come off the grid along with
-the doodled arrows, and the switcher drops its back/forward arrows so the three
-month tabs share the row.
-
-**Our own dates take their event's colour.** `theme` on an event of ours:
-Haunted Bar Hop is the orange card; 12 Bars of Christmas (Dec 12) is the same
-card in `--red-d` with off-white type (6.26:1), a doodled string of lights and
-snowflake/green-ticket confetti. What separates ours from everyone else's is
-still the painted photo card, not orange alone.
-
-**The route.** Headed "Milwaukee's best bars on Brady Street" (was "Ten stops,
-one street" until 2026-09-20). The route is thirteen named bars — Nomad World Pub through
-Hosed on Brady (Up-Down Arcade Bar, Nashville North and Hosed on Brady joined
-on 2026-10-06) — and every "sixteen bars" on the site went with the placeholders.
-The same list appears on the homepage and the Haunted page, and the count is
-spelled out in copy ("Thirteen bars") on the Haunted page meta descriptions, the
-homepage Haunted card and the tickets page: change all of them together.
-Check-in is 2:30pm–4:00pm at Up-Down Arcade Bar (Halloween day list).
-The rows carry names only; the one-line captions under them ("Bingo stamp here",
-"DJ 4-7pm") were invented colour under placeholder names, and with a real route
-in they would be ten more things to keep true.
-
-**One event on the calendar, and it is ours.** The three other listings were placeholders for
-other people's shows with nothing real behind them. An empty month with one
-thing painted on it is a better answer to "is anything on?" than three invented
-ones. The `.listing` on Happening Now was trimmed to match — it renders the same
-events in list form, and leaving three rows under a one-event calendar would
-have been a bug rather than a feature. Two copy lines that counted events ("Two
-to four things a month", "Four a month, chosen by us") went with them, and the
-scrawl on both pages now reads "if it's orange, go." because nothing is circled
-any more.
-
-**Our own date is painted, not annotated.** `td.ours` gets a solid `--orange`
-block, rotated ~1.4deg by a pseudo-element (a `<td>` itself cannot be
-transformed), the same 6px halftone as the rest of the print, the day numeral in
-the display face, the event name in the **script** face, and two doodled arrows
-that hang outside the cell on purpose. A ring said "worth going to" — right for
-somebody else's show, far too polite for the only event on the page that we run.
-Other events still get `CALRING`; the JS scopes it `:not(.ours)`.
-
-**The type on that block is near-black, always** — `--orange` is mid-luminance,
-white on it is 3.3:1 and fails. Measured: numeral and name 5.69:1, detail line
-4.91:1. Note that every `.band--ink .cal *` and `.sheet.sheet .cal *` rule is
-scoped `td:not(.ours)`: those blocks theme the calendar for the ground it sits
-on, and this cell is not themed. Excluding it there is the fix — out-specifying
-it does not work, because `.sheet.sheet .cal .dnum` is (0,4,0) and beats
-`.cal td.ours .dnum` at (0,3,1). That is exactly how the numeral first shipped
-at 2.32:1 on the orange.
 
 ## 12 Bars of Christmas (2026-11-02)
 

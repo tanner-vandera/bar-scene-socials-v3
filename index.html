@@ -29,7 +29,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
 <!-- SEO:begin — generated, see README "Search & sharing" -->
 <link rel="canonical" href="https://www.barscenesocials.com/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/favicon.svg?v=1797517293" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=1797517658" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#111110">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -39,24 +39,25 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
 <meta property="og:url" content="https://www.barscenesocials.com/">
 <meta property="og:title" content="Bar Scene Socials — Milwaukee's Most Anticipated Bar Crawls">
 <meta property="og:description" content="Milwaukee's bar crawls. 12 Bars of Christmas 2026 was a wrap — thanks for raising a mug for Toys for Tots. Next up: Shamrock Shuffle 18 on 3/6/27. 21+.">
-<meta property="og:image" content="https://www.barscenesocials.com/images/og/12barsofchristmas.jpg?v=1797517293">
+<meta property="og:image" content="https://www.barscenesocials.com/images/og/12barsofchristmas.jpg?v=1797517658">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Bar Scene Socials — Milwaukee's Most Anticipated Bar Crawls">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bar Scene Socials — Milwaukee's Most Anticipated Bar Crawls">
 <meta name="twitter:description" content="Milwaukee's bar crawls. 12 Bars of Christmas 2026 was a wrap — thanks for raising a mug for Toys for Tots. Next up: Shamrock Shuffle 18 on 3/6/27. 21+.">
-<meta name="twitter:image" content="https://www.barscenesocials.com/images/og/12barsofchristmas.jpg?v=1797517293">
+<meta name="twitter:image" content="https://www.barscenesocials.com/images/og/12barsofchristmas.jpg?v=1797517658">
 <meta name="geo.region" content="US-WI">
 <meta name="geo.placename" content="Milwaukee">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.barscenesocials.com/#org","name":"Bar Scene Socials","url":"https://www.barscenesocials.com/","logo":"https://www.barscenesocials.com/images/bss-logo.svg","email":"barscenesocials@gmail.com","sameAs":["https://www.instagram.com/barscenesocials/"],"areaServed":{"@type":"City","name":"Milwaukee","addressRegion":"WI"}},{"@type":"WebSite","@id":"https://www.barscenesocials.com/#site","url":"https://www.barscenesocials.com/","name":"Bar Scene Socials","publisher":{"@id":"https://www.barscenesocials.com/#org"},"inLanguage":"en-US"}]}</script>
 <!-- SEO:end -->
-<link rel="stylesheet" href="css/fonts.css?v=1797517293">
-<link rel="stylesheet" href="css/bss.css?v=1797517293">
+<link rel="stylesheet" href="css/fonts.css?v=1797517658">
+<link rel="stylesheet" href="css/bss.css?v=1797517658">
+<link rel="stylesheet" href="css/board.css?v=1797517658">
 <!-- the Shamrock card wears its event lockup (css/event-skin.css) -->
-<link rel="stylesheet" href="css/event-skin.css?v=1797517293">
+<link rel="stylesheet" href="css/event-skin.css?v=1797517658">
 <!-- 12 Bars poster accents: see the note at the top of the file -->
-<link rel="stylesheet" href="css/xmas-poster.css?v=1797517293">
+<link rel="stylesheet" href="css/xmas-poster.css?v=1797517658">
 </head>
 <body data-page="home" class="has-hero xm">
 <div id="chrome-header"></div>
@@ -259,20 +260,15 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
   </section>
   <!-- ── 08 HAPPENING NOW — the live month ───────────────── -->
   <span class="tear tear--down" style="--tear-fill:#F8F8F6"></span>
-  <section class="band on-white">
-    <div class="shell">
-      <div class="row row--between" style="align-items:flex-end; gap:22px; margin-bottom:clamp(26px,3.2vw,46px)">
-        <div>
-          <h2 class="d3 fx" style="max-width:15ch">Happening <em class="scr">now</em></h2>
-        </div>
-      </div>
-      <div class="sheet" data-reveal>
-        <p class="kicker" style="margin-bottom:14px" data-month-label>November 2026</p>
-        <div data-calendar></div>
-      </div>
-      <div class="row row--between" style="margin-top:clamp(24px,3vw,38px); align-items:center">
-        <p class="small" style="max-width:44ch">Not a listings site — a very short answer to "is anything on?"</p>
-        <a class="btn btn--paper" href="/happeningnow">See more</a>
+  <!-- The same calendar as /happeningnow: drawn by js/board.js from the
+       one list in js/board-events.js, styled by css/board.css. Nothing
+       about it lives in this page. data-board-hash="off" keeps it from
+       writing #month into the homepage's address. -->
+  <section class="band on-white band--board">
+    <div class="shell shell--board">
+      <div data-board data-board-hash="off">
+        <div class="bd__title" data-board-title><h2>Happening <em>now</em></h2></div>
+        <noscript><p class="bd__noscript">The calendar needs JavaScript. See <a href="/happeningnow">Happening Now</a>, or <a href="https://www.instagram.com/barscenesocials/">@barscenesocials</a> on Instagram.</p></noscript>
       </div>
     </div>
   </section>
@@ -326,6 +322,8 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
      deployment, so there is no key to configure and nothing to build.
      It 404s harmlessly on localhost — data only appears once deployed. -->
 <script defer src="/_vercel/insights/script.js"></script>
-<script src="js/bss.js?v=1797517293"></script>
+<script src="js/bss.js?v=1797517658"></script>
+<script src="js/board-events.js?v=1797517658"></script>
+<script src="js/board.js?v=1797517658"></script>
 </body>
 </html>
