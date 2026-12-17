@@ -2304,12 +2304,11 @@ a.taped:focus-visible{outline:3px solid var(--orange); outline-offset:4px}
    tilted, shadow further off. Composed from the same --rot/--sc
    variables the reveal and the hover use, so nothing fights.
 
-   Measurements: --pile-w is the print's width; --pile-step is how much
-   scroll each print takes to arrive (~a third of the screen); each print
-   sticks --pile-off further down than the last, so the earlier ones
-   peek out above it. The margin pulls each print up over the one before
-   in the flow, so the arrivals are --pile-step apart, not a full print
-   apart. The bottom padding gives the finished pile a beat on screen
+   Measurements: --pile-w is the print's width; each print follows the
+   one before --pile-gap below it (revised 12/17: they used to arrive a
+   third of a screen apart and slid over half of the print before it, so
+   no photo was ever seen whole); each print sticks --pile-off further
+   down than the last, so the earlier ones peek out above it. The bottom padding gives the finished pile a beat on screen
    before it scrolls away. Gotchas: an overflow:hidden on ANY ancestor
    kills sticky (that is why main clips rather than hides — see "NO
    SIDEWAYS SCROLL"), and --hdr-h must stay the fixed header's height.
@@ -2333,18 +2332,21 @@ a.taped:focus-visible{outline:3px solid var(--orange); outline-offset:4px}
 @media (max-width:560px) and (min-height:540px){
   .pile{
     --pile-w:min(84vw, 330px, calc((100svh - var(--hdr-h) - 150px) * .75));
-    --pile-step:clamp(190px, 30svh, 270px); --pile-off:11px;
+    --pile-gap:22px; --pile-off:12px;
     display:block; padding-bottom:calc(var(--pile-off) * 3 + 70px);
   }
   .pile > .taped{
-    --pile-h:calc((var(--pile-w) - 22px) * 4 / 3 + 51px);
     position:sticky; top:calc(var(--hdr-h) + 30px + var(--pile-i, 0) * var(--pile-off));
     width:var(--pile-w); margin-inline:auto;
     /* the pile's tilts run a little wider than the row's: tossed, not filed */
     --rot:calc(var(--tilt) * 1.7);
+    /* its own layer, so the scroll never repaints the photograph */
+    will-change:transform; backface-visibility:hidden;
   }
-  .pile > .taped:has(.ar-1){--pile-h:calc(var(--pile-w) + 29px)}
-  .pile > .taped + .taped{margin-top:calc(var(--pile-step) - var(--pile-h))}
+  /* each print follows the last a short gap BELOW it, not over it: a
+     print is seen whole, settled on the pile, before the next one slides
+     up across it */
+  .pile > .taped + .taped{margin-top:var(--pile-gap)}
   .pile > .taped:nth-child(2){--pile-i:1}
   .pile > .taped:nth-child(3){--pile-i:2}
   .pile > .taped:nth-child(4){--pile-i:3}
@@ -2353,15 +2355,16 @@ a.taped:focus-visible{outline:3px solid var(--orange); outline-offset:4px}
 }
 @media (max-width:560px) and (min-height:540px) and (prefers-reduced-motion:no-preference){
   /* in the hand, then down on the pile with a little overshoot */
-  .pile.is-piling > .taped{--sc:1.035; --rot:calc(var(--tilt) * 1.7 + 2.5deg); box-shadow:9px 13px 0 rgba(0,0,0,.28)}
-  .pile.is-piling > .taped.is-landed{--sc:1; --rot:calc(var(--tilt) * 1.7); box-shadow:4px 6px 0 rgba(0,0,0,.42)}
-  .pile.is-piling > .taped.is-buried{--sc:.955}
+  .pile.is-piling > .taped{--sc:1.025; --rot:calc(var(--tilt) * 1.7 + 2deg)}
+  .pile.is-piling > .taped.is-landed{--sc:1; --rot:calc(var(--tilt) * 1.7)}
+  .pile.is-piling > .taped.is-buried{--sc:.975}
+  /* transform only — the compositor runs it without touching layout or
+     paint; a short, firm settle with a hint of overshoot */
   .pile.is-piling > .taped,
   .has-js .pile.is-piling[data-reveal] > .taped,
   .has-js .pile.is-piling[data-reveal] > .taped.is-in{
-    transition:opacity .62s var(--ease),
-               transform .38s cubic-bezier(.3,1.45,.5,1),
-               box-shadow .3s var(--ease);
+    transition:opacity .5s var(--ease),
+               transform .26s cubic-bezier(.2,1.25,.4,1);
   }
 }
 

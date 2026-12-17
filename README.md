@@ -474,7 +474,11 @@ Still deliberately restrained, but no longer absent:
 - **The pile** (12/16/26). On a phone (below 561px) a polaroid row marked
   `.pile` stacks as you scroll instead of running as one tall column: each
   print rises, lands on the one before with a small settle, the one beneath
-  sinks back, and the pile then leaves together — about a third less scroll.
+  sinks back, and the pile then leaves together. Since 12/17 each print
+  follows the last a short gap below it rather than overlapping it, so every
+  photo is seen whole before the next slides over it (before, the next print
+  covered half of each photo as it landed); the settle is transform-only and
+  quicker (.26s) so the scroll stays smooth.
   All five polaroid rows opt in (homepage x2, Haunted, 12 Bars, Shamrock).
   The stacking is plain `position:sticky` (works with scripts blocked);
   `pile()` in `bss.js` only adds the landed/buried states. Wider screens are
