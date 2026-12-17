@@ -795,6 +795,107 @@ after 10/31.
 guide says to move away from (3D clip-art Santa, bubble lettering). It was used
 for its facts only, not its look — "Swarmm Events presents" is not on the site.
 
+## Event skins (2026-12-16)
+
+**One house, a poster for each event.** The house is `css/bss.css` +
+`js/bss.js`: seasonless, near-black, the venue. A *skin* is one event's
+poster laid over it — its colours, its type, its mark — switched on by
+`data-skin="<event>"` on `<body>` (a whole event page) or on one card
+anywhere else. Shamrock Shuffle is the first. Files:
+
+- `css/event-skin.css` — the skin. Its header lists the rules; sections
+  are numbered (1 settings, 2 surfaces, 3 type, 4 lockup, 5 seasons,
+  6 info block, 7 district picker, 8 what you get, 9 FAQ, 10 shamrocks).
+- `js/event-skin.js` — seasons, the review switcher, the lockup's sway.
+  The page works with it blocked.
+- `bin-shamrock.py` — owns the shamrock drawing and writes it into the
+  CSS (`--sk-glyph`). Edit the drawing there, run it with `--write`.
+
+Loaded by `shamrockshuffle.html` (CSS + JS) and, for the Shamrock card's
+lockup only, by the five pages that show that card: home, About, Tickets,
+and the "Up next" blocks on the 12 Bars and Haunted pages (CSS only).
+
+**Where it came from.** The "Day Party" prototype in the
+`shamrock-day-party` worktree (12/9, never pushed), brought over piece by
+piece, one commit each: colours + type, the lockup and its sway, the
+districts and seasons, the shamrocks. Taken: the palette, Lilita One,
+the Shrikhand lockup, the sway, the shamrock (redrawn), the district
+picker and every state of it, the info block, what you get, the FAQ.
+**Left behind on purpose:** the keg-badge hero (the house photo hero
+stays, with the lockup in it), the hard outlines and offset "sticker"
+shadows on cards, photos, FAQ and buttons, the chunky Lilita buttons (the
+house `.btn` stays, with a `.btn--sk` fill), the rounded photo frames (the
+house's taped polaroids stay), the foam section edges (the house's torn
+paper stays) and the 12 Bars cross-promo (12 Bars wrapped).
+
+**What a skin never replaces:** the header, menu and footer, the photo
+hero, `.btn`, `[data-ticket]` tickets, stickers, taped polaroids, `.tear`
+edges, the reveal and the count-up. A skin surface (`.sk-light`,
+`.sk-mint`, `.sk-stripe`, `.sk-deep`) only re-points the house's own colour
+tokens, the move `.on-white` makes, so those pieces read right on the
+event's grounds with no rules of their own.
+
+**Type, with restraint.** Two event faces, one job each: Lilita One for
+section headlines, district names and the big figure; Shrikhand for the
+lockup and nothing else. Labels, buttons, chips and body copy stay in the
+house's Space Grotesk.
+
+**Motion.** One signature moment — "Shuffle!" sways in the hero, letter
+by letter — on top of the house reveal and count-up. Off for reduced
+motion. The owners have said motion was "too much" before.
+
+### Seasons — one page for the event's whole life
+
+`<html data-season="…">` on `shamrockshuffle.html` is the live state:
+
+| Season | What the page says |
+|---|---|
+| `save` (now) | Not on sale yet; follow on Instagram; each district "Drops soon" |
+| `onsale` | On sale now; a ticket and a price on each district |
+| `selling` | "Two districts left"; Water and Brady greyed "Sold out" |
+| `dayof` | Happening today; each district links to its specials |
+| `recap` | That's a wrap on #18; see the photos |
+
+Anything with `data-when="onsale selling"` shows only in those seasons;
+everything else shows in all of them. `data-sold-when` on a district lists
+the seasons it shows as sold. **To preview:** on localhost a pill bar at the
+bottom flips seasons; on a deployed page add `?review` (then `?season=`
+works too). Without `?review`, a link cannot change what the page claims.
+
+**Placeholders** are tagged `.sk-ph` and show only in review: district
+copy, bar counts, prices ($35), the charity list (2026's), the lanyard
+sponsor, the music lineup, the sale date, check-in and transfer policy.
+The words beside each tag show to everyone, so confirm or replace them
+before launch. Also unconfirmed and untagged: **noon–6pm** (hero and
+closing line) and **which district gets which colour**.
+
+### When Shamrock goes on sale — every place that changes
+
+1. `shamrockshuffle.html`: `data-season="onsale"`; each district ticket's
+   `href` → its TicketSignup page (they point at `#districts` now); real
+   prices; confirm or replace every `.sk-ph` and remove the tags.
+2. `bin-seo.py`: Shamrock gets `offers` (one per district, the way
+   `xmas_offers()` did 12 Bars) and a start time once announced; its
+   description drops "Not on sale yet". Then `/usr/bin/python3 bin-seo.py`.
+3. `js/bss.js`: `TIX` → `/shamrockshuffle#districts`, `TIX_SUB`, `TIX_DATE`;
+   the 3/6 calendar chip gets its "on sale" chip and `chipGo`.
+4. Shamrock cards (home, About, Tickets): "On sale now" sticker
+   (`sticker--onsale`); Tickets page: the "Nothing is on sale" line goes.
+5. The "Up next" pair (12 Bars and Haunted pages) goes back to "One to
+   join now" with a ticket. Happening Now gets a Shamrock row.
+6. `sitemap.xml` lastmod, then `./bin-bump.sh`.
+
+Selling out: `data-season="selling"`, put the right districts in
+`data-sold-when`, and make the notice and the hero chip name them. Day of:
+`dayof`, and point the four "specials" buttons at a real specials page (the
+12 Bars lanyard page, `12barsofchristmas/specials.html`, is the model).
+Recap: `recap`, then the "That's a wrap" steps in the 12 Bars section.
+
+**Before it ships at all:** Shrikhand loads from Google Fonts, the only
+face on the site that is not self-hosted (see `css/fonts.css` for why
+that matters). Self-host it in `fonts/` (OFL 1.1 allows it), or swap the
+lockup for the owners' own logo art — the markup notes in the CSS say how.
+
 ## Two layout traps in this stylesheet
 
 Both already bit once. `.photo` and the `.collage`/`.hero` container rules sit at equal
@@ -840,7 +941,7 @@ that edge under 3:1:
 |---|---|---|
 | Haunted Bar Hop | 1.83 | ≤6.9% |
 | 12 Bars of Christmas | 2.63 | ≤0.5% |
-| Shamrock Shuffle | 2.00 | ≤0.2% |
+| Shamrock Shuffle | 2.00 | ≤0.2% (measured on the neon lockup; since 12/16/26 the skin's outlined lockup, see "Event skins") |
 | Home (Brady Street) | 1.90 | ≤6.1% |
 
 **The look and the darkness are coupled, and the overlay is the only honest
@@ -961,7 +1062,8 @@ mechanism rather than a downgrade.
 
 **Real Shamrock photography.** `images/shamrock-shuffle-polaroid-{1,2,3}.jpg` —
 the crew in the green tees, the DJ, and the back patio — replace the three flat
-colour placeholders in "What it'll be". All three are cropped to the same 3:4
+colour placeholders in "What it'll be" (since 12/16/26 "What it'll look
+like", on the mint band of the Shamrock skin — still the house polaroids). All three are cropped to the same 3:4
 so they read as prints off one camera; the third is a landscape original and is
 centre-cropped. Letting it keep its native 4:3 left it 210px shorter than its
 neighbours and the row read as a broken grid. Captions moved off the `.photo`
@@ -985,6 +1087,11 @@ links to. It was "What's worth leaving for".
   the 12th; the Brady Street page says "raised over $20,000" where the other
   two and this site say $22,000.
 - **What becomes of the Haunted page** now that the crawl has happened.
+- **Shamrock, from the owners** (see "Event skins"): the real logo art (or
+  clear self-hosting Shrikhand), the start and finish time, which district
+  gets which lanyard colour, the district copy and bar counts, prices, the
+  2027 charity list, the lanyard sponsor and music lineup, check-in and
+  transfer policy, and the sale date.
 - `images/og/default.jpg` says "Since 2018" over a Halloween frame. 12 Bars is
   in its thirteenth year (since 2013) and Shamrock its eighteenth, so "since
   2018" reads oddly next to them — worth checking with the owners.
