@@ -471,6 +471,17 @@ Still deliberately restrained, but no longer absent:
   off entirely under reduced motion.
 - **Body links** draw a rule that thickens on hover, so colour is no longer the
   only affordance (WCAG 1.4.1).
+- **The pile** (12/16/26). On a phone (below 561px) a polaroid row marked
+  `.pile` stacks as you scroll instead of running as one tall column: each
+  print rises, lands on the one before with a small settle, the one beneath
+  sinks back, and the pile then leaves together — about a third less scroll.
+  All five polaroid rows opt in (homepage x2, Haunted, 12 Bars, Shamrock).
+  The stacking is plain `position:sticky` (works with scripts blocked);
+  `pile()` in `bss.js` only adds the landed/buried states. Wider screens are
+  untouched. Gotcha: an `overflow:hidden` on any ancestor kills sticky —
+  see "THE PILE" in `bss.css`.
+- **The Shamrock page moves more than the rest of the site, on purpose** —
+  see "Event skins", Motion.
 
 ## Performance
 
@@ -805,9 +816,10 @@ anywhere else. Shamrock Shuffle is the first. Files:
 
 - `css/event-skin.css` — the skin. Its header lists the rules; sections
   are numbered (1 settings, 2 surfaces, 3 type, 4 lockup, 5 seasons,
-  6 info block, 7 district picker, 8 what you get, 9 FAQ, 10 shamrocks).
-- `js/event-skin.js` — seasons, the review switcher, the lockup's sway.
-  The page works with it blocked.
+  6 info block, 7 district picker, 8 what you get, 9 FAQ, 10 shamrocks,
+  11 the ribbon, 12 the shamrocks in motion, 13 the photo band).
+- `js/event-skin.js` — seasons, the review switcher, the sway, and the
+  scroll's push on the ribbon. The page works with it blocked.
 - `bin-shamrock.py` — owns the shamrock drawing and writes it into the
   CSS (`--sk-glyph`). Edit the drawing there, run it with `--write`.
 
@@ -835,14 +847,58 @@ edges, the reveal and the count-up. A skin surface (`.sk-light`,
 tokens, the move `.on-white` makes, so those pieces read right on the
 event's grounds with no rules of their own.
 
+**The second pass (12/16, same day), from review.** The info block lost
+its lime dividers (each area is a clover in its colour over its name, and
+links to its card); the charity list is held back (below); the clover in
+the lockup is a lit spring-green gradient; the lockup's tilt is the
+`rotate` property, so the cards' house hover lifts it without flattening
+it; the page closes on "So, are we shuffling?" in the lockup's build;
+flag orange took on more (below); one band got a photograph; and the
+polaroid rows pile up on phones site-wide (see "Photography").
+
 **Type, with restraint.** Two event faces, one job each: Lilita One for
-section headlines, district names and the big figure; Shrikhand for the
-lockup and nothing else. Labels, buttons, chips and body copy stay in the
+section headlines, district names, the ribbon and the big figure;
+Shrikhand for the lockup and the page's closing line, built the same way,
+and nothing else. Labels, buttons, chips and body copy stay in the
 house's Space Grotesk.
 
-**Motion.** One signature moment — "Shuffle!" sways in the hero, letter
-by letter — on top of the house reveal and count-up. Off for reduced
-motion. The owners have said motion was "too much" before.
+**Flag orange** (`--sk-pop`, `#FF863A`) is the page's accent and is only
+ever a FILL or a mark, never small type (as text it needs `#B4500F`): the
+ribbon, the hero's ticket, every button on pub green (hover turns cream —
+an orange outline there would put the type at 3.1:1), the "Sold out"
+stamps, the strike through a sold district, the open FAQ mark, the clover
+before every section label and a few of the margin clovers.
+
+**The ribbon** is the event's facts (date, "Est. 2010", four districts,
+Milwaukee, 21+) on an orange band laid across the seam where the cream
+info panel meets the pub-green picker — green, cream and orange in one
+place. A marquee; the page's scroll pushes it (faster down, backwards up)
+and it eases back. Its run is written three times in the markup so the
+loop has no seam: edit all three.
+
+**The photo band.** The charity band is the house's `.band--shot`,
+printed as a green duotone (`mix-blend-mode:luminosity` over pub green)
+under a plate darkest where the type sits. Its contrast was MEASURED: the
+band rebuilt in a canvas with the same blend, filter and plate, every
+pixel behind each line sampled (the house `_audit.js` does not model the
+blend). Worst pixel, at 1600 / 1280 / 768 / 375px: the 13px lime label
+5.1 / 4.8 / 6.0 / 4.8 (needs 4.5), the figure 3.6 / 3.35 / 5.5 / 5.2 and
+the caption 7.3 / 7.4 / 9.4 / 8.7 (need 3). Below 861px the plate is
+wider, because there the type runs nearly edge to edge. The first pass, at full picture brightness, put the figure at 1.1:1
+over the brightest faces — if the picture changes, re-measure.
+
+**Motion.** The owners said "too much" once; on 12/16 they asked for this
+page "electric and alive". So the clovers move — but each only on a cue,
+quickly, and never in a loop: the lockup's clover turns as the hero
+appears and under the pointer; the four areas' clovers pop in and turn
+when hovered; each section label's clover pops with its heading; the
+kit's bullets tick in; "Sold out" lands like a stamp; a burst of clovers
+flies out when the charity figure finishes counting; the margin clovers
+turn and drift with the scroll (scroll-linked, so Firefox leaves them
+still). The only loops are the two swaying words ("Shuffle!",
+"shuffling?") and the ribbon. All of it rides the house reveal's
+`.is-in`, so none of it needs its own script, and reduced motion turns
+every bit of it off.
 
 ### Seasons — one page for the event's whole life
 
@@ -852,7 +908,7 @@ motion. The owners have said motion was "too much" before.
 |---|---|
 | `save` (now) | Not on sale yet; follow on Instagram; each district "Drops soon" |
 | `onsale` | On sale now; a ticket and a price on each district |
-| `selling` | "Two districts left"; Water and Brady greyed "Sold out" |
+| `selling` | "Two districts left"; Water and Brady stamped "Sold out" in the picker and crossed off the four-areas list |
 | `dayof` | Happening today; each district links to its specials |
 | `recap` | That's a wrap on #18; see the photos |
 
@@ -863,11 +919,19 @@ bottom flips seasons; on a deployed page add `?review` (then `?season=`
 works too). Without `?review`, a link cannot change what the page claims.
 
 **Placeholders** are tagged `.sk-ph` and show only in review: district
-copy, bar counts, prices ($35), the charity list (2026's), the lanyard
-sponsor, the music lineup, the sale date, check-in and transfer policy.
-The words beside each tag show to everyone, so confirm or replace them
-before launch. Also unconfirmed and untagged: **noon–6pm** (hero and
-closing line) and **which district gets which colour**.
+copy, bar counts, prices ($35), the lanyard sponsor, the music lineup, the
+sale date, check-in and transfer policy. The words beside each tag show to
+everyone, so confirm or replace them before launch. Also unconfirmed and
+untagged: **noon–6pm** (hero and closing line) and **which district gets
+which colour**.
+
+**Held back entirely: the charity list.** The five names ("Proudly
+benefiting") were read off the 2026 poster, so they are last year's.
+The block carries `.sk-review-only`: hidden from every visitor, shown in
+review inside a dashed frame. When the owners confirm 2027's list, update
+the names and take the class off. The charity FIGURE ($133,000+) is the
+live site's own and stays. "Est. 2010" is printed on the event's shirt
+(`images/shamrock-shuffle-polaroid-3.jpg`).
 
 ### When Shamrock goes on sale — every place that changes
 
@@ -1090,8 +1154,10 @@ links to. It was "What's worth leaving for".
 - **Shamrock, from the owners** (see "Event skins"): the real logo art (or
   clear self-hosting Shrikhand), the start and finish time, which district
   gets which lanyard colour, the district copy and bar counts, prices, the
-  2027 charity list, the lanyard sponsor and music lineup, check-in and
-  transfer policy, and the sale date.
+  2027 charity list (hidden until then), the lanyard sponsor and music
+  lineup, check-in and transfer policy, and the sale date. And more
+  photographs: the page has four Shamrock pictures between the hero, three
+  prints and the photo band, so one print is a crop of the hero.
 - `images/og/default.jpg` says "Since 2018" over a Halloween frame. 12 Bars is
   in its thirteenth year (since 2013) and Shamrock its eighteenth, so "since
   2018" reads oddly next to them — worth checking with the owners.

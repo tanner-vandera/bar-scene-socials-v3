@@ -657,16 +657,30 @@ html.sk-reviewing .sk-review-only{display:block !important; outline:2px dashed r
 .sk-shot > .band__bg{background:var(--sk-deep)}
 /* MEASURED, not by eye (12/16, the band rebuilt in a canvas with the
    same blend, filter and plate, every pixel behind each line sampled):
-   the 13px lime label 4.7:1 at its worst pixel against 4.5, the figure
-   3.3:1 against 3.0, the caption 7:1. The first pass, with the picture
-   at full brightness, put the figure at 1.1:1 over the brightest faces
-   — keep the brightness down if the picture changes, and re-measure. */
+   worst pixel, against 4.5 for the 13px lime label and 3.0 for the rest —
+     1600px  label 5.1  figure 3.6  caption 7.3
+     1280px  label 4.8  figure 3.35 caption 7.4
+      768px  label 6.0  figure 5.5  caption 9.4   (the wider plate below)
+      375px  label 4.8  figure 5.2  caption 8.7   (the wider plate below)
+   The first pass, with the picture at full brightness, put the figure at
+   1.1:1 over the brightest faces — keep the brightness down if the
+   picture changes, and re-measure at every width. */
 .sk-shot > .band__bg img{object-position:50% 38%; mix-blend-mode:luminosity; filter:contrast(1.05) brightness(.68)}
 /* the plate: darkest behind the type, lighter toward the edges */
 .sk-shot > .band__bg::after{
   background:
     radial-gradient(75% 70% at 50% 50%, rgba(0,34,26,.8) 0%, rgba(0,34,26,.5) 70%, rgba(0,34,26,.25) 100%),
     linear-gradient(180deg, rgba(0,40,31,.45), rgba(0,40,31,0) 40%, rgba(0,40,31,.5));
+}
+/* On a phone or tablet the type runs nearly edge to edge, past the
+   desktop plate's dark centre — measured at 375px that left the label at
+   2.4:1. So below 861px the plate widens and deepens at the edges. */
+@media (max-width:860px){
+  .sk-shot > .band__bg::after{
+    background:
+      radial-gradient(150% 85% at 50% 50%, rgba(0,34,26,.8) 0%, rgba(0,34,26,.6) 70%, rgba(0,34,26,.4) 100%),
+      linear-gradient(180deg, rgba(0,40,31,.45), rgba(0,40,31,0) 40%, rgba(0,40,31,.5));
+  }
 }
 /* the figure reads --green-on (inline, per the note in the markup):
    here that token is the lime, 4.7:1 on bare pub green and far more on
