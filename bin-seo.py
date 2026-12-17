@@ -9,7 +9,7 @@ SITE = 'https://www.barscenesocials.com'
 # Cache-bust token for assets replaced UNDER THEIR EXISTING NAME. Kept in
 # step with the stylesheets by bin-bump.sh, which rewrites every ?v= in the
 # HTML; the value here only matters when this script regenerates the block.
-ASSET_V = '1796785046'
+ASSET_V = '1797470419'
 TIX  = 'https://www.ticketsignup.io/TicketEvent/HauntedBarHopOnBrady'
 IG   = 'https://www.instagram.com/barscenesocials/'
 
@@ -89,9 +89,11 @@ PAGES = {
    # in December should not open on Spider-Men. Back to 'default' after.
    url='/', slug='12barsofchristmas',
    title="Bar Scene Socials — Milwaukee's Most Anticipated Bar Crawls",
-   # Leads with whichever event is on sale — 12 Bars from 11/2/26.
-   desc=("12 Bars of Christmas, Saturday 12/12/26 — Milwaukee's ugly sweater bar crawl on "
-         "three streets, benefiting Toys for Tots. Tickets $15.63. 21+."),
+   # Leads with whichever event is on sale — 12 Bars from 11/2/26. Since
+   # 12/16/26 nothing is: 12 Bars is a wrap and Shamrock is not on sale
+   # yet, so it says both, with no price.
+   desc=("Milwaukee's bar crawls. 12 Bars of Christmas 2026 was a wrap — thanks for raising a mug "
+         "for Toys for Tots. Next up: Shamrock Shuffle 18 on 3/6/27. 21+."),
    ogtype='website',
    ld=[{"@context":"https://schema.org","@graph":[
         ORG,
@@ -121,8 +123,12 @@ PAGES = {
    # December; "12 Bars of Christmas" alone is a phrase many cities share,
    # so Milwaukee goes in the title, not just the description.
    title="12 Bars of Christmas 2026 — Milwaukee Ugly Sweater Bar Crawl",
-   desc=("Saturday 12/12/26, 12–5pm. Pick Brady Street, Water Street or MLK & Third. "
-         "Holiday mug, lanyard, donation to Toys for Tots. Tickets $15.63. 21+."),
+   # Past tense since 12/16/26, the way Haunted's went on 11/2/26: the
+   # 2026 crawl has happened, and a snippet that reads as a live sale
+   # sends people to a page with no tickets.
+   # Kept under ~155 characters, where Google cuts a snippet off.
+   desc=("Milwaukee's ugly sweater bar crawl on Brady, Water and MLK & Third, 12–5pm. Holiday "
+         "mug, lanyard, Toys for Tots. 2026 was a wrap — join us next year. 21+."),
    ogtype='article',
    # 12pm start confirmed by TicketSignup (11/2). PLACEHOLDER: the 5pm
    # finish is last year's, shown on the page too until the owners confirm
@@ -137,7 +143,12 @@ PAGES = {
         "Choose from three streets — Brady, Water or MLK & Third. Every ticket includes a "
         "holiday drinking mug, a passport lanyard with food and drink specials, no cover, and a "
         "donation to Toys for Tots, which this crawl has raised over $22,000 for since 2013. 21+.",
-        offers=xmas_offers())]),
+        # No offers since 12/16/26: the crawl has happened and no page sells
+        # tickets any more (trap 2 in README "Search & sharing": a fake
+        # InStock offer is worse than none). XMAS_TIX, XMAS_PRICE and
+        # xmas_offers() above stay for next December — put
+        # offers=xmas_offers() back when the street links are live again.
+        )]),
 
  'shamrockshuffle.html': dict(
    url='/shamrockshuffle', slug='shamrockshuffle',
@@ -152,9 +163,12 @@ PAGES = {
 
  'tickets.html': dict(
    url='/tickets', slug='12barsofchristmas',
-   title="Tickets — 12 Bars of Christmas, Milwaukee 12/12/26",
-   desc=("12 Bars of Christmas tickets, 12/12/26: Brady Street, Water Street or MLK & Third. "
-         "$15.63, or $52.67 for a team of four. Mug and lanyard included. 21+."),
+   # Since 12/16/26 nothing is on sale, so the title names no event and the
+   # description says so plainly. Was "Tickets — 12 Bars of Christmas,
+   # Milwaukee 12/12/26" with the $15.63 / $52.67 prices.
+   title="Tickets — Bar Scene Socials, Milwaukee Bar Crawls",
+   desc=("Nothing on sale right now: 12 Bars of Christmas 2026 was a wrap. Shamrock Shuffle 18 "
+         "is Saturday 3/6/27 in Milwaukee — not on sale yet. 21+."),
    ogtype='website', ld=[]),
 
  'happeningnow.html': dict(
@@ -174,8 +188,9 @@ PAGES = {
  'about.html': dict(
    url='/about', slug='default',
    title="About — Bar Scene Socials, Milwaukee Bar Crawls",
-   desc=("We host Milwaukee’s most anticipated bar crawl traditions: 12 Bars of Christmas, "
-         "the Shamrock Shuffle and the Haunted Bar Hop. Local organizers, 21+."),
+   # Events in the page's own season order (next, then just wrapped).
+   desc=("We host Milwaukee’s most anticipated bar crawl traditions: the Shamrock Shuffle, "
+         "12 Bars of Christmas and the Haunted Bar Hop. Local organizers, 21+."),
    ogtype='website', ld=[]),
 
  'contact.html': dict(

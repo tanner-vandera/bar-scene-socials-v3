@@ -16,13 +16,22 @@
      and the three street cards there hand off to TicketSignup.
      Internal, so it opens in the same tab (see TIX_EXT below). When the
      next event sells through one link, point this at it again and set
-     TIX_EXT back to true. Was the Haunted Bar Hop checkout until 11/2/26. */
-  var TIX     = '/12barsofchristmas#streets';
+     TIX_EXT back to true. Was the Haunted Bar Hop checkout until 11/2/26,
+     and the 12 Bars street picker (/12barsofchristmas#streets) until
+     12/16/26.
+     SINCE 12/16/26 NOTHING IS ON SALE: 12 Bars has wrapped and Shamrock
+     (3/6/27) is not on sale yet. The chrome goes to /tickets, which says
+     exactly that and shows what is next, rather than to a picker that no
+     longer exists. When Shamrock goes on sale, point this at its checkout
+     (TIX_EXT true) or its page, and put TIX_SUB back to "<event> · <date>". */
+  var TIX     = '/tickets';
   var TIX_EXT = false;
-  var TIX_SUB = '12 Bars of Christmas · 12/12/26';
-  /* The date printed on a ticket's two stubs when the markup gives none.
-     The Haunted page's tickets carry their own data-date="10/31/26". */
-  var TIX_DATE = '12/12/26';
+  var TIX_SUB = 'All tickets';
+  /* The date printed on a ticket's two stubs when the markup gives none —
+     in practice the drawer ticket. The next crawl's date (Shamrock) since
+     12/16/26; it was 12/12/26. The Haunted page's tickets carry their own
+     data-date="10/31/26". */
+  var TIX_DATE = '3/6/27';
   function tixAttrs() {
     return TIX_EXT ? ' target="_blank" rel="noopener noreferrer"' : '';
   }
@@ -118,10 +127,13 @@
      the header is the real logo and the ticket. */
   /* In season order from today: the one on sale first, then the next one,
      then the one that just wrapped. Haunted stays in the nav because its
-     page is still up (the owners have not decided what it becomes). */
+     page is still up (the owners have not decided what it becomes).
+     Since 12/16/26 nothing is on sale, so it is next (Shamrock), then the
+     two that have wrapped, most recent first — 12 Bars moved down the way
+     Haunted did on 11/2/26. */
   var NAV = [
-    { href: '/12barsofchristmas',       label: '12 Bars of Christmas', key: 'christmas' },
     { href: '/shamrockshuffle',        label: 'Shamrock Shuffle',     key: 'shamrock' },
+    { href: '/12barsofchristmas',       label: '12 Bars of Christmas', key: 'christmas' },
     { href: '/hauntedbarhop', label: 'Haunted Bar Hop',      key: 'halloween' }
   ];
   var MORE = [
@@ -337,12 +349,13 @@
          The 12th is a Saturday, the same last-column square the 31st is,
          so the card hangs and overruns exactly the way that one does.
          No venue yet, so the line under the name is the city. */
-      /* PLACEHOLDER time: 12pm is last year's start, until confirmed.
-         The chip read "Early bird till 11/15" until general admission
-         opened on 11/16; it now matches the "On sale now" stickers. */
+      /* The chip read "Early bird till 11/15" until general admission
+         opened on 11/16, then "On sale now" (bright green, chipGo) until
+         12/16/26. Since then it is "That's a wrap", plain, the same as the
+         Haunted square on Oct 31. */
       12: { name: '12 Bars of Christmas', where: '3 streets · 12pm',
             ours: true, theme: 'red', href: '/12barsofchristmas',
-            chip: 'On sale now', chipGo: true, shot: '12bars-of-christmas-hero-2.jpg',
+            chip: 'That’s a wrap', shot: '12bars-of-christmas-hero-2.jpg',
             pos: '50% 52%' }
     },
     pins: {
@@ -1024,9 +1037,12 @@
     return '' +
     '<footer class="ftr grain grain--dark"><div class="shell" style="padding-top:clamp(44px,5vw,76px)">' +
       '<div class="ftr__grid">' +
-        // PLACEHOLDER time — last year's 12–5pm, until this year's is confirmed.
-        '<div><p class="ftr__h">When</p><p class="small">Saturday 12/12/26<br>12–5pm</p></div>' +
-        '<div><p class="ftr__h">Where</p><p class="small">Brady, Water &amp; MLK/Third<br>Milwaukee, Wisconsin</p></div>' +
+        // The next crawl. 12 Bars (Saturday 12/12/26, 12–5pm, Brady, Water
+        // & MLK/Third) until 12/16/26; Shamrock since. It has a date but no
+        // time or route yet, so the second lines say only what the
+        // Shamrock page says.
+        '<div><p class="ftr__h">When</p><p class="small">Saturday 3/6/27<br>Save the date</p></div>' +
+        '<div><p class="ftr__h">Where</p><p class="small">Shamrock Shuffle 18<br>Milwaukee, Wisconsin</p></div>' +
         '<div><p class="ftr__h">Who</p><p class="small">21 and over<br>You\'re never too old for fun</p></div>' +
         '<div><p class="ftr__h">Find us</p><p class="small">' +
           // rel on the external link: noopener closes the window.opener
