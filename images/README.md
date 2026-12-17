@@ -12,7 +12,10 @@
 | `12bars-of-christmas-polaroid-2.jpg` | "The mugs" print, homepage and 12 Bars page. The owners' IMG_9020, resized to 1800 wide. |
 | `12bars-of-christmas-polaroid.jpg` | "The cheer" print (homepage, 12 Bars page) and the tickets page print. |
 | `toys-for-tots-logo.webp` | The official Toys for Tots logo (owners cleared it, 11/2/26), under the $22,000+ figure on the 12 Bars page and homepage. Red on a SOLID WHITE box — drawn with `mix-blend-mode:multiply` (`.t4t-logo`) so the white drops out. Not our mark: do not recolour or crop it. |
-| `shamrock-shuffle-hero.jpg` | Shamrock hero. |
+| `shamrock-shuffle-hero.jpg` | Shamrock hero, and the source of `shamrock-shuffle-polaroid-4.jpg`. |
+| `shamrock-shuffle-polaroid-1.jpg` | The green-lit night shot (the DJ booth, a "Third Street" lanyard). Since 12/16/26 the ground of the Shamrock page's charity band, printed as a green duotone — no longer one of the taped prints. |
+| `shamrock-shuffle-polaroid-2.jpg` / `-3.jpg` | "Friends" (the Brady Street lanyards) and "Vibes" (the top hat; the "EST. 2010" shirt) prints on the Shamrock page. |
+| `shamrock-shuffle-polaroid-4.jpg` | "Packed", the first Shamrock print (12/16/26): a 630x840 crop of the hero's crowd photo, the end of the bar under the lantern. A stand-in until there are more Shamrock photos to choose from. |
 | `shamrock-shuffle-card.jpg` | Shamrock event card (homepage, about, tickets) and, since 12/16/26, the "Up next" card at the foot of the 12 Bars and Haunted pages. |
 | `skeleton-hand.svg` | The pointing hand anchoring each of the three costume-contest prizes on the Haunted page. Painted as a **CSS mask** (`.prize__hand`), like `bss-logo.png`, so it takes its colour from the element — do not add a recoloured copy. Cropped tight and pointing UP at 0deg; the three angles are set per column in `bss.css`. |
 | `cursors/*.svg` | The drawn pointer — `logo` (default), `ghost`, `clover`, `snowflake`. One per page, picked by `CURSOR_FOR` in `bss.js`. Two-tone and untinted; see `cursors/README.md`. |

@@ -1272,6 +1272,71 @@
      an IntersectionObserver misses elements that are scrolled past between
      ticks. Worst case here is only a missed strike, but there is no reason
      to keep two different answers to the same question in one file. */
+  /* THE PILE (bss.css, "THE PILE"). On a phone a .pile row of polaroids
+     stacks with position:sticky — that part is pure CSS. This only marks
+     each print .is-landed once it reaches its place on the pile, and the
+     one beneath it .is-buried, so the CSS can settle one and sink the
+     other. "Reached its place" is worked out from the ROW's position and
+     each print's place in the flow, never from the print's own box: the
+     print is tilted and scaled, so its bounding box is not where it sits.
+     Does nothing above 560px or under reduced motion, and lets go of
+     every class when the screen widens. */
+  function pile() {
+    var rows = [].slice.call(document.querySelectorAll('.pile'));
+    if (!rows.length || !window.matchMedia) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var phone = window.matchMedia('(max-width:560px)');
+    var layout = [];
+
+    function measure() {
+      layout = rows.map(function (row) {
+        var kids = [].slice.call(row.children), y = 0;
+        return kids.map(function (el, i) {
+          var cs = getComputedStyle(el);
+          if (i) y += parseFloat(cs.marginTop) || 0;
+          var at = { el: el, flow: y, top: parseFloat(cs.top) || 0 };
+          y += el.offsetHeight;
+          return at;
+        });
+      });
+    }
+    function clear() {
+      rows.forEach(function (row) {
+        row.classList.remove('is-piling');
+        [].forEach.call(row.children, function (el) { el.classList.remove('is-landed', 'is-buried'); });
+      });
+    }
+    var ticking = false;
+    function check() {
+      ticking = false;
+      if (!phone.matches) return;
+      rows.forEach(function (row, r) {
+        var rowTop = row.getBoundingClientRect().top, items = layout[r] || [];
+        items.forEach(function (it, i) {
+          var landed = rowTop + it.flow <= it.top + 0.5;
+          var next = items[i + 1];
+          var buried = !!next && rowTop + next.flow <= next.top + 0.5;
+          it.el.classList.toggle('is-landed', landed);
+          it.el.classList.toggle('is-buried', buried);
+        });
+      });
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+    function sync() {
+      if (phone.matches) {
+        rows.forEach(function (row) { row.classList.add('is-piling'); });
+        measure(); check();
+      } else clear();
+    }
+    sync();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', sync);
+    if (phone.addEventListener) phone.addEventListener('change', sync);
+    /* heights change once the pictures and the real faces arrive */
+    window.addEventListener('load', sync);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+  }
+
   function ignite() {
     var reduced = window.matchMedia &&
                   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1651,6 +1716,7 @@
 
     reveal();
     countUp();
+    pile();
     drop();
     ignite();
     cursor();

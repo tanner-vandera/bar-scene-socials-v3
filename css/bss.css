@@ -2285,6 +2285,68 @@ a.taped:focus-visible{outline:3px solid var(--orange); outline-offset:4px}
 }
 
 /* ============================================================
+   THE PILE — a row of polaroids, on a phone, stacks as you scroll
+   Added 12/16. Below 561px a .c-3 / .c-4 row of polaroids collapses to
+   one column, and three full-width prints ran ~1,350px of scrolling
+   (four square bar prints on the homepage, ~1,650px). Opt a row in with
+   .pile and, on a phone only, it becomes a pile instead: each print
+   rises, lands on the one before with a small settle, and the one
+   underneath sinks back a touch. Then the pile leaves together. About
+   a third less scroll, and the prints read as a set, which is what they
+   are. Wider screens are untouched — the row stays a row.
+
+   The stacking itself is plain position:sticky, so it works with every
+   script blocked and under reduced motion. js/bss.js pile() only adds
+   the two states that make it feel physical:
+     .is-landed  this print has reached its place on the pile
+     .is-buried  the next print has landed on top of it
+   Before it lands a print is "in the hand": a touch larger and more
+   tilted, shadow further off. Composed from the same --rot/--sc
+   variables the reveal and the hover use, so nothing fights.
+
+   Measurements: --pile-w is the print's width; --pile-step is how much
+   scroll each print takes to arrive (~a third of the screen); each print
+   sticks --pile-off further down than the last, so the earlier ones
+   peek out above it. The margin pulls each print up over the one before
+   in the flow, so the arrivals are --pile-step apart, not a full print
+   apart. The bottom padding gives the finished pile a beat on screen
+   before it scrolls away. Gotchas: an overflow:hidden on ANY ancestor
+   kills sticky (that is why main clips rather than hides — see "NO
+   SIDEWAYS SCROLL"), and --hdr-h must stay the fixed header's height.
+   ============================================================ */
+@media (max-width:560px){
+  .pile{
+    --pile-w:min(84vw, 330px); --pile-step:clamp(190px, 30svh, 270px); --pile-off:11px;
+    display:block; padding-bottom:calc(var(--pile-off) * 3 + 70px);
+  }
+  .pile > .taped{
+    --pile-h:calc((var(--pile-w) - 22px) * 4 / 3 + 51px);
+    position:sticky; top:calc(var(--hdr-h) + 30px + var(--pile-i, 0) * var(--pile-off));
+    width:var(--pile-w); margin-inline:auto;
+    /* the pile's tilts run a little wider than the row's: tossed, not filed */
+    --rot:calc(var(--tilt) * 1.7);
+  }
+  .pile > .taped:has(.ar-1){--pile-h:calc(var(--pile-w) + 29px)}
+  .pile > .taped + .taped{margin-top:calc(var(--pile-step) - var(--pile-h))}
+  .pile > .taped:nth-child(2){--pile-i:1}
+  .pile > .taped:nth-child(3){--pile-i:2}
+  .pile > .taped:nth-child(4){--pile-i:3}
+}
+@media (max-width:560px) and (prefers-reduced-motion:no-preference){
+  /* in the hand, then down on the pile with a little overshoot */
+  .pile.is-piling > .taped{--sc:1.035; --rot:calc(var(--tilt) * 1.7 + 2.5deg); box-shadow:9px 13px 0 rgba(0,0,0,.28)}
+  .pile.is-piling > .taped.is-landed{--sc:1; --rot:calc(var(--tilt) * 1.7); box-shadow:4px 6px 0 rgba(0,0,0,.42)}
+  .pile.is-piling > .taped.is-buried{--sc:.955}
+  .pile.is-piling > .taped,
+  .has-js .pile.is-piling[data-reveal] > .taped,
+  .has-js .pile.is-piling[data-reveal] > .taped.is-in{
+    transition:opacity .62s var(--ease),
+               transform .38s cubic-bezier(.3,1.45,.5,1),
+               box-shadow .3s var(--ease);
+  }
+}
+
+/* ============================================================
    COLLAGE GRID — thin ink lines, unequal cells
    ============================================================ */
 
