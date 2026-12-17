@@ -82,7 +82,14 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
     </div>
     <div class="hero__scrim"></div>
     <div class="hero__inner">
-      <h1 class="d1 fx fx--green fx--neon fx--split"><span class="ink ink--green">Shamrock</span> <br><em class="scr ink ink--white">Shuffle</em> <span class="ink ink--orange">18</span></h1>
+      <p class="hero__meta">The eighteenth annual</p>
+      <!-- The event's lockup (css/event-skin.css, section 4) in place of the
+           house's neon headline: the hero, its photo and scrim are the
+           house's own. "Shuffle!" sways — the skin's one motion. -->
+      <h1 class="sk-lockup" aria-label="Shamrock Shuffle!">
+        <span class="sk-lockup__row" aria-hidden="true">Shamr<i class="sk-o"><b>o</b></i>ck</span>
+        <span class="sk-lockup__row sk-wave" aria-hidden="true">Shuffle!</span>
+      </h1>
       <p class="hero__meta">Saturday 3/6/27<span class="sep">·</span>21+<span class="sep">·</span>save the date</p>
       <span class="sticker sticker--ghost-paper sticker--flat">Not on sale yet</span>
     </div>
@@ -179,5 +186,6 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
      It 404s harmlessly on localhost — data only appears once deployed. -->
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="js/bss.js?v=1797470419"></script>
+<script src="js/event-skin.js?v=1797470419"></script>
 </body>
 </html>
