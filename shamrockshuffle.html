@@ -130,25 +130,35 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
     </span>
     <div class="shell">
       <div class="sk-head sk-head--center" data-reveal>
-        <p class="sk-eyebrow">18 years and counting</p>
+        <!-- "Est. 2010" is printed on the event's own shirt (images/
+             shamrock-shuffle-polaroid-3.jpg); 2010 to 2027 is the 18th. -->
+        <p class="sk-eyebrow">Est. 2010 · 18 years and counting</p>
         <h2 class="sk-h2" style="max-width:16ch">Milwaukee’s biggest St.&nbsp;Patrick’s party</h2>
         <p class="lede">Milwaukee’s most anticipated bar crawl celebration. Celebrate the Irish with a Milwaukee tradition like no other, bringing thousands together for drinks, music, friends, and unforgettable memories.</p>
       </div>
-      <!-- District names and colours: the owners' brief (12/9) — one
-           orange, one golden, two greens. Which district gets which colour
-           is a placeholder until the lanyards are printed. -->
-      <div class="sk-rules" data-reveal>
-        <p class="sk-rules__label">Shuffling across four areas</p>
-        <ul class="sk-rules__items" style="--n:4">
-          <li data-pick="water"><span class="dot"></span><b>Water<br>Street</b></li>
-          <li data-pick="third"><span class="dot"></span><b>Third<br>Street</b><small>MLK Drive</small></li>
-          <li data-pick="brady"><span class="dot"></span><b>Brady<br>Street</b></li>
-          <li data-pick="walkers"><span class="dot"></span><b>Walker’s<br>Point</b><small>2nd &amp; National</small></li>
+      <!-- THE FOUR AREAS — one clover each, in the district's colour, and
+           no rules between them: space does the separating (12/16 review:
+           "ditch the green lines"). Each name jumps to its card in the
+           picker below. District names and colours: the owners' brief
+           (12/9) — one orange, one golden, two greens. Which district gets
+           which colour is a placeholder until the lanyards are printed. -->
+      <div class="sk-areas">
+        <p class="sk-eyebrow">Shuffling across four areas</p>
+        <ul class="sk-areas__list" data-reveal>
+          <li data-pick="water" data-sold-when="selling"><a href="#d-water"><span class="sk-areas__clover" aria-hidden="true"></span><b>Water<br>Street</b><small class="sk-areas__gone">Sold out</small></a></li>
+          <li data-pick="third"><a href="#d-third"><span class="sk-areas__clover" aria-hidden="true"></span><b>Third<br>Street</b><small>MLK Drive</small><small class="sk-areas__gone">Sold out</small></a></li>
+          <li data-pick="brady" data-sold-when="selling"><a href="#d-brady"><span class="sk-areas__clover" aria-hidden="true"></span><b>Brady<br>Street</b><small class="sk-areas__gone">Sold out</small></a></li>
+          <li data-pick="walkers"><a href="#d-walkers"><span class="sk-areas__clover" aria-hidden="true"></span><b>Walker’s<br>Point</b><small>2nd &amp; National</small><small class="sk-areas__gone">Sold out</small></a></li>
         </ul>
       </div>
-      <div class="sk-rules sk-rules--list" data-reveal>
-        <p class="sk-rules__label">Proudly benefiting <span class="sk-ph">2026 list</span></p>
-        <ul class="sk-rules__items">
+      <!-- THE CHARITIES — HIDDEN FROM VISITORS until the owners confirm the
+           2027 list. These five were read off the 2026 poster, so they are
+           last year's, not this year's. .sk-review-only shows the block in
+           review (localhost or ?review) and nowhere else. To publish it:
+           confirm the names, then take the class off. -->
+      <div class="sk-benefit sk-review-only">
+        <p class="sk-eyebrow">Proudly benefiting <span class="sk-ph">hidden until the 2027 list is confirmed</span></p>
+        <ul class="sk-benefit__list">
           <li>City Champs</li><li>Kinship</li><li>Boys &amp; Girls Club</li><li>MS Run the US</li><li>Westown Association</li>
         </ul>
       </div>
@@ -181,7 +191,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
       </div>
       <div class="sk-center" data-when="selling"><p class="sk-notice">Pssst — Water and Brady are already gone</p></div>
       <div class="stubs sk-districts" data-reveal>
-        <article class="stub sk-light sk-district" data-pick="water" data-sold-when="selling">
+        <article class="stub sk-light sk-district" id="d-water" data-pick="water" data-sold-when="selling">
           <p class="sk-district__field"><small>District 1</small>Water<br>Street</p>
           <p class="stub__note">The classic. Packed, loud, and always the first to go. <span class="sk-ph">copy</span></p>
           <ul class="sk-district__facts"><li>Downtown</li><li>12 bars <span class="sk-ph">tbd</span></li></ul>
@@ -190,7 +200,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
           <div class="sk-district__act" data-when="dayof"><a class="btn" href="#districts">Water specials</a></div>
           <div class="sk-district__sold"><span class="sticker">Gone for 2027</span><a href="#districts">See what’s left</a></div>
         </article>
-        <article class="stub sk-light sk-district" data-pick="third">
+        <article class="stub sk-light sk-district" id="d-third" data-pick="third">
           <p class="sk-district__field"><small>District 2 · MLK Drive</small>Third<br>Street</p>
           <p class="stub__note">Downtown’s biggest stretch, and the biggest of the four. <span class="sk-ph">copy</span></p>
           <ul class="sk-district__facts"><li>Biggest route</li><li>14 bars <span class="sk-ph">tbd</span></li></ul>
@@ -199,7 +209,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
           <div class="sk-district__act" data-when="dayof"><a class="btn" href="#districts">Third specials</a></div>
           <div class="sk-district__sold"><span class="sticker">Gone for 2027</span><a href="#districts">See what’s left</a></div>
         </article>
-        <article class="stub sk-light sk-district" data-pick="brady" data-sold-when="selling">
+        <article class="stub sk-light sk-district" id="d-brady" data-pick="brady" data-sold-when="selling">
           <p class="sk-district__field"><small>District 3</small>Brady<br>Street</p>
           <p class="stub__note">East side. Smaller bars, bigger personalities. <span class="sk-ph">copy</span></p>
           <ul class="sk-district__facts"><li>East side</li><li>10 bars <span class="sk-ph">tbd</span></li></ul>
@@ -208,7 +218,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
           <div class="sk-district__act" data-when="dayof"><a class="btn" href="#districts">Brady specials</a></div>
           <div class="sk-district__sold"><span class="sticker">Gone for 2027</span><a href="#districts">See what’s left</a></div>
         </article>
-        <article class="stub sk-light sk-district" data-pick="walkers">
+        <article class="stub sk-light sk-district" id="d-walkers" data-pick="walkers">
           <p class="sk-district__field"><small>District 4 · 2nd &amp; National</small>Walker’s<br>Point</p>
           <p class="stub__note">The south side crawl, with room to roam. <span class="sk-ph">copy</span></p>
           <ul class="sk-district__facts"><li>South side</li><li>11 bars <span class="sk-ph">tbd</span></li></ul>

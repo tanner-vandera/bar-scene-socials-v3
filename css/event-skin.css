@@ -322,27 +322,69 @@ html[data-season="recap"]   [data-when]:not([data-when~="recap"]){display:none !
 .sk-ph{display:none}
 html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .4em; padding:3px 8px 2px; border-radius:6px; border:1.5px dashed currentColor; font:600 11px/1.2 var(--body); letter-spacing:.04em; text-transform:uppercase; opacity:.75; white-space:nowrap}
 
+/* REVIEW-ONLY BLOCKS — content that is written but not confirmed, kept
+   off the live page entirely (the charity list, until the 2027 one is
+   in). In review it shows with a dashed frame, so nobody mistakes it for
+   something visitors can see. */
+.sk-review-only{display:none !important}
+html.sk-reviewing .sk-review-only{display:block !important; outline:2px dashed rgba(23,48,26,.35); outline-offset:14px; border-radius:6px}
+
 /* Season chips in the hero: the house stickers, one per season. */
 .hero__inner [data-when].sticker{justify-self:center}
 
 /* ============================================================
-   6. THE INFO PANEL — the poster's ruled block
-   A label between two lime rules, then items split by thin rules.
+   6. THE INFO PANEL — the four areas, and who it benefits
+   No rules (12/16: the poster's lime dividers came out). Each area is a
+   clover in its district's colour over its name, and space does the
+   separating. The clovers pop in one after another as the row arrives —
+   the house reveal staggers the items; this only adds the turn.
+   Each area is a link to its card in the picker.
    ============================================================ */
-.sk-rules{max-width:1060px; margin:clamp(36px,5vw,60px) auto 0; text-align:center}
-.sk-rules__label{display:flex; align-items:center; gap:16px; margin:0; font:600 13px/1.2 var(--body); letter-spacing:.18em; text-transform:uppercase; color:var(--sk-brand-text)}
-.sk-rules__label::before,.sk-rules__label::after{content:""; flex:1; height:2px; background:var(--sk-lime)}
-.sk-rules__items{list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
-.sk-rules__items li{padding:4px 12px; display:grid; gap:8px; justify-items:center; align-content:start}
-.sk-rules__items li + li{border-left:2px solid var(--sk-lime)}
-.sk-rules__items b{font:400 clamp(24px,2.6vw,36px)/.95 var(--sk-display); text-transform:uppercase; color:var(--pick-text,var(--sk-ink))}
-.sk-rules__items small{font-size:13px; color:var(--sk-ink-2)}
-.sk-rules__items .dot{width:12px; height:12px; border-radius:50%; background:var(--pick)}
-.sk-rules--list .sk-rules__items{display:flex; flex-wrap:wrap; justify-content:center; gap:6px 0}
-.sk-rules--list .sk-rules__items li{padding:2px 16px; font:600 clamp(15px,1.3vw,17px)/1.3 var(--body); color:var(--sk-ink)}
-@media (max-width:640px){
-  .sk-rules__items{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:20px}
-  .sk-rules__items li:nth-child(odd){border-left:0}
+.sk-areas{max-width:1060px; margin:clamp(44px,5.6vw,76px) auto 0; text-align:center}
+.sk-areas > .sk-eyebrow{margin-bottom:clamp(22px,2.8vw,36px)}
+.sk-areas__list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(24px,3vw,44px) clamp(16px,2.4vw,36px)}
+.sk-areas__list a{display:grid; justify-items:center; align-content:start; gap:12px; text-decoration:none; color:inherit; border-radius:18px; padding:6px 4px 10px}
+.sk-areas__list a:focus-visible{outline:3px solid var(--sk-pop); outline-offset:4px}
+.sk-areas__list b{font:400 clamp(28px,3vw,40px)/.92 var(--sk-display); text-transform:uppercase; letter-spacing:.005em; color:var(--pick-text,var(--sk-ink))}
+.sk-areas__list small{font-size:14px; line-height:1.2; color:var(--sk-ink-2)}
+.sk-areas__clover{
+  --tilt:-10deg;
+  width:clamp(52px,5.4vw,74px); aspect-ratio:1; background:var(--pick); rotate:var(--tilt);
+  -webkit-mask:var(--sk-glyph) center/contain no-repeat; mask:var(--sk-glyph) center/contain no-repeat;
+}
+.sk-areas__list li:nth-child(2) .sk-areas__clover{--tilt:9deg}
+.sk-areas__list li:nth-child(3) .sk-areas__clover{--tilt:-3deg}
+.sk-areas__list li:nth-child(4) .sk-areas__clover{--tilt:14deg}
+@media (prefers-reduced-motion:no-preference){
+  /* in on the reveal: from nothing, a turn and a little overshoot */
+  .has-js .sk-areas__list > li .sk-areas__clover{scale:0}
+  .has-js .sk-areas__list > li.is-in .sk-areas__clover{scale:1; animation:skPop .75s cubic-bezier(.3,1.55,.5,1) backwards}
+  .sk-areas__list > li:nth-child(2) .sk-areas__clover{animation-delay:.09s}
+  .sk-areas__list > li:nth-child(3) .sk-areas__clover{animation-delay:.18s}
+  .sk-areas__list > li:nth-child(4) .sk-areas__clover{animation-delay:.27s}
+  /* and a full turn under the pointer — they are links */
+  .sk-areas__clover{transition:rotate .7s cubic-bezier(.3,1.35,.5,1)}
+  @media (hover:hover){ .sk-areas__list a:hover .sk-areas__clover{rotate:calc(var(--tilt) + 360deg)} }
+}
+@keyframes skPop{from{scale:0; rotate:calc(var(--tilt) - 150deg)} 70%{scale:1.14} to{scale:1; rotate:var(--tilt)}}
+@media (max-width:640px){ .sk-areas__list{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* Selling out: a gone district is crossed off the list in flag orange,
+   its clover greys, and it says so (js/event-skin.js sets .is-sold from
+   data-sold-when, the same as the picker's cards). */
+.sk-areas__gone{display:none}
+.sk-areas__list li.is-sold .sk-areas__clover{background:#C9CBC0}
+.sk-areas__list li.is-sold b{color:#6E7168; text-decoration:line-through .09em var(--sk-pop)}
+.sk-areas__list li.is-sold .sk-areas__gone{display:block; font:700 11px/1 var(--body); letter-spacing:.12em; text-transform:uppercase; color:#B4500F}
+
+/* Who it benefits: names set as a line, a small clover between each,
+   no boxes or rules. */
+.sk-benefit{max-width:900px; margin:clamp(40px,5vw,64px) auto 0; text-align:center}
+.sk-benefit > .sk-eyebrow{margin-bottom:14px}
+.sk-benefit__list{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:8px 0; font:600 clamp(16px,1.4vw,18px)/1.3 var(--body); color:var(--sk-ink)}
+.sk-benefit__list li{display:inline-flex; align-items:center}
+.sk-benefit__list li + li::before{
+  content:""; width:13px; height:13px; margin:0 14px; background:var(--sk-lime); rotate:12deg;
+  -webkit-mask:var(--sk-glyph) center/contain no-repeat; mask:var(--sk-glyph) center/contain no-repeat;
 }
 
 /* ============================================================
@@ -395,6 +437,7 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
   padding:8px 14px; border-radius:999px; background:var(--sk-ink); color:var(--sk-ground);
 }
 #districts{scroll-margin-top:var(--hdr-h, 80px)}
+.sk-district{scroll-margin-top:calc(var(--hdr-h, 80px) + 24px)}
 
 /* the one sharp accent: a selling-out notice */
 .sk-notice{display:inline-block; margin:0 auto clamp(26px,3.2vw,40px); padding:12px 20px; border-radius:999px; background:var(--sk-pop); color:var(--sk-ink); font:700 15px/1.3 var(--body); text-align:center}
