@@ -90,7 +90,7 @@ window.BSS_BOARD = {
     { id: 'nye-hyatt-lets-go-dancing', date: '2026-12-31', time: '9pm–1am', name: 'Let’s Go Dancing — NYE at Vue Rooftop Ballroom', where: 'Hyatt Regency Milwaukee', address: '333 W Kilbourn Ave, Milwaukee, WI 53203', cat: 'nights', priority: 2,
       href: 'https://www.milwaukeemag.com/close-out-2026-at-these-new-years-eve-events/', note: 'Live DJs including BG GOOD.' },
     { id: 'nye-cooperage-la-gozadera', date: '2026-12-31', time: '8pm–2am', name: 'La Gozadera Social MKE: New Year’s Eve', where: 'The Cooperage, Walker’s Point', address: '822 S Water St, Milwaukee, WI 53204', cat: 'nights', priority: 2, price: '$20',
-      href: 'https://www.wpr.org/event/la-gozadera-social-mke-new-years-eve-at-the-cooperage/' },
+      href: 'https://www.wpr.org/event/la-gozadera-social-mke-new-years-eve-at-the-cooperage' },
     { id: 'nye-xray-glow-party', date: '2026-12-31', time: '9pm–2am', name: 'NYE 2027 Blacklight Glow Party ft. Goth Barge & Subspace', where: 'X-Ray Arcade, Cudahy', address: '5036 S Packard Ave, Cudahy, WI 53110', cat: 'nights', priority: 3, price: '$10 at door', age: '18+',
       href: 'https://www.wpr.org/event/nye-2027-blacklight-glow-party-ft-goth-barge-and-subspace/' },
 
@@ -104,7 +104,7 @@ window.BSS_BOARD = {
     { id: 'mubb-vs-creighton', date: '2027-01-20', time: '6pm', name: 'Marquette vs. Creighton', where: 'Fiserv Forum', cat: 'sports', priority: 3,
       href: 'https://gomarquette.com/sports/mens-basketball/schedule' },
     { id: 'marker-uwm-spring-term-start', date: '2027-01-25', name: 'UWM spring classes begin', cat: 'dates', marker: true, priority: 3,
-      href: 'https://uwm.edu/secu/calendars/' },
+      href: 'https://uwm.edu/secu/resources/calendars-schedules/academic-year-calendar-2026-27/' },
     { id: 'mubb-vs-butler', date: '2027-01-30', time: '12:30pm', name: 'Marquette vs. Butler', where: 'Fiserv Forum', cat: 'sports', priority: 2,
       href: 'https://gomarquette.com/sports/mens-basketball/schedule' },
     { id: 'fiserv-dwts-live-2027', date: '2027-01-31', time: '7:30pm', name: 'Dancing with the Stars: Live! 2027 Tour', where: 'Fiserv Forum', cat: 'nights', priority: 3,
@@ -139,32 +139,32 @@ window.BSS_BOARD = {
 
     /* ── March 2027 ───────────────────────────────────────── */
     { id: 'fiserv-phoebe-bridgers-2027', date: '2027-03-04', time: '7:30pm', name: 'Phoebe Bridgers — The Lost Tour', where: 'Fiserv Forum', cat: 'music', priority: 1,
-      href: 'https://www.fiservforum.com/events', cta: 'Tickets', note: 'Support: Paper Wings.' },
+      href: 'https://www.fiservforum.com/events/detail/phoebe-bridgers', cta: 'Tickets', note: 'Support: Paper Wings.' },
     { id: 'fiserv-pbr-2027', date: '2027-03-06', end: '2027-03-07', name: 'PBR: Unleash The Beast', where: 'Fiserv Forum', cat: 'sports', priority: 3,
-      href: 'https://www.fiservforum.com/events', cta: 'Tickets' },
+      href: 'https://www.fiservforum.com/events/detail/pbr-2027', cta: 'Tickets' },
     { id: 'lcu-tamar-braxton-2027', date: '2027-03-06', name: 'Tamar Braxton: An Intimate Evening with Tamar Part II', where: 'Landmark Credit Union Live', cat: 'music', priority: 3,
       href: 'https://www.ticketmaster.com/event/07006574A1D94AD4', cta: 'Tickets' },
     { id: 'fiserv-jhene-aiko-2027', date: '2027-03-13', time: '7:30pm', name: 'Jhené Aiko — Ark To Agartha: A Westside Whimsy Experience', where: 'Fiserv Forum', cat: 'music', priority: 1,
-      href: 'https://www.fiservforum.com/events', cta: 'Tickets' },
+      href: 'https://www.fiservforum.com/events/detail/jhene-aiko', cta: 'Tickets' },
     { id: 'lcu-remi-wolf-2027', date: '2027-03-13', name: 'Remi Wolf — The Mud Tour', where: 'Landmark Credit Union Live', cat: 'music', priority: 1,
       href: 'https://www.ticketmaster.com/event/07006546AC2956C5', cta: 'Tickets' },
     { id: 'marker-st-patricks-day-2027', date: '2027-03-17', name: 'St. Patrick’s Day', cat: 'dates', marker: true, priority: 2 },
     { id: 'marker-mu-spring-break-2027', date: '2027-03-18', end: '2027-03-29', name: 'Marquette spring/Easter break', cat: 'dates', marker: true, priority: 1,
       href: 'https://www.marquette.edu/central/registrar/2027-spring-academic-calendar.php', note: 'Undergrad. The Law School’s break is separate: Mar 8–14.' },
     { id: 'fiserv-lituation-tour-2027', date: '2027-03-19', time: '7:30pm', name: 'The LITuation Tour', where: 'Fiserv Forum', cat: 'music', priority: 2,
-      href: 'https://www.fiservforum.com/events', cta: 'Tickets', note: 'Boosie BadAzz, Webbie, Juvenile, Waka Flocka, Young Dro, Yung Joc, Lil Scrappy, Travis Porter, Hurricane Chris.' },
+      href: 'https://www.fiservforum.com/events/detail/lituation-tour', cta: 'Tickets', note: 'Boosie BadAzz, Webbie, Juvenile, Waka Flocka, Young Dro, Yung Joc, Lil Scrappy, Travis Porter, Hurricane Chris.' },
     { id: 'marker-uwm-spring-break-2027', date: '2027-03-21', end: '2027-03-28', name: 'UWM spring recess', cat: 'dates', marker: true, priority: 1,
-      href: 'https://uwm.edu/secu/calendars/' },
+      href: 'https://uwm.edu/secu/resources/calendars-schedules/academic-year-calendar-2026-27/' },
     { id: 'fiserv-nickelback-2027', date: '2027-03-27', time: '6:30pm', name: 'Nickelback — Everything Under The Sun Tour', where: 'Fiserv Forum', cat: 'music', priority: 3,
-      href: 'https://www.fiservforum.com/events', cta: 'Tickets', note: 'With Don Broco & The Props.' },
+      href: 'https://www.fiservforum.com/events/detail/nickelback', cta: 'Tickets', note: 'With Don Broco & The Props.' },
 
     /* ── April 2027 ───────────────────────────────────────── */
     { id: 'lcu-passion-pit-2027', date: '2027-04-02', name: 'Passion Pit — Spring Tour 2027', where: 'Landmark Credit Union Live', cat: 'music', priority: 1,
       href: 'https://www.ticketmaster.com/event/07006582AEFB57DE', cta: 'Tickets' },
     { id: 'fiserv-treaty-oak-revival-2027', date: '2027-04-09', time: '7pm', name: 'Treaty Oak Revival — Best Behavior World Tour', where: 'Fiserv Forum', cat: 'music', priority: 2,
-      href: 'https://www.fiservforum.com/events', cta: 'Tickets', note: 'With Avery Anna and 80 Acres.' },
+      href: 'https://www.fiservforum.com/events/detail/treaty-oak-revival', cta: 'Tickets', note: 'With Avery Anna and 80 Acres.' },
     { id: 'fiserv-ella-langley-2027', date: '2027-04-24', time: '7pm', name: 'Ella Langley — The Dandelion Tour', where: 'Fiserv Forum', cat: 'music', priority: 1,
-      href: 'https://www.fiservforum.com/events', cta: 'Tickets', note: 'With Flatland Cavalry and Madeline Edwards.' },
+      href: 'https://www.fiservforum.com/events/detail/ella-langley', cta: 'Tickets', note: 'With Flatland Cavalry and Madeline Edwards.' },
     { id: 'lcu-fontaines-dc-2027', date: '2027-04-30', name: 'Fontaines D.C.', where: 'Landmark Credit Union Live', cat: 'music', priority: 2,
       href: 'https://www.ticketmaster.com/event/0700653AD1B3839F', cta: 'Tickets' },
 
@@ -178,7 +178,7 @@ window.BSS_BOARD = {
 
     /* ── June 2027 ────────────────────────────────────────── */
     { id: 'fiserv-def-leppard-goo-goo-dolls-2027', date: '2027-06-05', time: '7pm', name: 'Def Leppard and Goo Goo Dolls', where: 'Fiserv Forum', cat: 'music', priority: 3,
-      href: 'https://www.fiservforum.com/events', cta: 'Tickets' },
+      href: 'https://www.fiservforum.com/events/detail/defleppard', cta: 'Tickets' },
 
     /* Summerfest — Henry Maier Festival Park. Headliner times TBA. */
     { id: 'summerfest-2027-wk1', date: '2027-06-24', end: '2027-06-26', name: 'Summerfest 2027 — Weekend 1', where: 'Henry Maier Festival Park', cat: 'festival', priority: 1, href: 'https://www.summerfest.com' },
@@ -199,6 +199,6 @@ window.BSS_BOARD = {
     { id: 'lcu-leon-bridges-2027', date: '2027-09-15', name: 'Leon Bridges Presents: The Happiness Anytime Tour', where: 'Landmark Credit Union Live', cat: 'music', priority: 2,
       href: 'https://www.ticketmaster.com/event/0700653EB9C18B89', cta: 'Tickets' },
     { id: 'fiserv-hilary-duff-2027', date: '2027-11-12', time: '7:30pm', name: 'Hilary Duff — The Lucky Me Tour', where: 'Fiserv Forum', cat: 'music', priority: 2,
-      href: 'https://www.fiservforum.com/events', cta: 'Tickets' }
+      href: 'https://www.fiservforum.com/events/detail/hilary-duff', cta: 'Tickets' }
   ]
 };
