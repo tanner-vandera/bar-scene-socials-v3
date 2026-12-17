@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-season="save">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -60,22 +60,32 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
 <body data-page="shamrock" class="has-hero" data-skin="shamrock">
 <div id="chrome-header"></div>
 <main>
-  <!-- ── HERO — full bleed, centred, locked ──────────────── -->
+  <!-- ── SHAMROCK SHUFFLE — the house, wearing the Shamrock skin ───
+       Brought over from the "Day Party" prototype (12/9) on 12/16. The
+       hero, header, footer, buttons, tickets, polaroids and torn edges are
+       the house's own; css/event-skin.css lays the event's colours, type
+       and lockup over them. See README, "Event skins".
+
+       ONE PAGE, FIVE SEASONS. <html data-season> picks what shows:
+       save | onsale | selling | dayof | recap. Today it is "save". On
+       localhost (or with ?review on a deployed page) a pill bar at the
+       bottom flips between them. Anything with data-when="…" shows only
+       in the seasons it lists; everything else shows in all of them.
+
+       PLACEHOLDERS. .sk-ph tags mark copy the owners have not confirmed
+       (district copy, bar counts, prices, the charity list, policies).
+       They only show in review mode — the words beside them show always,
+       so confirm or replace those before launch. Ticket links point at
+       #districts until the checkout pages exist. -->
+
+  <!-- ── HERO — full bleed, centred, the house's ─────────── -->
   <!-- --hero-b: this is the BRIGHTEST picture on the site and the only
        hero that used to carry no exposure knob at all — a daylit room of
-       green shirts with lit TVs in it, mean luminance .097 against .024
-       for the two Halloween frames. It got away with that while the hero
-       scrim was 50%. At 25% (matched to the event cards, see
-       .hero--shot > .hero__scrim in bss.css) it was the one surface on
-       the site that failed: "Shuffle", an orange script on a lit
-       mid-tone, measured 2.66:1 against a 3.0 floor with 0.1% of its
-       painted pixels under it.
-       Measured with BSSAudit() at 1 / .88 / .82 / .76 / .7 — "Shuffle"
-       reads 2.66 / 3.06 / 3.28 / 3.49 / 3.74. .88 is the lightest that
-       passes and 3.06 is too thin to survive a re-encode, which is the
-       same call the Haunted hero's note makes about 3.02. .82 holds it
-       at 3.28 with "Shamrock" at 4.26 and no painted pixel under 3, and
-       still leaves this the brightest of the four heroes. -->
+       green shirts with lit TVs in it. Measured with BSSAudit() when the
+       headline was the house neon lockup: .82 held the orange script at
+       3.28:1 against a 3.0 floor. The Shamrock lockup now in its place
+       carries its own dark outline and drop, so it does not depend on
+       the scrim; .82 stays for the meta line and the chips. -->
   <section class="hero hero--shot grain" style="--hero-b:.82">
     <div class="hero__media hero__media--shot">
       <img src="images/shamrock-shuffle-hero.jpg" alt="A packed Milwaukee bar on St Patrick’s Day, the whole room in green shirts" decoding="async" fetchpriority="high" width="1600" height="1066">
@@ -84,53 +94,168 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
     <div class="hero__inner">
       <p class="hero__meta">The eighteenth annual</p>
       <!-- The event's lockup (css/event-skin.css, section 4) in place of the
-           house's neon headline: the hero, its photo and scrim are the
-           house's own. "Shuffle!" sways — the skin's one motion. -->
+           house's neon headline. "Shuffle!" sways — the skin's one motion. -->
       <h1 class="sk-lockup" aria-label="Shamrock Shuffle!">
         <span class="sk-lockup__row" aria-hidden="true">Shamr<i class="sk-o"><b>o</b></i>ck</span>
         <span class="sk-lockup__row sk-wave" aria-hidden="true">Shuffle!</span>
       </h1>
-      <p class="hero__meta">Saturday 3/6/27<span class="sep">·</span>21+<span class="sep">·</span>save the date</p>
-      <span class="sticker sticker--ghost-paper sticker--flat">Not on sale yet</span>
+      <!-- PLACEHOLDER: noon–6pm is the prototype's, not yet confirmed by
+           the owners. bin-seo.py states no time, so only this line and the
+           closing line below carry it. -->
+      <p class="hero__meta">Saturday 3/6/27<span class="sep">·</span>Noon&ndash;6pm<span class="sep">·</span>21+</p>
+      <!-- status, by season: the house's stickers -->
+      <span class="sticker sticker--ghost-paper sticker--flat" data-when="save">Not on sale yet</span>
+      <span class="sticker sticker--flat sticker--onsale" data-when="onsale">On sale now</span>
+      <span class="sticker sticker--flat sticker--onsale" data-when="selling">Two districts left</span>
+      <span class="sticker sticker--flat sticker--live" data-when="dayof">Happening today</span>
+      <span class="sticker sticker--ghost-paper sticker--flat" data-when="recap">That’s a wrap on #18</span>
+      <!-- the action, by season: the house ticket while there is
+           something to buy (four districts, four checkouts, so the hero
+           ticket sells nothing itself; it takes you to the picker), the
+           house's white button the rest of the time -->
+      <a class="btn btn--white" data-when="save" href="https://www.instagram.com/barscenesocials/" target="_blank" rel="noopener noreferrer">Follow for the drop</a>
+      <a class="ticket ticket--flat" data-when="onsale selling" href="#districts" data-ticket data-main="Get tickets" data-sub="Shamrock Shuffle · 3/6/27" data-date="3/6/27" data-fill="#ADDE43"></a>
+      <a class="btn btn--white" data-when="dayof" href="#districts">Today’s specials</a>
+      <a class="btn btn--white" data-when="recap" href="#photos">See the photos</a>
     </div>
   </section>
   <span class="tear tear--down" style="--tear-fill:var(--sk-ground)"></span>
-  <!-- ── THE ONLY INTERACTION ON THIS PAGE ───────────────── -->
+
+  <!-- ── WHAT THIS IS — the poster's info block ──────────── -->
   <section class="band sk-light">
     <div class="shell">
-      <div class="cols c-wide-left" data-reveal style="align-items:center">
-        <div class="stack">
-          <p class="sk-eyebrow">Saturday 3/6/27</p>
-          <h2 class="sk-h2" style="max-width:12ch">Stay up to date</h2>
-          <p class="lede" style="max-width:36ch">Milwaukee’s most anticipated bar crawl celebration &mdash; 18 years and counting. Celebrate the Irish with a Milwaukee tradition like no other, bringing thousands together for drinks, music, friends, and unforgettable memories!</p>
+      <div class="sk-head sk-head--center" data-reveal>
+        <p class="sk-eyebrow">18 years and counting</p>
+        <h2 class="sk-h2" style="max-width:16ch">Milwaukee’s biggest St.&nbsp;Patrick’s party</h2>
+        <p class="lede">Milwaukee’s most anticipated bar crawl celebration. Celebrate the Irish with a Milwaukee tradition like no other, bringing thousands together for drinks, music, friends, and unforgettable memories.</p>
+      </div>
+      <!-- District names and colours: the owners' brief (12/9) — one
+           orange, one golden, two greens. Which district gets which colour
+           is a placeholder until the lanyards are printed. -->
+      <div class="sk-rules" data-reveal>
+        <p class="sk-rules__label">Shuffling across four areas</p>
+        <ul class="sk-rules__items" style="--n:4">
+          <li data-pick="water"><span class="dot"></span><b>Water<br>Street</b></li>
+          <li data-pick="third"><span class="dot"></span><b>Third<br>Street</b><small>MLK Drive</small></li>
+          <li data-pick="brady"><span class="dot"></span><b>Brady<br>Street</b></li>
+          <li data-pick="walkers"><span class="dot"></span><b>Walker’s<br>Point</b><small>2nd &amp; National</small></li>
+        </ul>
+      </div>
+      <div class="sk-rules sk-rules--list" data-reveal>
+        <p class="sk-rules__label">Proudly benefiting <span class="sk-ph">2026 list</span></p>
+        <ul class="sk-rules__items">
+          <li>City Champs</li><li>Kinship</li><li>Boys &amp; Girls Club</li><li>MS Run the US</li><li>Westown Association</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <span class="tear tear--down" style="--tear-fill:var(--sk-deep)"></span>
+
+  <!-- ── PICK YOUR STREET — one ticket per district ──────── -->
+  <!-- The house's street picker (.stubs, the torn cards 12 Bars sold its
+       streets on), four across, in the district colours. One checkout
+       per district, like 12 Bars' one per street. Each card's action
+       changes with the season; data-sold-when lists the seasons a
+       district shows as sold (placeholder: Water and Brady, the two that
+       went first in 2026). When tickets go on sale: real TicketSignup
+       links on each card's ticket, real prices, and data-when on the
+       follow button below comes off — see README, "Event skins". -->
+  <section class="band sk-deep" id="districts">
+    <div class="shell">
+      <div class="sk-head sk-head--center" data-reveal>
+        <p class="sk-eyebrow">Pick your street</p>
+        <h2 class="sk-h2">Four shuffles, one very green Saturday</h2>
+        <p class="lede" data-when="save">Tickets drop on Instagram first. Every district is its own crawl with its own lanyard colour, so pick the one your crew wants.</p>
+        <p class="lede" data-when="onsale selling">One ticket gets you one district for the day. Your lanyard is that district’s colour, so bartenders know you’re with us.</p>
+        <p class="lede" data-when="dayof">Scan the QR on your lanyard for today’s specials on your street.</p>
+        <p class="lede" data-when="recap">Thanks for shuffling. See you on #19.</p>
+      </div>
+      <div class="sk-center" data-when="selling"><p class="sk-notice">Pssst — Water and Brady are already gone</p></div>
+      <div class="stubs sk-districts" data-reveal>
+        <article class="stub sk-light sk-district" data-pick="water" data-sold-when="selling">
+          <p class="sk-district__field"><small>District 1</small>Water<br>Street</p>
+          <p class="stub__note">The classic. Packed, loud, and always the first to go. <span class="sk-ph">copy</span></p>
+          <ul class="sk-district__facts"><li>Downtown</li><li>12 bars <span class="sk-ph">tbd</span></li></ul>
+          <div class="sk-district__act" data-when="save"><span class="sticker sticker--ghost">Drops soon</span></div>
+          <div class="sk-district__act" data-when="onsale selling"><p class="sk-district__price">$35<small>fees included <span class="sk-ph">tbd</span></small></p><a class="ticket ticket--sm" href="#districts" data-ticket data-main="Get Water" data-sub="On sale now" data-date="3/6/27" data-fill="#F47B2A"></a></div>
+          <div class="sk-district__act" data-when="dayof"><a class="btn" href="#districts">Water specials</a></div>
+          <div class="sk-district__sold"><span class="sticker">Gone for 2027</span><a href="#districts">See what’s left</a></div>
+        </article>
+        <article class="stub sk-light sk-district" data-pick="third">
+          <p class="sk-district__field"><small>District 2 · MLK Drive</small>Third<br>Street</p>
+          <p class="stub__note">Downtown’s biggest stretch, and the biggest of the four. <span class="sk-ph">copy</span></p>
+          <ul class="sk-district__facts"><li>Biggest route</li><li>14 bars <span class="sk-ph">tbd</span></li></ul>
+          <div class="sk-district__act" data-when="save"><span class="sticker sticker--ghost">Drops soon</span></div>
+          <div class="sk-district__act" data-when="onsale selling"><p class="sk-district__price">$35<small>fees included <span class="sk-ph">tbd</span></small></p><a class="ticket ticket--sm" href="#districts" data-ticket data-main="Get Third" data-sub="On sale now" data-date="3/6/27" data-fill="#23873A" data-ink="#FFFFFF"></a></div>
+          <div class="sk-district__act" data-when="dayof"><a class="btn" href="#districts">Third specials</a></div>
+          <div class="sk-district__sold"><span class="sticker">Gone for 2027</span><a href="#districts">See what’s left</a></div>
+        </article>
+        <article class="stub sk-light sk-district" data-pick="brady" data-sold-when="selling">
+          <p class="sk-district__field"><small>District 3</small>Brady<br>Street</p>
+          <p class="stub__note">East side. Smaller bars, bigger personalities. <span class="sk-ph">copy</span></p>
+          <ul class="sk-district__facts"><li>East side</li><li>10 bars <span class="sk-ph">tbd</span></li></ul>
+          <div class="sk-district__act" data-when="save"><span class="sticker sticker--ghost">Drops soon</span></div>
+          <div class="sk-district__act" data-when="onsale selling"><p class="sk-district__price">$35<small>fees included <span class="sk-ph">tbd</span></small></p><a class="ticket ticket--sm" href="#districts" data-ticket data-main="Get Brady" data-sub="On sale now" data-date="3/6/27" data-fill="#9BCF45"></a></div>
+          <div class="sk-district__act" data-when="dayof"><a class="btn" href="#districts">Brady specials</a></div>
+          <div class="sk-district__sold"><span class="sticker">Gone for 2027</span><a href="#districts">See what’s left</a></div>
+        </article>
+        <article class="stub sk-light sk-district" data-pick="walkers">
+          <p class="sk-district__field"><small>District 4 · 2nd &amp; National</small>Walker’s<br>Point</p>
+          <p class="stub__note">The south side crawl, with room to roam. <span class="sk-ph">copy</span></p>
+          <ul class="sk-district__facts"><li>South side</li><li>11 bars <span class="sk-ph">tbd</span></li></ul>
+          <div class="sk-district__act" data-when="save"><span class="sticker sticker--ghost">Drops soon</span></div>
+          <div class="sk-district__act" data-when="onsale selling"><p class="sk-district__price">$35<small>fees included <span class="sk-ph">tbd</span></small></p><a class="ticket ticket--sm" href="#districts" data-ticket data-main="Get Walker's" data-sub="On sale now" data-date="3/6/27" data-fill="#F2B62A"></a></div>
+          <div class="sk-district__act" data-when="dayof"><a class="btn" href="#districts">Walker’s specials</a></div>
+          <div class="sk-district__sold"><span class="sticker">Gone for 2027</span><a href="#districts">See what’s left</a></div>
+        </article>
+      </div>
+      <p class="sk-center" style="margin:clamp(28px,3.4vw,44px) 0 0" data-when="save"><a class="btn btn--sk" href="https://www.instagram.com/barscenesocials/" target="_blank" rel="noopener noreferrer">Follow @barscenesocials</a></p>
+      <p class="small sk-center" style="margin:22px auto 0; max-width:52ch" data-when="onsale selling">Prices include fees. <span class="sk-ph">price tbd</span> No refunds — shirts are ordered the moment you buy.</p>
+    </div>
+  </section>
+  <span class="tear tear--up" style="--tear-fill:var(--sk-deep)"></span>
+
+  <!-- ── WHAT YOU GET — the original landing page's three columns ── -->
+  <section class="band sk-light" id="included">
+    <div class="shell">
+      <div class="sk-head" data-reveal>
+        <p class="sk-eyebrow">Every ticket</p>
+        <h2 class="sk-h2">What you get</h2>
+      </div>
+      <div class="sk-kit" data-reveal>
+        <div>
+          <span class="sk-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M11 4l-7 4 3 6 3-1.5V28h12V12.5l3 1.5 3-6-7-4c-.5 2.5-2.5 4-5 4s-4.5-1.5-5-4z"/></svg></span>
+          <h3 class="sk-h3">The kit</h3>
+          <ul><li>A Shamrock Shuffle t-shirt</li><li>A lanyard in your district’s colour, good for specials all afternoon <span class="sk-ph">sponsor tbd</span></li></ul>
         </div>
-        <!-- Was an email capture with no list behind it. The date genuinely
-             breaks on Instagram first, so this points at the real channel
-             instead of collecting addresses nothing was going to send to. -->
-        <div class="stack">
-          <a class="btn btn--sk" href="https://www.instagram.com/barscenesocials/" target="_blank" rel="noopener noreferrer" style="justify-self:start">Follow @barscenesocials</a>
-          <p class="small">Keep up with Bar Scene Socials for the drop &amp; latest specials.</p>
+        <div>
+          <span class="sk-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M8 7h14l-1.6 20H9.6z"/><path d="M22 11h2.5a2.5 2.5 0 012.5 2.5v3a2.5 2.5 0 01-2.5 2.5H21.4"/><path d="M8 12h14"/></svg></span>
+          <h3 class="sk-h3">The bars</h3>
+          <ul><li>No cover at every participating bar in your district</li><li>Free water whenever you need to slow down</li></ul>
+        </div>
+        <div>
+          <span class="sk-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 24V8l14-3v16"/><circle cx="8.5" cy="24" r="3.5"/><circle cx="22.5" cy="21" r="3.5"/></svg></span>
+          <h3 class="sk-h3">The noise</h3>
+          <ul><li>Live Irish music and DJs across the districts <span class="sk-ph">lineup tbd</span></li><li>A donation to local charities, built into the price</li></ul>
         </div>
       </div>
     </div>
   </section>
   <span class="tear tear--down" style="--tear-fill:var(--sk-ground-2)"></span>
-  <!-- ── WHAT IT'LL BE ───────────────────────────────────── -->
-  <section class="band sk-mint">
+
+  <!-- ── LAST MARCH — the house's taped polaroids ────────── -->
+  <section class="band sk-mint" id="photos">
     <div class="shell">
-      <div class="sk-head">
+      <div class="sk-head" data-reveal>
         <p class="sk-eyebrow">Last March</p>
-        <h2 class="sk-h2">What it’ll be</h2>
+        <h2 class="sk-h2">What it’ll look like</h2>
       </div>
-      <!-- Three real photographs from last year's Shuffle, replacing the
-           three flat colour placeholders. Each keeps its own orientation —
-           all three cropped to the same 3:4 portrait, because they are meant
-           to read as three prints off the same camera. The third frame is a
-           landscape original; centre-cropping it keeps the crowd, the pole
-           and the string lights, and costs only the empty edges. Letting it
-           keep its own 4:3 left it 210px shorter than its neighbours and the
-           row read as a broken grid rather than a wall of photos. Captions
-           moved from the .photo overlay onto the tape labels, because a
+      <!-- Three real photographs from last year's Shuffle. Each keeps its
+           own orientation — all three cropped to the same 3:4 portrait,
+           because they are meant to read as three prints off the same
+           camera. The third frame is a landscape original; centre-cropping
+           it keeps the crowd, the pole and the string lights, and costs
+           only the empty edges. Captions sit on the tape labels, because a
            caption burned over a real photograph is a placeholder tell. -->
       <div class="cols c-3" data-reveal style="align-items:start">
         <div class="taped tilt-1"><div class="photo ar-34">
@@ -148,34 +273,61 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
       </div>
     </div>
   </section>
+  <span class="tear tear--down" style="--tear-fill:var(--sk-ground)"></span>
+
   <!-- ── RAISED FOR CHARITY — SHAMROCK ONLY ──────────────── -->
   <!-- Deliberately plain: one figure, one line under it. A charity total
        is a fact; the only motion is the count-up the owners asked for
        (README, 2026-09-20), and the number in the markup IS the final
        value, so a blocked script still shows the real figure.
-
-       The tear above is the cream of this band, so the torn edge belongs
-       to THIS section. Inside the skin, --green-on is kelly-as-type
-       (6.3:1 on cream — css/event-skin.css, section 2). Do not hardcode
-       a green here; use the token and let the surface decide. -->
-  <span class="tear tear--down" style="--tear-fill:var(--sk-ground)"></span>
+       Inside the skin, --green-on is kelly-as-type (6.3:1 on cream —
+       css/event-skin.css, section 2). Do not hardcode a green here; use
+       the token and let the surface decide. -->
   <section class="band sk-light">
     <div class="shell" style="text-align:center">
       <div data-reveal>
-        <!-- The figure in the markup IS the final value, so a blocked or
-             failed script leaves the real number on the page; data-countup
-             only animates text it is about to put back. -->
+        <p class="sk-eyebrow">Raised for Milwaukee charities since 2010</p>
         <p class="stat__n" data-countup style="color:var(--green-on); margin:0">$133,000+</p>
-        <p class="stat__cap">raised for local Milwaukee charities over the years</p>
+        <p class="stat__cap">Every ticket adds to it. Shuffle now, feel good about it later.</p>
       </div>
     </div>
   </section>
-  <!-- ── NEVER A DEAD END — came off 12/16/26 ─────────────── -->
-  <!-- This pointed at 12 Bars of Christmas ("One to join now", with a
-       ticket to its street picker). 12 Bars has wrapped, and Shamrock
-       is itself the next crawl, so there is nothing else to send people
-       to. When another event goes on sale before 3/6/27, the block in
-       hauntedbarhop.html is the template. In git history. -->
+  <span class="tear tear--up" style="--tear-fill:var(--sk-ground)"></span>
+
+  <!-- ── GOOD TO KNOW ────────────────────────────────────── -->
+  <section class="band sk-stripe" id="faq">
+    <div class="shell">
+      <div class="sk-head sk-head--center" data-reveal>
+        <p class="sk-eyebrow">Good to know</p>
+        <h2 class="sk-h2">Before you shuffle</h2>
+      </div>
+      <div class="sk-faq">
+        <details><summary>When do tickets go on sale?</summary><div><p>The date drops on Instagram first. Follow <a href="https://www.instagram.com/barscenesocials/" target="_blank" rel="noopener noreferrer">@barscenesocials</a> and turn on post notifications. <span class="sk-ph">date tbd</span></p></div></details>
+        <details><summary>Can I switch districts on the day?</summary><div><p>Your ticket and lanyard are for one district. Specials and no-cover entry only apply at bars in your district. <span class="sk-ph">confirm</span></p></div></details>
+        <details><summary>Where do I pick up my shirt and lanyard?</summary><div><p>Each district has its own check-in bar, listed in your confirmation email a week before. Bring your ID. <span class="sk-ph">confirm</span></p></div></details>
+        <details><summary>Is it rain or shine?</summary><div><p>Rain, shine or snow. It’s March in Milwaukee, and almost all of it happens indoors.</p></div></details>
+        <details><summary>Can I get a refund?</summary><div><p>No refunds on purchased tickets — shirts get ordered the moment you buy. You can transfer your ticket to a friend. <span class="sk-ph">transfer policy</span></p></div></details>
+        <details><summary>Do I need to be 21?</summary><div><p>Yes. Everyone needs a valid ID at check-in and at every bar.</p></div></details>
+      </div>
+    </div>
+  </section>
+  <span class="tear tear--down" style="--tear-fill:var(--sk-deep)"></span>
+
+  <!-- ── CLOSING ─────────────────────────────────────────── -->
+  <!-- NEVER A DEAD END: this used to point at 12 Bars of Christmas ("One
+       to join now"). 12 Bars wrapped 12/12/26 and Shamrock is itself the
+       next crawl, so it closes on its own action instead. When another
+       event goes on sale before 3/6/27, the "Up next" block in
+       hauntedbarhop.html is the template. -->
+  <section class="band sk-deep" style="text-align:center">
+    <div class="shell" data-reveal>
+      <h2 class="sk-h2">So, are we shuffling?</h2>
+      <p style="margin:clamp(24px,3vw,36px) 0 0" data-when="save"><a class="btn btn--sk" href="https://www.instagram.com/barscenesocials/" target="_blank" rel="noopener noreferrer">Follow for the drop</a></p>
+      <p style="margin:clamp(24px,3vw,36px) 0 0" data-when="onsale selling"><a class="btn btn--sk" href="#districts">Get tickets</a></p>
+      <p style="margin:clamp(24px,3vw,36px) 0 0" data-when="dayof recap"><a class="btn btn--sk" href="#photos">See the photos</a></p>
+      <p class="small" style="margin:20px auto 0">Saturday 3/6/27 · Noon&ndash;6pm · 21+ · Rain or shine</p>
+    </div>
+  </section>
 </main>
 <div id="chrome-footer"></div>
 <!-- Vercel Web Analytics. This is the STATIC-SITE install, not the npm

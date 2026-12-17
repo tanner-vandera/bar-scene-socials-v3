@@ -152,10 +152,16 @@ body[data-skin]{background:var(--sk-ground)}
    Hover drains to the outline, as .btn--white does. */
 .btn--sk{background:var(--sk-btn); border-color:var(--sk-btn); color:var(--sk-btn-ink)}
 .btn--sk:hover{background:transparent; border-color:var(--sk-btn-hover); color:var(--sk-btn-hover)}
-/* A chip on a light event ground: the house's frosted-white fill vanishes
-   on cream, so it takes a tint of the ink instead. */
-.sk-light .sticker,.sk-mint .sticker,.sk-stripe .sticker{background:rgba(23,48,26,.08); color:var(--sk-brand-text)}
-.sk-deep .sticker{background:rgba(255,241,203,.12); color:var(--sk-deep-ink)}
+/* A chip on an event ground. The house's frosted-white fill vanishes on
+   cream, so each surface names its own chip colours and the chip reads
+   them. Custom properties, not one rule per surface, because surfaces
+   nest — a light district card sits inside the dark band — and a
+   property resolves from the NEAREST surface, where two competing
+   ".sk-x .sticker" rules would let the later one win (cream on cream).
+   Ghost and on-sale chips keep the house's own colours. */
+.sk-light,.sk-mint,.sk-stripe{--sk-chip-bg:rgba(23,48,26,.08); --sk-chip-ink:var(--sk-brand-text)}
+.sk-deep{--sk-chip-bg:rgba(255,241,203,.12); --sk-chip-ink:var(--sk-deep-ink)}
+:is(.sk-light,.sk-mint,.sk-stripe,.sk-deep) .sticker:not(.sticker--ghost):not(.sticker--ghost-paper):not(.sticker--onsale){background:var(--sk-chip-bg); color:var(--sk-chip-ink)}
 
 /* The taped polaroids stay the house's (a white print on the wall), but
    their hard black drop is tuned for a near-black wall. On mint it reads
@@ -255,3 +261,147 @@ body[data-skin="shamrock"] .stat__cap{color:var(--sk-ink)}
   .sk-wave > span{animation:skWave 4.2s cubic-bezier(.37,0,.63,1) infinite; animation-delay:calc(var(--i) * .12s)}
 }
 @keyframes skWave{0%,100%{transform:none} 25%{transform:translateY(-.07em) rotate(-2deg)} 75%{transform:translateY(.04em) rotate(1.5deg)}}
+
+/* ============================================================
+   5. SEASONS — one page, built for the event's whole life
+   An event page lives through five states, set on its <html>:
+     <html data-season="save|onsale|selling|dayof|recap">
+       save     save the date, not on sale
+       onsale   tickets on sale
+       selling  some districts sold out
+       dayof    the day itself
+       recap    after the event
+   [data-when="onsale selling"] shows content only in the seasons it
+   lists. Content with no data-when shows in every season. The season in
+   the markup is the live one; changing it is a one-word edit (see
+   README, "Event skins"). js/event-skin.js only adds the review
+   switcher and marks districts sold — with it blocked, the markup's
+   season still stands.
+   ============================================================ */
+html[data-season="save"]    [data-when]:not([data-when~="save"]),
+html[data-season="onsale"]  [data-when]:not([data-when~="onsale"]),
+html[data-season="selling"] [data-when]:not([data-when~="selling"]),
+html[data-season="dayof"]   [data-when]:not([data-when~="dayof"]),
+html[data-season="recap"]   [data-when]:not([data-when~="recap"]){display:none !important}
+
+/* the review switcher (js/event-skin.js — localhost, or ?review on a
+   deployed page). Never shown to a visitor otherwise. */
+.sk-review{position:fixed; left:50%; bottom:16px; translate:-50% 0; z-index:90; display:flex; gap:4px; padding:5px; border-radius:999px; background:#17301A; box-shadow:0 8px 24px rgba(0,0,0,.3); max-width:calc(100vw - 24px); overflow-x:auto}
+.sk-review span{flex:none; align-self:center; padding:0 8px 0 10px; font:600 12px/1 var(--body); color:#ADDE43}
+.sk-review button{flex:none; font:600 13px/1 var(--body); padding:9px 12px; border-radius:999px; border:0; background:transparent; color:#FFF1CB; cursor:pointer}
+.sk-review button[aria-pressed="true"]{background:#ADDE43; color:#17301A}
+.sk-review button:focus-visible{outline:2px solid #FF863A; outline-offset:1px}
+
+/* PLACEHOLDER TAGS — copy the owners still have to confirm. Shown ONLY
+   in review (the switcher's html.sk-reviewing), so a page that ships
+   early never prints "tbd" to a visitor. The words beside a tag still
+   show: confirm or replace them before launch. */
+.sk-ph{display:none}
+html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .4em; padding:3px 8px 2px; border-radius:6px; border:1.5px dashed currentColor; font:600 11px/1.2 var(--body); letter-spacing:.04em; text-transform:uppercase; opacity:.75; white-space:nowrap}
+
+/* Season chips in the hero: the house stickers, one per season. */
+.hero__inner [data-when].sticker{justify-self:center}
+
+/* ============================================================
+   6. THE INFO PANEL — the poster's ruled block
+   A label between two lime rules, then items split by thin rules.
+   ============================================================ */
+.sk-rules{max-width:1060px; margin:clamp(36px,5vw,60px) auto 0; text-align:center}
+.sk-rules__label{display:flex; align-items:center; gap:16px; margin:0; font:600 13px/1.2 var(--body); letter-spacing:.18em; text-transform:uppercase; color:var(--sk-brand-text)}
+.sk-rules__label::before,.sk-rules__label::after{content:""; flex:1; height:2px; background:var(--sk-lime)}
+.sk-rules__items{list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+.sk-rules__items li{padding:4px 12px; display:grid; gap:8px; justify-items:center; align-content:start}
+.sk-rules__items li + li{border-left:2px solid var(--sk-lime)}
+.sk-rules__items b{font:400 clamp(24px,2.6vw,36px)/.95 var(--sk-display); text-transform:uppercase; color:var(--pick-text,var(--sk-ink))}
+.sk-rules__items small{font-size:13px; color:var(--sk-ink-2)}
+.sk-rules__items .dot{width:12px; height:12px; border-radius:50%; background:var(--pick)}
+.sk-rules--list .sk-rules__items{display:flex; flex-wrap:wrap; justify-content:center; gap:6px 0}
+.sk-rules--list .sk-rules__items li{padding:2px 16px; font:600 clamp(15px,1.3vw,17px)/1.3 var(--body); color:var(--sk-ink)}
+@media (max-width:640px){
+  .sk-rules__items{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:20px}
+  .sk-rules__items li:nth-child(odd){border-left:0}
+}
+
+/* ============================================================
+   7. THE DISTRICT PICKER — the house's street picker, in the
+   event's colours
+   The same torn .stub cards 12 Bars sold its three streets on
+   (.stubs in bss.css), four across. Each opens on its district's
+   colour field with the name stacked in Lilita (the move
+   xmas-poster.css made for the 12 Bars streets), then the facts, then
+   an action that changes with the season. The card is not a link —
+   only its ticket is, because in "save" there is nothing to buy.
+   ============================================================ */
+.stubs.sk-districts{grid-template-columns:repeat(4,minmax(0,1fr)); align-items:stretch}
+@media (max-width:1100px){.stubs.sk-districts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.stubs.sk-districts{grid-template-columns:minmax(0,1fr)}}
+.sk-district{
+  --pt:clamp(24px,2.6vw,34px); --px:clamp(20px,2.2vw,28px);
+  display:flex; flex-direction:column; gap:12px;
+  padding:var(--pt) var(--px) clamp(24px,2.8vw,34px);
+}
+/* not a link, so no lift on hover; the ticket inside is the target */
+@media (hover:hover){ .sk-district:hover{--ty:0px} }
+.sk-district .ticket{pointer-events:auto; margin:0}
+.sk-district__field{
+  margin:calc(-1 * var(--pt)) calc(-1 * var(--px)) 4px;
+  padding:clamp(26px,2.8vw,34px) var(--px) clamp(20px,2.2vw,26px);
+  background:var(--pick); color:var(--pick-ink);
+  font:400 clamp(38px,3.4vw,52px)/.9 var(--sk-display); text-transform:uppercase; letter-spacing:.005em;
+}
+.sk-district__field small{display:block; margin-bottom:10px; font:600 12px/1 var(--body); letter-spacing:.16em; opacity:.9}
+.sk-district .stub__note{margin:0; font-weight:400; color:var(--text-2)}
+.sk-district__facts{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+.sk-district__facts li{font:600 12.5px/1 var(--body); padding:7px 11px; border-radius:999px; background:var(--sk-ground-2); color:var(--sk-ink)}
+.sk-district__act{margin-top:auto; padding-top:6px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px}
+/* a set width, not the house's width:100%, so price and ticket share a
+   row wherever the card is wide enough (phones, the 2-up layout) */
+.sk-district__act .ticket{flex:0 1 170px; width:170px; max-width:100%}
+.sk-district__price{margin:0; font:400 28px/1 var(--sk-display); color:var(--pick-text)}
+.sk-district__price small{display:block; margin-top:4px; font:500 11px/1.2 var(--body); letter-spacing:.14em; text-transform:uppercase; color:var(--text-3)}
+/* SOLD OUT: the field greys, the action steps aside for a pointer to
+   what is left, and a house sticker says why. */
+.sk-district__sold{display:none; margin-top:auto; padding-top:6px; align-items:center; flex-wrap:wrap; gap:8px 14px; font-weight:600; font-size:15px}
+.sk-district__sold a{color:var(--sk-brand-text)}
+.sk-district.is-sold .sk-district__field{--pick:#C9CBC0; --pick-ink:#4A4D45; --pick-text:#4A4D45}
+.sk-district.is-sold .sk-district__act{display:none}
+.sk-district.is-sold .sk-district__sold{display:flex}
+.sk-district.is-sold::after{
+  content:"Sold out"; position:absolute; right:16px; top:18px;
+  font:700 11px/1 var(--body); letter-spacing:.08em; text-transform:uppercase;
+  padding:8px 14px; border-radius:999px; background:var(--sk-ink); color:var(--sk-ground);
+}
+#districts{scroll-margin-top:var(--hdr-h, 80px)}
+
+/* the one sharp accent: a selling-out notice */
+.sk-notice{display:inline-block; margin:0 auto clamp(26px,3.2vw,40px); padding:12px 20px; border-radius:999px; background:var(--sk-pop); color:var(--sk-ink); font:700 15px/1.3 var(--body); text-align:center}
+.sk-center{text-align:center}
+
+/* ============================================================
+   8. WHAT YOU GET — three columns, no boxes
+   ============================================================ */
+.sk-kit{display:grid; gap:clamp(28px,4vw,56px); grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.sk-kit{grid-template-columns:minmax(0,1fr)}}
+.sk-kit > div{display:grid; gap:12px; align-content:start}
+.sk-icon{width:56px; height:56px; border-radius:50%; display:grid; place-items:center; background:var(--sk-ground-2); color:var(--sk-brand-text); margin-bottom:4px}
+.sk-icon svg{width:30px; height:30px}
+.sk-kit ul{margin:0; padding:0; list-style:none; display:grid; gap:9px; font-size:16px; line-height:1.5; color:var(--text-2)}
+/* block + absolute marker, not a grid: an inline placeholder tag inside
+   an item would otherwise become a third grid cell and wrap under it */
+.sk-kit li{position:relative; padding-left:26px}
+.sk-kit li::before{content:""; position:absolute; left:4px; top:9px; width:7px; height:7px; border-radius:50%; background:var(--sk-brand)}
+
+/* ============================================================
+   9. FAQ — quiet cream rows on the striped band, no outlines
+   ============================================================ */
+.sk-faq{max-width:860px; margin:0 auto; display:grid; gap:10px}
+.sk-faq details{background:var(--sk-ground); border-radius:18px; overflow:hidden}
+.sk-faq summary{list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 22px; font:600 clamp(17px,1.5vw,19px)/1.3 var(--body); color:var(--sk-ink)}
+.sk-faq summary::-webkit-details-marker{display:none}
+.sk-faq summary::after{content:"+"; flex:none; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--sk-ground-2); color:var(--sk-ink); font:500 22px/1 var(--body); transition:rotate .25s var(--quart)}
+.sk-faq details[open] summary::after{rotate:45deg; background:var(--sk-lime)}
+.sk-faq summary:focus-visible{outline:3px solid var(--sk-pop); outline-offset:-3px; border-radius:18px}
+.sk-faq details > div{padding:0 22px 20px; font-size:16px; line-height:1.6; color:var(--sk-ink-2)}
+.sk-faq details > div p{margin:0}
+.sk-faq a{color:var(--sk-brand-text)}
+@media (prefers-reduced-motion:reduce){ .sk-faq summary::after{transition:none} }
