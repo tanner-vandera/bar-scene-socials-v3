@@ -478,8 +478,12 @@ Still deliberately restrained, but no longer absent:
   All five polaroid rows opt in (homepage x2, Haunted, 12 Bars, Shamrock).
   The stacking is plain `position:sticky` (works with scripts blocked);
   `pile()` in `bss.js` only adds the landed/buried states. Wider screens are
-  untouched. Gotcha: an `overflow:hidden` on any ancestor kills sticky —
-  see "THE PILE" in `bss.css`.
+  untouched, and so is any screen under 540px tall (a phone on its side):
+  there a print would not fit under the header. Touch and hover never
+  reorder the pile — the house hover's lift-over-neighbours is switched
+  off inside it. Checked at 320x568, 360x640, 375x812, 390x844, 430x932,
+  540x720, 540x500, 812x375 and 768x1024. Gotcha: an `overflow:hidden`
+  on any ancestor kills sticky — see "THE PILE" in `bss.css`.
 - **The Shamrock page moves more than the rest of the site, on purpose** —
   see "Event skins", Motion.
 

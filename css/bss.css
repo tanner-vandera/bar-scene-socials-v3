@@ -2313,10 +2313,27 @@ a.taped:focus-visible{outline:3px solid var(--orange); outline-offset:4px}
    before it scrolls away. Gotchas: an overflow:hidden on ANY ancestor
    kills sticky (that is why main clips rather than hides — see "NO
    SIDEWAYS SCROLL"), and --hdr-h must stay the fixed header's height.
+
+   Touch and hover never reorder the pile. The house hover lifts a print
+   6px and raises it OVER its neighbours (z-index:2) — right for a row,
+   wrong for a pile, where touching a buried print made it jump on top
+   of the ones that had landed on it (a tap on a phone leaves :hover
+   stuck, so it stayed there). Inside the pile, hover does nothing and a
+   press only gives (the scale is the pile's own; the press nudges the
+   print down 1px, never up and over).
+
+   Short screens. A print that is taller than the space it sticks in
+   would have its caption cut off for the whole pile, so the print's
+   width also shrinks with the screen's height (svh: the height with the
+   browser's toolbars showing, so nothing jumps as they hide), and below
+   540px tall — a phone on its side, a small browser window — the row
+   stays a plain column. js/bss.js pile() reads the same query: change
+   both together.
    ============================================================ */
-@media (max-width:560px){
+@media (max-width:560px) and (min-height:540px){
   .pile{
-    --pile-w:min(84vw, 330px); --pile-step:clamp(190px, 30svh, 270px); --pile-off:11px;
+    --pile-w:min(84vw, 330px, calc((100svh - var(--hdr-h) - 150px) * .75));
+    --pile-step:clamp(190px, 30svh, 270px); --pile-off:11px;
     display:block; padding-bottom:calc(var(--pile-off) * 3 + 70px);
   }
   .pile > .taped{
@@ -2331,8 +2348,10 @@ a.taped:focus-visible{outline:3px solid var(--orange); outline-offset:4px}
   .pile > .taped:nth-child(2){--pile-i:1}
   .pile > .taped:nth-child(3){--pile-i:2}
   .pile > .taped:nth-child(4){--pile-i:3}
+  .pile > .taped:hover{--ty:0px; z-index:auto}
+  .pile > .taped:active{--ty:1px}
 }
-@media (max-width:560px) and (prefers-reduced-motion:no-preference){
+@media (max-width:560px) and (min-height:540px) and (prefers-reduced-motion:no-preference){
   /* in the hand, then down on the pile with a little overshoot */
   .pile.is-piling > .taped{--sc:1.035; --rot:calc(var(--tilt) * 1.7 + 2.5deg); box-shadow:9px 13px 0 rgba(0,0,0,.28)}
   .pile.is-piling > .taped.is-landed{--sc:1; --rot:calc(var(--tilt) * 1.7); box-shadow:4px 6px 0 rgba(0,0,0,.42)}

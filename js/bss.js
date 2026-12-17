@@ -1285,7 +1285,7 @@
     var rows = [].slice.call(document.querySelectorAll('.pile'));
     if (!rows.length || !window.matchMedia) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var phone = window.matchMedia('(max-width:560px)');
+    var phone = window.matchMedia('(max-width:560px) and (min-height:540px)');
     var layout = [];
 
     function measure() {
