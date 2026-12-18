@@ -9,7 +9,7 @@ SITE = 'https://www.barscenesocials.com'
 # Cache-bust token for assets replaced UNDER THEIR EXISTING NAME. Kept in
 # step with the stylesheets by bin-bump.sh, which rewrites every ?v= in the
 # HTML; the value here only matters when this script regenerates the block.
-ASSET_V = '1797517658'
+ASSET_V = '1797636889'
 TIX  = 'https://www.ticketsignup.io/TicketEvent/HauntedBarHopOnBrady'
 IG   = 'https://www.instagram.com/barscenesocials/'
 
@@ -84,16 +84,15 @@ HAUNTED_DESC = ("Milwaukee's only Halloween bar crawl on Brady Street. Fourteen 
 
 PAGES = {
  'index.html': dict(
-   # The share card follows the headline event (12 Bars from 11/2/26):
-   # default.jpg is a Halloween frame, and a link pasted into a group chat
-   # in December should not open on Spider-Men. Back to 'default' after.
-   url='/', slug='12barsofchristmas',
+   # The share card follows the headline event: 12 Bars from 11/2/26,
+   # Shamrock Shuffle from 12/18/26 (the homepage now leads with it).
+   # default.jpg is a Halloween frame — don't fall back to it mid-season.
+   url='/', slug='shamrockshuffle',
    title="Bar Scene Socials — Milwaukee's Most Anticipated Bar Crawls",
-   # Leads with whichever event is on sale — 12 Bars from 11/2/26. Since
-   # 12/16/26 nothing is: 12 Bars is a wrap and Shamrock is not on sale
-   # yet, so it says both, with no price.
-   desc=("Milwaukee's bar crawls. 12 Bars of Christmas 2026 was a wrap — thanks for raising a mug "
-         "for Toys for Tots. Next up: Shamrock Shuffle 18 on 3/6/27. 21+."),
+   # Leads with the headline event. Shamrock is not on sale yet, so no
+   # price and no "tickets" — just the date.
+   desc=("Milwaukee's bar crawls. Next up: Shamrock Shuffle 18, Milwaukee's biggest St. Patrick's "
+         "party, Saturday 3/6/27 across four districts. Not on sale yet. 21+."),
    ogtype='website',
    ld=[{"@context":"https://schema.org","@graph":[
         ORG,

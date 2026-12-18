@@ -209,8 +209,8 @@ body[data-skin]{background:var(--sk-ground)}
    wide, so on a phone the 72px floor overran it (344px into 289 at 325
    wide, the "+" cut off); the second term shrinks it with the screen and
    leaves room for the page's side padding and two more digits' growth. */
-body[data-skin="shamrock"] .stat__n{font-family:var(--sk-display); font-size:min(clamp(72px,11vw,160px), calc(20vw - 8px)); line-height:.92; letter-spacing:-.005em}
-body[data-skin="shamrock"] .stat__cap{color:var(--sk-ink)}
+[data-skin="shamrock"] .stat__n{font-family:var(--sk-display); font-size:min(clamp(72px,11vw,160px), calc(20vw - 8px)); line-height:.92; letter-spacing:-.005em}
+[data-skin="shamrock"] .stat__cap{color:var(--sk-ink)}
 
 /* ============================================================
    4. THE LOCKUP — the event's logo, set in type, and its one motion
@@ -690,6 +690,6 @@ html.sk-reviewing .sk-review-only{display:block !important; outline:2px dashed r
    here that token is the lime, 4.7:1 on bare pub green and far more on
    the plate */
 .sk-shot{--green-on:var(--sk-deep-hi)}
-body[data-skin] .sk-shot .stat__cap{color:var(--sk-deep-ink)}
+[data-skin] .sk-shot .stat__cap{color:var(--sk-deep-ink)}
 /* the burst over a photograph: lime, orange and cream (kelly would sink) */
 .sk-shot .sk-burst i:nth-child(3n){--c:var(--sk-deep-ink)}

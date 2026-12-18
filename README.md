@@ -738,7 +738,33 @@ the partners carousel and the street-picker CSS (`.stubs--streets`,
 in the commit before this one. When Shamrock goes on sale, the "Up next"
 pair goes back to "One to join now" with a ticket, and `TIX` points at it.
 
-**The homepage** sections 01–05 are the 12 Bars page's own, verbatim: hero,
+**Shamrock takes the homepage, 12/18/26.** The homepage now leads with
+Shamrock Shuffle, the way it led with Haunted through October and 12 Bars
+from 11/2/26. Sections 01–05 (inside one `data-skin="shamrock"` wrapper) are
+copied from `shamrockshuffle.html`; change both together:
+
+- **Ported:** the hero (lockup, date, "Not on sale yet", "Follow for the
+  drop", all five season states), the "Milwaukee's biggest St. Patrick's
+  party" info block with the four areas (each links to its district card on
+  the event page) plus a new "See the districts" button, the ribbon, "What
+  you get", the three "Last March" prints, the $133,000+ photo band, and
+  the "So, are we shuffling?" close in place of the 12 Bars-red one.
+- **Kept on the event page only:** the district picker with its prices and
+  sold-out states, the FAQ, and the hidden 2026 charity list. Those are
+  decisions you make once you're on the event page; the homepage hands you
+  over with "See the districts" and the area names.
+- **Off the homepage:** the 12 Bars hero and red band, "Your ticket
+  includes", the Toys for Tots figure, the 12 Bars partners carousel (no
+  Shamrock partners are confirmed, so there is no Shamrock carousel), and
+  `css/xmas-poster.css` with its icicles and snow. The 12 Bars card stays in
+  the event row, locked, "That's a wrap".
+- `bin-seo.py`: the homepage description leads with Shamrock and the share
+  image is `images/og/shamrockshuffle.jpg`.
+
+Everything below in this paragraph and the next is the 12 Bars era, kept for
+next November. The 12 Bars homepage is in git history (before 12/18/26).
+
+**The homepage (11/2/26–12/18/26)** sections 01–05 were the 12 Bars page's own, verbatim: hero,
 the red "Ugly sweaters for a good cause" band with last year's two prints,
 "Your ticket includes", the street picker (until 12/16/26) and the $22,000+
 figure (which the owners asked to look like the Shamrock one). The event row
@@ -824,9 +850,17 @@ anywhere else. Shamrock Shuffle is the first. Files:
 - `bin-shamrock.py` — owns the shamrock drawing and writes it into the
   CSS (`--sk-glyph`). Edit the drawing there, run it with `--write`.
 
-Loaded by `shamrockshuffle.html` (CSS + JS) and, for the Shamrock card's
-lockup only, by the five pages that show that card: home, About, Tickets,
-and the "Up next" blocks on the 12 Bars and Haunted pages (CSS only).
+Loaded by `shamrockshuffle.html` and the homepage (CSS + JS) and, for the
+Shamrock card's lockup only, by About, Tickets, and the "Up next" blocks on
+the 12 Bars and Haunted pages (CSS only).
+
+**A skin on part of a page (12/18/26).** `data-skin` also works on a plain
+wrapper `<div>`: the homepage wraps its Shamrock sections in one, so only
+they wear the skin and the rest of the page stays the house. Three rules
+that used to need `body[data-skin]` (the big figure, its caption, the caption
+on the photo band) now take any `[data-skin]`. Seasons still live on
+`<html data-season>`, so a page carrying Shamrock sections carries that
+attribute too, and the review switcher shows there on localhost.
 
 **Where it came from.** The "Day Party" prototype in the
 `shamrock-day-party` worktree (12/9, never pushed), brought over piece by
