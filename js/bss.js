@@ -345,13 +345,211 @@
   /* hand-drawn marks — 2 shapes reused everywhere, never regenerated
      per instance, so the "drawn by a person" feel stays consistent */
     'M170 24C152 8 96 2 54 13 12 24 2 53 15 71 28 89 79 98 123 92 167 86 197 65 190 43 186 29 161 17 139 13"/></svg>';
-  /* A torn paper edge for the seams where a light field meets a dark one.
-     Not a zigzag: a slowly wandering baseline with fibre-scale jitter on
-     top and a few deeper notches where the sheet gave way. Generated once
-     and pinned, so the tear is identical on every page and every build —
-     a re-randomised edge would flicker between navigations. */
-  var TEAR = '<svg viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">' +
-    '<path d="M0,26.0 L0,15.9 L0.0,15.9 L8.7,16.1 L23.3,13.9 L36.8,14.1 L49.3,16.7 L57.5,15.7 L70.2,16.8 L78.2,16.1 L90.2,14.6 L104.7,16.5 L116.5,14.7 L130.2,14.1 L136.6,16.1 L143.8,16.3 L155.3,15.0 L164.4,15.4 L171.0,14.8 L182.0,14.8 L190.3,15.4 L198.0,14.9 L207.4,13.0 L221.7,15.0 L235.4,9.8 L244.6,12.8 L255.1,12.8 L261.9,14.2 L275.9,14.7 L283.3,15.5 L295.2,15.9 L307.5,15.8 L315.3,14.8 L322.5,15.3 L334.7,14.7 L343.6,13.9 L351.2,14.7 L359.7,15.2 L369.2,17.5 L378.5,16.4 L384.8,16.2 L399.1,11.4 L405.7,16.5 L419.3,17.7 L432.8,15.9 L446.1,14.9 L457.4,14.8 L464.0,9.4 L471.0,17.6 L483.7,16.3 L494.8,16.9 L508.0,13.5 L519.9,14.0 L526.9,15.5 L535.1,13.6 L544.5,15.1 L556.9,13.4 L570.2,12.7 L581.7,13.4 L593.6,12.3 L606.4,12.5 L620.8,8.7 L627.7,8.5 L637.3,8.9 L645.1,11.0 L656.9,10.6 L669.2,7.5 L681.0,8.1 L689.9,9.5 L701.0,7.7 L713.9,9.9 L727.4,6.8 L740.3,7.3 L748.3,9.5 L756.0,8.1 L764.5,9.5 L776.4,7.8 L789.7,10.0 L798.9,10.3 L811.6,11.0 L825.3,10.5 L839.1,11.1 L850.2,12.5 L861.5,13.1 L872.8,10.9 L887.4,13.4 L896.0,13.3 L905.3,10.8 L917.0,11.0 L924.6,12.2 L939.2,14.1 L948.2,14.0 L957.6,13.1 L967.9,13.1 L979.5,11.9 L991.7,12.6 L998.7,11.7 L1010.3,13.3 L1018.2,12.4 L1024.7,11.6 L1037.8,12.5 L1050.2,12.6 L1062.7,10.8 L1077.4,10.7 L1087.4,10.3 L1095.5,10.9 L1102.8,11.5 L1117.6,10.5 L1130.3,11.2 L1139.9,11.7 L1148.5,11.9 L1154.8,12.8 L1167.4,14.4 L1181.9,14.2 L1191.4,13.5 L1200.0,15.3 L1200.0,26.0 Z"/></svg>';
+  /* ---------------------------------------------------------
+     THE TORN EDGE (redrawn 12/18/26)
+     Every .tear is a sheet of paper torn across, laid over the field
+     next to it. Until 12/18 the site had ONE pinned 1200-wide edge,
+     stretched to fit: on a phone it was squeezed 3x and turned to fuzz,
+     on a wide screen it went soft, and every seam on a page was the
+     same seam. Now each one is drawn at its real pixel width, so the
+     tooth of the tear is the same on every screen, and each seam gets
+     its own edge.
+       · SEEDED, not random. The seed is the page path + the tear's
+         place on the page, so a seam looks the same every visit and
+         never flickers between navigations. The header's seed is fixed,
+         so its edge is the same on every page.
+       · THE SHAPE: a slow wander (two long waves), fibre-scale
+         roughness on top (a mean-reverting walk, 2–6px steps), and
+         every 100–350px a place where the sheet gave way — a bite into
+         the sheet or a flap of fibre left standing.
+       · THE RIM: tear a printed sheet and the white core of the paper
+         shows along the edge. Dark and coloured sheets get that rim,
+         thin and uneven (never an outline); light sheets do not, since
+         white on white is nothing.
+       · GRAIN: if the field the sheet belongs to carries .grain, its
+         torn edge carries the same tooth, so the edge is not a flat
+         strip on a textured sheet.
+       · THE LIFT: a faint two-layer shadow cast toward the torn side.
+     Redrawn when the seam's width changes. If this never runs the
+     .tear is an empty, transparent strip: nothing breaks. */
+  function mulberry(a) {
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function hashStr(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function tearEdge(W, H, seed) {
+    var r = mulberry(seed);
+    var TAU = 6.2832;
+    var p1 = r() * TAU, p2 = r() * TAU, l1 = 520 + r() * 520, l2 = 170 + r() * 140;
+    var mid = H * 0.56, a1 = H * 0.15, a2 = H * 0.06;
+    var lo = H * 0.1, hi = H * 0.9;
+    var walk = 0, x = 0, pts = [], notch = 40 + r() * 220;
+    function clamp(v) { return v < lo ? lo : v > hi ? hi : v; }
+    function base(x) { return mid + a1 * Math.sin(x / l1 * TAU + p1) + a2 * Math.sin(x / l2 * TAU + p2); }
+    while (x < W) {
+      walk = walk * 0.82 + (r() - 0.5) * H * 0.1;
+      pts.push([x, clamp(base(x) + walk + (r() - 0.5) * H * 0.05)]);
+      x += 2 + r() * 4;
+      if (x > notch && x < W - 30) {
+        /* where the sheet gave way: 70% a bite into the sheet, 30% a low
+           flap of fibre left standing above the line */
+        var dir = r() < 0.7 ? 1 : -1;
+        var w = 7 + r() * 16, d = H * (dir > 0 ? 0.12 + r() * 0.18 : 0.06 + r() * 0.08) * dir;
+        var y0 = base(x) + walk;
+        pts.push([x + w * 0.25, clamp(y0 + d * 0.7)]);
+        pts.push([x + w * 0.5, clamp(y0 + d)]);
+        pts.push([x + w * 0.8, clamp(y0 + d * 0.45)]);
+        x += w;
+        notch = x + 100 + r() * 250;
+      }
+    }
+    pts.push([W, clamp(base(W) + walk)]);
+    return pts;
+  }
+  /* the sheet runs 2px past its own box (the svg is overflow:visible),
+     so the last, half-covered row of pixels can never let the field it
+     lies on show through as a pale hairline at the join */
+  function pathOf(pts, W, H, lift) {
+    H += 2;
+    var d = 'M0,' + H;
+    for (var i = 0; i < pts.length; i++) {
+      d += 'L' + pts[i][0].toFixed(1) + ',' + (pts[i][1] - (lift ? lift(i) : 0)).toFixed(1);
+    }
+    return d + 'L' + W + ',' + H + 'Z';
+  }
+  function lumOf(rgb) {
+    var m = /(\d+),\s*(\d+),\s*(\d+)/.exec(rgb || '');
+    return m ? (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255 : 1;
+  }
+  /* the field this sheet belongs to: the section it tears away FROM is
+     its neighbour; the one it belongs to is below a --down, above an --up */
+  function ownerOf(el) {
+    var n = el.classList.contains('tear--up') ? el.previousElementSibling : el.nextElementSibling;
+    while (n && n.tagName === 'DIV' && n.hasAttribute('data-skin') && !n.classList.contains('band')) {
+      n = el.classList.contains('tear--up') ? n.lastElementChild : n.firstElementChild;
+    }
+    return n;
+  }
+  var tearN = 0;
+  function drawTear(el) {
+    /* the real, fractional size: a rounded viewBox letterboxes inside
+       a 27.36px strip and leaves a hairline of the field behind showing */
+    var box = el.getBoundingClientRect();
+    var W = +box.width.toFixed(2), H = +box.height.toFixed(2);
+    if (!W || !H || (el.__tw === W && el.__th === H)) return;
+    el.__tw = W; el.__th = H;
+    if (el.__seed == null) {
+      el.__seed = el.classList.contains('tear--hdr') ? hashStr('bss-header') :
+                  hashStr(location.pathname + '#' + (tearN++));
+    }
+    var pts = tearEdge(W, H, el.__seed);
+    var owner = ownerOf(el);
+    /* rim on dark and coloured sheets; softer on the near-blacks, where
+       two almost identical fields meet and the seam wants a whisper */
+    var L = lumOf(getComputedStyle(el).color);
+    var rim = L < 0.72;
+    el.classList.toggle('tear--hush', L < 0.12);
+    var grain = owner && owner.classList && owner.classList.contains('grain');
+    var id = 'tg' + el.__seed;
+    var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">';
+    if (grain) {
+      out += '<filter id="' + id + '" x="0" y="0" width="100%" height="100%">' +
+        '<feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch" result="n"/>' +
+        '<feColorMatrix in="n" type="matrix" values="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .16" result="g"/>' +
+        '<feBlend in="g" in2="SourceGraphic" mode="overlay" result="b"/>' +
+        '<feComposite in="b" in2="SourceGraphic" operator="in"/></filter>';
+    }
+    /* THE LIFT: the sheet's shadow on the field it is laid over, cast
+       toward the torn side only. Drawn here rather than as a CSS
+       drop-shadow, which also bled out of the sheet's flat far side and
+       drew a soft line across the join. The clip stops it at the box. */
+    var shade = 'ts' + el.__seed, clip = 'tc' + el.__seed;
+    out += '<filter id="' + shade + 'a" x="-5%" y="-100%" width="110%" height="300%"><feGaussianBlur stdDeviation=".6"/></filter>' +
+           '<filter id="' + shade + 'b" x="-5%" y="-100%" width="110%" height="300%"><feGaussianBlur stdDeviation="2.6"/></filter>' +
+           '<clipPath id="' + clip + '"><rect x="-20" y="-40" width="' + (W + 40) + '" height="' + (H + 40) + '"/></clipPath>';
+    var shadowShape;
+    if (rim) {
+      /* the paper's core, 0.35–2px proud of the printed edge, uneven */
+      var rr = mulberry(el.__seed ^ 0x9E37), ph = rr() * 6.28, run = 0;
+      var lift = function (i) {
+        run = run * 0.72 + rr() * 0.5;
+        return 0.35 + 0.8 * (1 + Math.sin(pts[i][0] / 41 + ph)) * 0.5 + run * 0.7;
+      };
+      shadowShape = pathOf(pts, W, H, lift);
+    }
+    var body = pathOf(pts, W, H);
+    shadowShape = shadowShape || body;
+    out += '<g class="tear__lift" clip-path="url(#' + clip + ')">' +
+             '<path d="' + shadowShape + '" transform="translate(0,-3)" fill-opacity=".13" filter="url(#' + shade + 'b)"/>' +
+             '<path d="' + shadowShape + '" transform="translate(0,-1)" fill-opacity=".24" filter="url(#' + shade + 'a)"/>' +
+           '</g>';
+    if (rim) out += '<path class="tear__rim" d="' + shadowShape + '"/>';
+    /* A PATTERNED SHEET (the Shamrock FAQ's stripes): a flat fill would
+       stop the pattern dead at the edge, so the sheet is cut from the
+       owner's own background instead — an HTML layer wearing it, masked
+       to the torn shape. On an --up tear the layer turns back the other
+       way so the pattern stays the right way up, and its mask turns with
+       it. */
+    var pattern = owner && getComputedStyle(owner).backgroundImage;
+    pattern = pattern && pattern.indexOf('gradient') > -1 ? pattern : '';
+    if (!pattern) {
+      out += '<path d="' + body + '"' + (grain ? ' filter="url(#' + id + ')"' : '') + '/>';
+    }
+    out += '</svg>';
+    if (pattern) {
+      var up = el.classList.contains('tear--up');
+      var mask = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + (H + 2) + '" preserveAspectRatio="none">' +
+        '<path d="' + body + '"' + (up ? ' transform="rotate(180 ' + W / 2 + ' ' + H / 2 + ')"' : '') + '/></svg>';
+      var url = 'url("data:image/svg+xml,' + encodeURIComponent(mask) + '")';
+    }
+    el.innerHTML = out;
+    if (pattern) {
+      /* set as properties, not a style="" string: the mask's url("…")
+         quotes would end the attribute */
+      var sheet = document.createElement('span');
+      sheet.className = 'tear__sheet';
+      sheet.style.backgroundColor = getComputedStyle(owner).backgroundColor;
+      sheet.style.backgroundImage = pattern;
+      ['webkitMask', 'mask'].forEach(function (k) { sheet.style[k] = url + ' 0 0 / 100% 100% no-repeat'; });
+      if (up) sheet.style.transform = 'rotate(180deg)';
+      el.appendChild(sheet);
+    }
+  }
+  /* THE ARRIVAL (12/18/26). A lazy photo that is still downloading when
+     its section scrolls in used to pop in, whole, a beat later. Now it
+     fades up over .5s as it lands. Only pictures that are NOT already
+     loaded are touched, and the class comes off on error too, so this
+     can never hide a picture that is ready or leave one hidden. Reduced
+     motion: the CSS drops the fade, the picture just appears. */
+  function arrive() {
+    [].forEach.call(document.querySelectorAll('img[loading="lazy"]'), function (img) {
+      if (img.complete) return;
+      img.classList.add('is-arriving');
+      function done() { img.classList.remove('is-arriving'); }
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    });
+  }
+  function tears() {
+    var all = document.querySelectorAll('.tear');
+    [].forEach.call(all, drawTear);
+    if (!window.ResizeObserver) return;
+    var queued = false;
+    var ro = new ResizeObserver(function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; [].forEach.call(document.querySelectorAll('.tear'), drawTear); });
+    });
+    [].forEach.call(all, function (el) { ro.observe(el); });
+  }
 
   /* ---------------------------------------------------------
      CHROME
@@ -891,7 +1089,7 @@
     logo:      '/images/cursors/logo.svg'
   };
   var CURSOR_FOR = {
-    home:      'snowflake',
+    home:      'clover',      /* the headline event's — Shamrock since 12/18/26 */
     halloween: 'ghost',
     shamrock:  'clover',
     christmas: 'snowflake'
@@ -1022,7 +1220,13 @@
        flat strip with no grain between two grainy fields, which is exactly
        the grey seam it was supposed to avoid. */
     if (f) {
-      var lastSection = document.querySelector('main > section:last-of-type');
+      /* the last block of the page, looking inside a skin wrapper
+         (<div data-skin>) — the homepage closes on one since 12/18/26 */
+      var mainEl = document.querySelector('main');
+      var lastBlock = mainEl && mainEl.lastElementChild;
+      while (lastBlock && lastBlock.tagName === 'DIV' && lastBlock.hasAttribute('data-skin')) lastBlock = lastBlock.lastElementChild;
+      var lastSection = lastBlock && lastBlock.tagName === 'SECTION' ? lastBlock :
+                        document.querySelector('main > section:last-of-type');
       var ftr = f.querySelector('.ftr');
       if (lastSection && ftr) {
         var above = getComputedStyle(lastSection).backgroundColor;
@@ -1032,9 +1236,7 @@
         /* A page whose last section is a white band already closes on its
            own torn edge in the markup. Adding a second one here stacks two
            tears, ~50px of ragged edge, instead of one seam. */
-        var mainEl = document.querySelector('main');
-        var endsInTear = mainEl && mainEl.lastElementChild &&
-                         mainEl.lastElementChild.classList.contains('tear');
+        var endsInTear = lastBlock && lastBlock.classList.contains('tear');
         if (above !== below && !endsInTear) {
           ftr.insertAdjacentHTML('beforebegin',
             '<span class="tear tear--down" style="--tear-fill:var(--ink-deep)"></span>');
@@ -1054,9 +1256,8 @@
         [].forEach.call(document.querySelectorAll('[data-ticket]'), ticket);
       });
     }
-    [].forEach.call(document.querySelectorAll('.tear'), function (el) {
-      if (!el.firstElementChild) el.insertAdjacentHTML('beforeend', TEAR);
-    });
+    tears();
+    arrive();
     /* Tells the pre-paint guard in every <head> that the script arrived, so
        it does not strip .has-js and un-hide everything. Set before the
        work below, not after — a throw further down must not look like a

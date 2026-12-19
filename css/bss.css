@@ -205,6 +205,10 @@
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+/* 12/18/26: the scrollbar was the one piece of chrome still in the
+   browser's grey. A quiet warm thumb on the page ground; on a skinned
+   page it takes the event's colours (css/event-skin.css). */
+html{scrollbar-color:rgba(248,248,246,.26) #111110}
 body{
   margin:0; background:var(--paper); color:var(--text-2);
   /* THE DEFAULT READING SIZE, and it is the same value .lede uses — one
@@ -226,6 +230,9 @@ body{
 .h4{color:var(--text)}
 .stops span{color:var(--text); font-weight:500}
 ::selection{background:var(--orange); color:var(--on-accent)}
+/* 12/18/26: no single word stranded on the last line of a paragraph.
+   Headlines already balance (see .d1 below); prose only needs "pretty". */
+p,li,dd,figcaption{text-wrap:pretty}
 a{color:inherit}
 /* height:auto is REQUIRED now that every <img> carries width/height
    attributes. The attributes are there so the browser can reserve the
@@ -237,6 +244,10 @@ a{color:inherit}
    instead sets its own height (hero media, event thumbnails, the
    calendar pins and card shot) and those win on specificity. */
 img{max-width:100%; height:auto; display:block}
+/* a lazy photo fading up as it lands (js/bss.js, "THE ARRIVAL") */
+img{transition:opacity .5s var(--quart)}
+img.is-arriving{opacity:0}
+@media (prefers-reduced-motion:reduce){img{transition:none}}
 :focus-visible{
   outline:3px solid var(--orange); outline-offset:3px; border-radius:2px;
 }
@@ -1011,12 +1022,30 @@ img{max-width:100%; height:auto; display:block}
    Negative margins pull the seam over the join so there is no hairline.
    ============================================================ */
 .tear{
-  --tear-h:clamp(14px,1.8vw,26px);
+  /* a touch deeper than the old 14–26px: the edge is drawn at its real
+     width now (js/bss.js, "THE TORN EDGE"), so it can carry more tooth
+     without turning to fuzz on a phone */
+  --tear-h:clamp(16px,1.9vw,28px);
   display:block; width:100%; height:var(--tear-h); line-height:0;
   position:relative; z-index:1; pointer-events:none;
   color:var(--tear-fill, var(--paper));
 }
-.tear svg{display:block; width:100%; height:100%; fill:currentColor}
+.tear svg{
+  display:block; width:100%; height:100%; fill:currentColor; overflow:visible;
+}
+/* the white core of the paper, showing along a dark or coloured tear */
+.tear__rim{fill:#EFE9DB; fill-opacity:.78}
+/* not on the header's edge: it is on screen the whole visit, over every
+   kind of section, and a pale fibre line under it read as a scribble
+   over the dark bands. The lift alone gives it its edge. */
+.tear--hdr .tear__rim{display:none}
+.tear--hush .tear__rim{fill-opacity:.34}
+/* the sheet's shadow on the field it lies over (drawn in js/bss.js,
+   "THE LIFT") — warm near-black, never grey */
+.tear__lift path{fill:#0E0A06}
+/* a patterned sheet, cut from its section's own background (js/bss.js) */
+.tear__sheet{position:absolute; left:0; right:0; top:0; height:calc(100% + 2px)}
+.tear--up .tear__sheet{top:-2px}
 /* A tear is a torn SHEET, not a strip of its own: only the SVG path is
    painted and everything around it is transparent. Laid out in the flow
    it therefore shows the BODY ground through the torn-away part, which
@@ -1469,8 +1498,8 @@ section{position:relative}
    stripe behind the block-level ones. They only ever wanted a colour. */
 .band--ink .tiny,.ftr .tiny{color:rgba(255,255,255,.72)}.band--orange .lede{color:rgba(17,17,16,.86)}
 .band--orange .kicker{color:rgba(17,17,16,.84)}
-.band--orange .btn{border-color:var(--on-accent); color:var(--on-accent)}
-.band--orange .btn:hover{background:var(--on-accent); color:var(--orange)}
+.band--orange .btn{--btn-pour:var(--on-accent); border-color:var(--on-accent); color:var(--on-accent)}
+.band--orange .btn:hover{color:var(--orange)}
 .band--grey{background:var(--paper)}
 
 /* ============================================================
@@ -1508,9 +1537,9 @@ section{position:relative}
 .on-white.grain::after,.on-white .grain::after{display:none}
 
 /* type on a solid --ink fill flips with it */
-.on-white .btn:hover{background:var(--ink); color:var(--paper)}
+.on-white .btn:hover{color:var(--paper)}
 .on-white .btn--paper{border-color:rgba(17,17,16,.5); color:var(--ink)}
-.on-white .btn--paper:hover{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.on-white .btn--paper:hover{border-color:var(--ink); color:var(--paper)}
 
 
 /* a white headline glow is invisible on white; invert the halo */
@@ -1593,8 +1622,8 @@ section{position:relative}
 .on-accent .wash{background-image:none; border-top:0; border-bottom:0}
 /* Buttons invert: the band's own ground becomes the type colour on
    hover. This is the move .band--orange already assumed. */
-.on-accent .btn{border-color:var(--acc-ink); color:var(--acc-ink); background:transparent}
-.on-accent .btn:hover{background:var(--acc-ink); color:var(--acc-bg); border-color:var(--acc-ink)}
+.on-accent .btn{--btn-pour:var(--acc-ink); border-color:var(--acc-ink); color:var(--acc-ink); background-color:transparent}
+.on-accent .btn:hover{color:var(--acc-bg); border-color:var(--acc-ink)}
 /* The chip's default translucent-white fill washes out on a bright
    accent; a translucent BLACK one holds on all three grounds. */
 .on-accent .sticker{background:rgba(17,17,16,.16); color:var(--acc-ink); box-shadow:none}
@@ -1794,7 +1823,7 @@ body.has-hero #chrome-header:empty{background:transparent}
 .hdr--over .more__menu a{color:var(--ink)}
 .hdr--over .nav .soon{color:rgba(255,255,255,.6)}
 .hdr--over .burger{border-color:var(--ink); color:var(--ink)}
-.hdr--over .burger:hover{background:var(--ink); color:var(--on-accent)}
+.hdr--over .burger:hover{color:var(--on-accent)}
 /* everything below the header needs the height back, except full-bleed heroes
    which deliberately run underneath it */
 /* NO SIDEWAYS SCROLL. Nothing on the site is meant to run past the screen
@@ -1941,11 +1970,16 @@ body.has-hero{padding-top:0}
   /* same metrics as .btn, so Menu and the drawer's Close are one button
      in two states rather than two sizes */
   .burger{
-    display:block; background:none; border:1.5px solid var(--ink); border-radius:999px;
+    display:block; border:1.5px solid var(--ink); border-radius:999px;
     padding:15px 26px; cursor:pointer;
     font:700 13px/1 var(--body); letter-spacing:.01em;
+    /* the same pour as .btn (see THE POUR) */
+    --btn-pour:var(--ink); background-color:transparent;
+    background-image:linear-gradient(var(--btn-pour),var(--btn-pour));
+    background-repeat:no-repeat; background-position:50% 100%; background-size:100% var(--pour);
+    transition:--pour .46s var(--ease), color .2s var(--quart) .05s;
   }
-  .burger:hover{background:var(--ink); color:var(--paper)}
+  .burger:hover,.burger:focus-visible{--pour:100%; color:var(--paper)}
 }
 /* The narrowest phones (320px, e.g. the first iPhone SE). Logo + "Get
    tickets" + Menu measured 342px there, 22px past the screen, and a fixed
@@ -2030,31 +2064,54 @@ body.has-hero{padding-top:0}
    artwork. No rotation and no fake paper here: these are the bits
    people click, and they should feel crisp.
    ============================================================ */
+/* THE POUR (12/18/26). Every button fills from the bottom up on hover,
+   like a glass being poured, in its hover colour (--btn-pour), instead
+   of swapping colour in one frame. The fill is a background-image
+   sized by --pour, a registered property, so it eases; a browser
+   without @property simply swaps at once. The type changes colour
+   while the fill passes it (.2s, a beat behind), so it is readable at
+   every frame.
+   EACH VARIANT SETS VARIABLES, NOT `background`. The shorthand would
+   wipe the fill layer: rest colour is background-color, hover colour
+   is --btn-pour. */
+@property --pour{syntax:'<percentage>'; inherits:false; initial-value:0%}
 .btn{
+  --btn-pour:var(--ink);
   display:inline-flex; align-items:center; gap:9px;
   font:700 13px/1 var(--body); letter-spacing:.01em;
   padding:15px 26px; border-radius:999px; text-decoration:none;
-  border:1.5px solid var(--ink); background:transparent; color:var(--ink);
+  border:1.5px solid var(--ink); background-color:transparent; color:var(--ink);
+  background-image:linear-gradient(var(--btn-pour),var(--btn-pour));
+  background-repeat:no-repeat; background-position:50% 100%; background-size:100% var(--pour);
   cursor:pointer; white-space:nowrap;
   transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(var(--rot,0deg)) scale(var(--sc,1));
-  transition:background .22s var(--quart), color .22s var(--quart),
-             border-color .22s var(--quart), transform .22s var(--ease);
+  transition:--pour .46s var(--ease), color .2s var(--quart) .05s,
+             border-color .3s var(--quart), transform .22s var(--ease);
 }
-.btn:hover{background:var(--ink); color:var(--on-accent); --ty:-2px}
+.btn:hover{--pour:100%; color:var(--on-accent); --ty:-2px}
+/* leaving drains faster than it fills: the pour is the reward, the
+   drain just gets out of the way */
+.btn:not(:hover){transition-duration:.28s, .16s, .3s, .22s; transition-delay:0s}
+.btn:focus-visible{--pour:100%; color:var(--on-accent)}
 .btn:active{--ty:0px}
-.btn--orange{background:var(--orange); border-color:var(--orange); color:var(--on-accent)}
-.btn--orange:hover{background:var(--ink); border-color:var(--ink); color:var(--orange-d)}
+.btn--orange{background-color:var(--orange); border-color:var(--orange); color:var(--on-accent)}
+.btn--orange:hover,.btn--orange:focus-visible{border-color:var(--ink); color:var(--orange-d)}
 /* The header CTA. Solid white with near-black type, and NO size modifier:
    .burger (the Menu button) is deliberately built on .btn's own metrics —
    15px/26px padding, 13px/1 — so the two read as one button in two states.
    A .btn--sm here made the pair mismatch. Hover drains the fill out to the
    outlined state Menu already sits in. */
-.btn--white{background:var(--ink); border-color:var(--ink); color:#141412}
-.btn--white:hover{background:transparent; border-color:var(--ink); color:var(--ink)}
-.btn--red{background:var(--red-btn); border-color:var(--red-btn); color:#FFFFFF}
-.btn--red:hover{background:var(--ink); border-color:var(--ink); color:var(--red-on)}
+.btn--white{--btn-pour:var(--orange); background-color:var(--ink); border-color:var(--ink); color:#141412}
+/* 12/18/26: was a drain to the outlined state. It pours the house
+   orange now — the site's one call-to-action colour — with near-black
+   type (7.3:1), so the header CTA lights up rather than going out. */
+.btn--white:hover,.btn--white:focus-visible{border-color:var(--orange); color:var(--on-accent)}
+.btn--red{background-color:var(--red-btn); border-color:var(--red-btn); color:#FFFFFF}
+/* --red-d, not --red-on: --red-on is for red on the near-black page, and
+   was 3.0:1 on the white the button pours */
+.btn--red:hover,.btn--red:focus-visible{border-color:var(--ink); color:var(--red-d)}
 .btn--paper{border-color:rgba(255,255,255,.55); color:var(--ink)}
-.btn--paper:hover{background:var(--ink); border-color:var(--ink); color:var(--on-accent)}
+.btn--paper:hover,.btn--paper:focus-visible{border-color:var(--ink); color:var(--on-accent)}
 
 /* chips / labels — pill, solid, level. The old rotated die-cut sticker read
    as sloppy at 10px; the printed character lives in the artwork instead. */
@@ -3208,8 +3265,10 @@ textarea.field{min-height:140px; line-height:1.55; resize:vertical}
    FOOTER
    ============================================================ */
 .ftr{background:var(--ink-deep); color:var(--ink)}
-.ftr a{color:var(--ink); text-decoration:none}
-.ftr a:hover{color:var(--orange-lt)}
+/* :not(.btn) — at (0,1,1) these beat .btn--orange's own colour, which
+   left the footer's Follow button white-on-orange (2.4:1) */
+.ftr a:not(.btn){color:var(--ink); text-decoration:none}
+.ftr a:not(.btn):hover{color:var(--orange-lt)}
 .ftr__grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(20px,3vw,44px); padding-bottom:44px}
 @media (max-width:860px){ .ftr__grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:480px){ .ftr__grid{grid-template-columns:minmax(0,1fr)} }

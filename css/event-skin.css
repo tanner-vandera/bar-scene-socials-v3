@@ -119,6 +119,9 @@
    becomes kelly-as-type, so the charity figure needs no inline colour.
    ============================================================ */
 body[data-skin]{background:var(--sk-ground)}
+/* selected text wears the event's lime, not the house orange (12/18/26) */
+[data-skin="shamrock"] ::selection{background:var(--sk-lime); color:var(--sk-ink)}
+html:has(> body[data-skin="shamrock"]){scrollbar-color:#457637 #FFFDF2}
 .sk-light,.sk-mint,.sk-stripe{
   --paper:var(--sk-ground); --paper-2:var(--sk-ground-2); --paper-3:var(--sk-ground-2);
   --ink:var(--sk-ink); --ink-deep:var(--sk-ground);
@@ -127,7 +130,8 @@ body[data-skin]{background:var(--sk-ground)}
   --orange-on:#B4500F; --green-on:var(--sk-brand-text);
   /* the event's solid button on this ground (see .btn--sk) */
   --sk-btn:var(--sk-deep); --sk-btn-ink:var(--sk-deep-ink);
-  --sk-btn-h-bg:transparent; --sk-btn-h-line:var(--sk-deep); --sk-btn-h-ink:var(--sk-deep);
+  /* hover pours flag orange into the green: the tricolour again */
+  --sk-btn-h-bg:var(--sk-pop); --sk-btn-h-line:var(--sk-pop); --sk-btn-h-ink:var(--sk-ink);
   color:var(--text-2);
 }
 .sk-light{background:var(--sk-ground)}
@@ -153,15 +157,17 @@ body[data-skin]{background:var(--sk-ground)}
 
 /* House buttons on a light event ground: the hover fill is the ink, so
    its type takes the ground (the .on-white move). */
-.sk-light .btn:hover,.sk-mint .btn:hover,.sk-stripe .btn:hover{color:var(--paper)}
+/* :not(.btn--sk) — this outranked the event button's own hover and
+   turned "See the districts" cream-on-cream (1.0:1) */
+.sk-light .btn:not(.btn--sk):hover,.sk-mint .btn:not(.btn--sk):hover,.sk-stripe .btn:not(.btn--sk):hover{color:var(--paper)}
 /* The event's solid button. The house's own .btn shape, metrics and
    hover, filled in the event colour for its ground: pub green with cream
    type on light (6.6:1), flag orange with near-black type on pub green
    (5.2:1). On light, hover drains to the outline, as .btn--white does;
    on pub green it turns cream (an orange OUTLINE there would put its
    type at 3.1:1). */
-.btn--sk{background:var(--sk-btn); border-color:var(--sk-btn); color:var(--sk-btn-ink)}
-.btn--sk:hover{background:var(--sk-btn-h-bg); border-color:var(--sk-btn-h-line); color:var(--sk-btn-h-ink)}
+.btn--sk{--btn-pour:var(--sk-btn-h-bg); background-color:var(--sk-btn); border-color:var(--sk-btn); color:var(--sk-btn-ink)}
+.btn--sk:hover,.btn--sk:focus-visible{border-color:var(--sk-btn-h-line); color:var(--sk-btn-h-ink)}
 /* A chip on an event ground. The house's frosted-white fill vanishes on
    cream, so each surface names its own chip colours and the chip reads
    them. Custom properties, not one rule per surface, because surfaces
@@ -542,7 +548,12 @@ html.sk-reviewing .sk-review-only{display:block !important; outline:2px dashed r
    ============================================================ */
 .sk-ribbon{
   position:relative; z-index:4; overflow:hidden; pointer-events:none;
-  width:calc(100% + 120px); margin:-30px -60px -30px; rotate:-2deg;
+  /* The tilt is capped so its ends never rise or fall more than ~20px
+     from the seam it covers: a flat 2deg on a 2,560px screen swung the
+     ends 45px and uncovered the join. 2deg up to ~1,150px wide, gentler
+     beyond. */
+  width:calc(100% + 120px); margin:-30px -60px -30px;
+  rotate:-2deg; rotate:calc(-1 * min(2deg, atan2(40px, 100vw)));
   padding:15px 0 13px; background:var(--sk-pop); color:var(--sk-ink);
 }
 .sk-ribbon__track{

@@ -995,6 +995,61 @@ face on the site that is not self-hosted (see `css/fonts.css` for why
 that matters). Self-host it in `fonts/` (OFL 1.1 allows it), or swap the
 lockup for the owners' own logo art — the markup notes in the CSS say how.
 
+## Seams, buttons and polish (2026-12-18)
+
+**Torn edges, redrawn.** Every `.tear` is drawn by `js/bss.js` ("THE TORN
+EDGE") at its real width, instead of one pinned 1200-wide edge stretched to
+fit (squeezed 3x on a phone, so it turned to fuzz, and identical at every
+seam). Each seam has its own edge, seeded from the page and its position, so
+it never changes between visits. On top of the shape:
+- **The rim:** dark and coloured sheets show the paper's pale core along the
+  tear, softer on the near-blacks (`.tear--hush`). Not on the header.
+- **The lift:** a faint two-layer shadow, cast toward the torn side only,
+  drawn inside the SVG and clipped (a CSS drop-shadow drew a line at the
+  join).
+- **Grain:** sheets whose section has `.grain` carry it.
+- **Patterns:** a sheet whose section has a gradient background (the
+  Shamrock FAQ stripes) is cut from that background.
+
+The sheet runs 2px past its box so no hairline shows. If the script fails, a
+`.tear` is an empty strip and nothing breaks.
+
+**Rules for placing them** (checked on every page 12/18/26):
+- One edge per join, filled with the colour of the sheet that lies on top.
+- None between two fields of the same colour.
+- The ribbon is its own seam: no tear under it, and its tilt is capped so
+  its ends stay on the join.
+- A wrapper `<div data-skin>` is looked through: the footer tear finds the
+  last real section inside one.
+- The 12 Bars icicles and snowdrifts are deliberate shapes, not tears.
+
+Added 12/18: the near-black steps into the closing bands (12 Bars, Haunted,
+Tickets), Haunted's photo band, and the homepage's photo band into the
+events row. The homepage's doubled tears are fixed.
+
+**Buttons: the pour.** Every `.btn` and the Menu button fill from the bottom
+on hover, in `--btn-pour`, eased through a registered `--pour` property
+(browsers without `@property` just swap). Variants set variables, never the
+`background` shorthand, which would wipe the fill.
+- The white CTA pours house orange.
+- On Shamrock light grounds `.btn--sk` pours flag orange.
+- Keyboard focus shows the same filled state.
+
+Two old clashes fixed:
+- `.sk-light .btn:hover` made "See the districts" cream on cream (1.0:1).
+- `.ftr a` made the footer's orange button white on orange (2.4:1).
+
+Every button measured at rest and on hover: lowest 4.8:1.
+
+**Polish.**
+- Prose avoids orphans (`text-wrap:pretty`).
+- Shamrock selection is lime.
+- The scrollbar is themed, in the house colours and the Shamrock ones.
+- Late-loading lazy photos fade up as they land (`img.is-arriving`, only on
+  images not yet loaded).
+- "Toys for Tots" stays on one line.
+- The homepage cursor is the clover.
+
 ## Two layout traps in this stylesheet
 
 Both already bit once. `.photo` and the `.collage`/`.hero` container rules sit at equal
