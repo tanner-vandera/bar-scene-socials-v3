@@ -746,16 +746,26 @@
     /* Hold the box at the FINAL string's width. The figure is centred, so
        without this every digit that appears re-centres the whole line and
        the number twitches sideways the entire way up. min-width (not
-       width) so a narrow viewport can still grow the box. */
+       width) so a narrow viewport can still grow the box.
+       12/22/26: the lock was a fixed px figure, and it could go stale —
+       measured in the fallback face before the real one arrived, or mid-
+       reveal (getBoundingClientRect counts transforms) — leaving a box
+       far wider than a phone, with the figure centred inside it and
+       hanging off the right edge. Now it is measured as layout width
+       (offsetWidth ignores transforms), held in em so it follows the
+       font size, capped at the container (min(…, 100%)), and released
+       the moment the count ends, so at rest nothing is locked at all. */
     function lockWidth(item) {
       var el = item.el, prev = el.textContent;
+      if (item.done) return;
       el.style.display = 'inline-block';
       el.style.minWidth = '';
       el.textContent = fmt(item, item.target);
-      var w = el.getBoundingClientRect().width;
+      var w = el.offsetWidth, fs = parseFloat(getComputedStyle(el).fontSize) || 16;
       el.textContent = prev;
-      el.style.minWidth = Math.ceil(w) + 'px';
+      el.style.minWidth = 'min(' + (w / fs + 0.02).toFixed(3) + 'em, 100%)';
     }
+    function release(item) { item.done = true; item.el.style.minWidth = ''; }
     function lockAll() { [].forEach.call(items, lockWidth); }
 
     lockAll();
@@ -784,7 +794,7 @@
           last = v; painted = ts;
         }
         if (p < 1) requestAnimationFrame(frame);
-        else item.el.textContent = fmt(item, item.target);   /* exact, always */
+        else { item.el.textContent = fmt(item, item.target); release(item); }   /* exact, always */
       }
       requestAnimationFrame(frame);
       /* Belt and braces. rAF stops in a background tab and is throttled
@@ -795,6 +805,7 @@
          happens to the frame loop. */
       setTimeout(function () {
         item.el.textContent = fmt(item, item.target);
+        release(item);
       }, DUR + 400);
     }
 
