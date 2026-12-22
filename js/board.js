@@ -386,7 +386,21 @@
           DOW[dow(Math.max(nx.s, from))].slice(0, 3) + ', ' + short(Math.max(nx.s, from)) + '</em></button>' : '') + '</div>';
     }
     if (!REDUCED) { dayEl.classList.remove('is-in'); void dayEl.offsetWidth; dayEl.classList.add('is-in'); }
+    dayEl.scrollTop = 0;
+    edges();
   }
+  /* The day column fades at an edge only while there is more to scroll
+     that way (css: .bd__day.is-more-up / is-more-down). */
+  function edges() {
+    var top = dayEl.scrollTop, room = dayEl.scrollHeight - dayEl.clientHeight;
+    dayEl.classList.toggle('is-more-up', top > 2);
+    dayEl.classList.toggle('is-more-down', room - top > 2);
+  }
+  var edgeQ = 0;
+  dayEl.addEventListener('scroll', function () { cancelAnimationFrame(edgeQ); edgeQ = requestAnimationFrame(edges); }, { passive: true });
+  window.addEventListener('resize', function () { requestAnimationFrame(edges); });
+  /* pictures arriving change the height */
+  dayEl.addEventListener('load', function () { requestAnimationFrame(edges); }, true);
 
   function drawList() {
     var y = curY(), m = curM(), a = K(y, m, 1), b = K(y, m, dim(y, m));

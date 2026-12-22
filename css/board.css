@@ -214,15 +214,26 @@ button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
 /* The day is pinned straight onto the cork. It keeps room round its
    edge for the pins, the lean and the stickers, which would otherwise
    be clipped where the column scrolls. */
+/* The column scrolls up and down only (12/22/26: the crooked tickets
+   and their corner stickers made it a few px wider than itself, so it
+   scrolled sideways too). The side padding is the room they need, so
+   nothing is clipped. Its edges fade into the cork ONLY where there is
+   more to scroll that way — board.js sets is-more-up / is-more-down — so
+   nothing is sliced at the top or bottom and a short day has no fade. */
+@property --fade-t{syntax:'<length>'; inherits:false; initial-value:0px}
+@property --fade-b{syntax:'<length>'; inherits:false; initial-value:0px}
 .bd__day{
-  position:relative; z-index:1; min-width:0; min-height:0; overflow:auto; overscroll-behavior:contain;
-  scrollbar-width:thin; scrollbar-color:rgba(40,20,5,.4) transparent;
-  padding:12px 16px 34px 8px;
-  /* where the column scrolls, its bottom fades into the cork rather
-     than slicing a ticket in half */
-  -webkit-mask-image:linear-gradient(#000 calc(100% - 34px), transparent);
-          mask-image:linear-gradient(#000 calc(100% - 34px), transparent);
+  position:relative; z-index:1; min-width:0; min-height:0;
+  overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain;
+  scrollbar-width:none;
+  padding:14px 22px 30px 14px; margin:0 -14px 0 -14px;
+  -webkit-mask-image:linear-gradient(transparent, #000 var(--fade-t), #000 calc(100% - var(--fade-b)), transparent);
+          mask-image:linear-gradient(transparent, #000 var(--fade-t), #000 calc(100% - var(--fade-b)), transparent);
+  transition:--fade-t .25s cubic-bezier(.2,.8,.3,1), --fade-b .25s cubic-bezier(.2,.8,.3,1);
 }
+.bd__day::-webkit-scrollbar{display:none}
+.bd__day.is-more-up{--fade-t:56px}
+.bd__day.is-more-down{--fade-b:64px}
 /* the day's name on a strip of masking tape */
 .bd__dhead{
   position:relative; isolation:isolate; display:inline-block; margin:4px 0 22px 2px; padding:12px 26px 13px 20px;
@@ -431,7 +442,7 @@ html.bd-max .bd__frame{height:max(800px, 100%)}
 @media (max-width:1099px){
   .bd__frame, html.bd-max .bd__frame{height:auto; grid-template-columns:minmax(0,1fr); gap:clamp(48px, 7vw, 64px)}
   .bd__grid{grid-template-rows:repeat(var(--weeks, 5), var(--row-h, 118px))}
-  .bd__day{overflow:visible; padding:0 6px 8px; -webkit-mask-image:none; mask-image:none}
+  .bd__day{overflow:visible; padding:0 6px 8px; margin:0; -webkit-mask-image:none; mask-image:none}
   .stk--cork-a{top:auto; bottom:14%}
   .stk--cork-b{right:auto; left:-8px; bottom:-30px}
   .bd__evs{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr))}
