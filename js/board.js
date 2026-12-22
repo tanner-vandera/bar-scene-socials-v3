@@ -139,8 +139,25 @@
   /* ── the frame, drawn once ──────────────────────────────────── */
   var title = host.querySelector('[data-board-title]');
   host.classList.add('bd');
+  /* The board (12/22/26): the month is a paper wall calendar taped to
+     the cork; the day you pick is pinned beside it, straight onto the
+     cork, as tickets. Stickers are drawn by js/board-stickers.js. */
+  var STK = window.BSS_STICKERS;
+  function stk(name, cls, rot) {
+    return STK && name ? '<span class="stk ' + cls + '" aria-hidden="true" style="--r:' + rot + 'deg">' + STK.svg(name) + '</span>' : '';
+  }
+  /* LOOSE stickers, fixed on purpose: two tucked under the calendar's
+     bottom edge (drawn before the sheet, so the paper lies over them),
+     two stuck on the cork behind the tickets, one on the paper in the
+     empty run of the header. None of them sits over anything to read
+     or tap. */
+  var TUCKED = stk('logo', 'stk--tuck stk--tuck-l', -9) + stk('mke', 'stk--tuck stk--tuck-r', 7);
+  var CORK = stk('twentyone', 'stk--cork stk--cork-a', 12) + stk('vinyl', 'stk--cork stk--cork-b', -14);
   host.innerHTML =
-    '<div class="bd__frame">' +
+    '<div class="bd__frame">' + CORK +
+     '<div class="bd__paper">' + TUCKED +
+     '<div class="bd__sheet">' +
+      '<i class="bd__tape" aria-hidden="true"></i><i class="bd__pin bd__pin--l" aria-hidden="true"></i><i class="bd__pin bd__pin--r" aria-hidden="true"></i>' +
       '<div class="bd__head">' +
         '<div class="bd__lead"></div>' +
         '<div class="bd__month">' +
@@ -148,7 +165,7 @@
           '<div class="bd__arrows">' +
             '<button type="button" class="bd__icon" data-step="-1" aria-label="Previous month"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>' +
             '<button type="button" class="bd__icon" data-step="1" aria-label="Next month"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>' +
-          '</div>' +
+          '</div>' + stk('smiley', 'stk--head', -12) +
         '</div>' +
         '<div class="bd__tools">' +
           '<button type="button" class="bd__btn" data-act="today">Today</button>' +
@@ -163,7 +180,6 @@
         '</div>' +
       '</div>' +
       '<div class="bd__filters" role="group" aria-label="Show these kinds of event"></div>' +
-      '<div class="bd__body">' +
         '<div class="bd__main">' +
           '<div class="bd__month-view">' +
             '<div class="bd__dow" aria-hidden="true">' + DOW.map(function (d) { return '<span><b>' + d.slice(0, 3) + '</b><i>' + d[0] + '</i></span>'; }).join('') + '</div>' +
@@ -171,10 +187,14 @@
           '</div>' +
           '<div class="bd__list" hidden></div>' +
         '</div>' +
-        '<aside class="bd__day" aria-live="polite" aria-label="The day you picked"></aside>' +
-      '</div>' +
+     '</div></div>' +
+      '<aside class="bd__day" aria-live="polite" aria-label="The day you picked"></aside>' +
     '</div>';
-  if (title) host.querySelector('.bd__lead').appendChild(title);
+  if (title) {
+    host.querySelector('.bd__lead').appendChild(title);
+    /* on tablets and phones the header's empty run is beside the title */
+    title.insertAdjacentHTML('afterend', stk('smiley', 'stk--head stk--head-sm', -12));
+  }
 
   var $ = function (s) { return host.querySelector(s); };
   var grid = $('.bd__grid'), monthView = $('.bd__month-view'), list = $('.bd__list');
@@ -217,11 +237,13 @@
         '" style="' + color(r) + '">' + (label ? '<span class="bar__n" style="--span:' + span + '">' + esc(r.name) + '</span>' : '') + '</span>';
     }
     var shown = singles.slice(0, 4), more = singles.length - shown.length;
+    var withStk = evs.filter(function (e) { return e.sticker && (k === e.s || d === 1); })[0];
     var aria = DOW[wd] + ', ' + MN[m - 1] + ' ' + d + (k === TODAY ? ', today' : '') +
       (evs.length ? ': ' + evs.map(function (e) { return e.name; }).join(', ') : ', nothing on');
     return '<button type="button" class="dd' + (k < TODAY ? ' is-past' : '') + (k === TODAY ? ' is-today' : '') +
-      (k === sel ? ' is-sel' : '') + (evs.length ? ' has-ev' : '') +
+      (k === sel ? ' is-sel' : '') + (evs.length ? ' has-ev' : '') + (withStk ? ' has-stk' : '') +
       '" data-k="' + k + '" tabindex="' + (k === sel ? 0 : -1) + '" aria-pressed="' + (k === sel) + '" aria-label="' + esc(aria) + '">' +
+      (withStk ? stk(withStk.sticker, 'stk--day', tilt(k)) : '') +
       '<span class="dd__top" aria-hidden="true"><span class="dd__n">' + d + '</span>' +
         (marks.length ? '<span class="dd__mark">' + esc(marks.map(function (e) { return e.name; }).join(' · ')) + '</span>' : '') + '</span>' +
       (nLanes ? '<span class="dd__bars" aria-hidden="true">' + bars + '</span>' : '') +
@@ -236,6 +258,9 @@
         (marks.length ? '<i class="is-mark"></i>' : '') + '</span>' +
     '</button>';
   }
+
+  /* a sticker's lean, fixed per date so it never shifts between visits */
+  function tilt(k) { var t = ((k * 2654435761) >>> 0) % 25; return t - 12; }
 
   function drawGrid() {
     var y = curY(), m = curM(), lead = new Date(y, m - 1, 1).getDay(), n = dim(y, m);
@@ -259,7 +284,7 @@
       var more = w.querySelector('.dd__more'), extra = +w.getAttribute('data-more') || 0;
       c.classList.remove('is-tight');
       if (!chips.length) return;
-      var limit = c.getBoundingClientRect().bottom - 6;
+      var limit = c.getBoundingClientRect().bottom - 4;
       function settle() {
         chips.forEach(function (x) { x.hidden = false; });
         for (var hidden = 0; ; hidden++) {
@@ -323,6 +348,7 @@
     var when = e.run ? short(e.s) + ' – ' + short(e.e) : '';
     var meta = [when, e.time, e.where, e.price, e.age].filter(Boolean).map(esc).join('<span aria-hidden="true"> · </span>');
     return '<article class="ev' + (e.cat === 'ours' ? ' ev--ours' : '') + (past ? ' is-past' : '') + '" style="' + color(e) + '">' +
+      (e.sticker ? stk(e.sticker, 'stk--ev', tilt(e.s) + 4) : '') + '<i class="ev__pin" aria-hidden="true"></i>' +
       (e.img ? '<div class="ev__ph"><img src="/images/' + esc(e.img) + '" alt="" loading="lazy" decoding="async"></div>' : '') +
       '<div class="ev__tk">' + stub(e) +
       '<div class="ev__body">' +

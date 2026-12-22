@@ -8,11 +8,16 @@
    4 chips, bars, dots             8 motion
                                    9 tablets and phones
 
-   Quiet, modern UI: one white surface, hairline rules, a single type
-   family (Space Grotesk) for everything but the page title, which keeps
-   the house headline face. A category's colour only ever marks — a dot,
-   an edge, a tint — and type on it is near-black (12:1 or better on the
-   tints, 7:1 on the solid orange of our own events). */
+   A dorm-room cork board (12/22/26 — the owners found the clean white
+   version too corporate). The month is a paper wall calendar, taped and
+   pinned to real-looking cork (images/cork.jpg); the day you pick is
+   pinned beside it as tickets, a little crooked; dates to know and empty
+   days are sticky notes; stickers (js/board-stickers.js) sit on the big
+   dates and around the edges, in the flat, white-bordered FigJam manner.
+   The craft is all on the outside: INSIDE the paper the calendar stays
+   quiet and legible — hairlines, Space Grotesk, a category's colour only
+   ever marking (a dot, a tint), type on it near-black (12:1 or better on
+   the tints, 7:1 on the solid orange of our own events). */
 
 /* ── 1 THE SURFACE AND ITS HEAD ───────────────────────────────── */
 .bd{
@@ -26,15 +31,42 @@
   position:relative; color:var(--ink-b); font-family:var(--body);
 }
 .bd__frame{
-  position:relative; display:flex; flex-direction:column; gap:18px;
+  position:relative; display:grid; grid-template-columns:minmax(0,1fr) var(--day-w);
+  gap:clamp(26px, 2.6vw, 44px);
   /* one screen tall on a desktop: the weeks share whatever height is
      left, and board.js fit() folds what does not fit into "+N more".
      Never under 800px, so a week keeps ~90px. */
   height:max(800px, calc(100svh - var(--hdr-h, 80px) - 36px));
-  padding:clamp(18px, 2vw, 28px);
-  background:var(--surface); border:1px solid var(--line); border-radius:24px;
-  box-shadow:0 1px 2px rgba(17,17,16,.04), 0 18px 48px rgba(17,17,16,.07);
 }
+/* the paper: a wall calendar pinned to the cork */
+.bd__paper{position:relative; min-width:0; min-height:0; display:flex}
+.bd__sheet{
+  position:relative; z-index:1; flex:1 1 auto; min-width:0; min-height:0;
+  display:flex; flex-direction:column; gap:18px;
+  padding:clamp(20px, 2.1vw, 30px);
+  background:#FFFEFA; border-radius:5px;
+  box-shadow:
+    0 1px 1px rgba(40,20,5,.22),
+    0 3px 6px -2px rgba(40,20,5,.28),
+    0 22px 40px -14px rgba(40,20,5,.55);
+}
+/* washi tape across the top, and a push pin in each top corner */
+.bd__tape{
+  position:absolute; z-index:4; top:-16px; left:50%; width:clamp(110px, 9vw, 150px); height:32px;
+  translate:-50% 0; rotate:-2.5deg; pointer-events:none;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.34) 0 5px, transparent 5px 11px),
+    rgba(255,145,176,.78);
+  clip-path:polygon(0 8%, 3% 0, 6% 10%, 9% 0, 91% 0, 94% 10%, 97% 0, 100% 9%, 100% 92%, 97% 100%, 94% 90%, 91% 100%, 9% 100%, 6% 90%, 3% 100%, 0 92%, 2% 50%);
+}
+.bd__pin, .ev__pin{
+  position:absolute; z-index:4; width:16px; height:16px; border-radius:50%; pointer-events:none;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255,255,255,.85) 0 1.5px, rgba(255,255,255,0) 3.5px),
+    radial-gradient(circle at 42% 38%, var(--pin, #E8452C) 0 45%, color-mix(in srgb, var(--pin, #E8452C) 60%, #000) 100%);
+  box-shadow:2px 4px 3px -1px rgba(30,12,2,.5);
+}
+.bd__pin{top:9px} .bd__pin--l{left:9px; --pin:#2F6FE4} .bd__pin--r{right:9px; --pin:#FFC21A}
 .bd__head{display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:16px 28px}
 .bd__lead h1, .bd__lead h2{
   margin:0; font-family:var(--display); font-weight:400; text-transform:uppercase;
@@ -46,7 +78,7 @@
 .bd__mname span{color:var(--muted); font-weight:500}
 .bd__arrows{display:flex; gap:4px}
 .bd__icon{
-  display:inline-grid; place-items:center; width:38px; height:38px; padding:0; border-radius:50%;
+  flex:none; display:inline-grid; place-items:center; width:38px; height:38px; padding:0; border-radius:50%;
   border:1px solid var(--line); background:var(--surface); color:var(--ink-b); cursor:pointer;
   transition:background-color .15s, border-color .15s, transform .15s;
 }
@@ -85,15 +117,16 @@ html.bd-max .bd__icon--max .i-close{display:block}
 .pill[aria-pressed="true"] i{box-shadow:0 0 0 2px #fff}
 
 /* ── 3 THE MONTH GRID ─────────────────────────────────────────── */
-.bd__body{
-  flex:1 1 auto; min-height:0; display:grid; gap:24px;
-  grid-template-columns:minmax(0,1fr) var(--day-w); grid-template-rows:minmax(0,1fr);
-}
-.bd__main{min-width:0; min-height:0; display:flex; flex-direction:column}
+.bd__main{flex:1 1 auto; min-width:0; min-height:0; display:flex; flex-direction:column}
+/* overflow stays visible so a date's sticker can sit across the lines;
+   the corners round themselves instead */
 .bd__month-view{
   flex:1 1 auto; min-height:0; display:flex; flex-direction:column;
-  border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--surface);
+  border:1px solid var(--line); border-radius:16px; background:var(--surface);
 }
+.bd__dow{border-radius:15px 15px 0 0}
+.bd__grid > :nth-last-child(7){border-bottom-left-radius:15px}
+.bd__grid > :last-child{border-bottom-right-radius:15px}
 .bd__month-view[hidden]{display:none}
 .bd__dow{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); border-bottom:1px solid var(--line); background:#FBFBF9}
 .bd__dow span{padding:10px 12px; font:600 11.5px/1 var(--body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
@@ -119,16 +152,32 @@ button.dd:hover{background:#FAFAF7}
   border-radius:13px; font:600 13px/1 var(--body); font-variant-numeric:tabular-nums;
 }
 .dd.is-past .dd__n{color:#A6A6A0}
-.dd.is-today .dd__n{background:#FF7A33; color:var(--ink-b)}
+.dd.is-today .dd__n{
+  position:relative; color:var(--ink-b); font-weight:700;
+}
+/* today: ringed in orange marker, the way you would on a paper calendar */
+.dd.is-today .dd__n::after{
+  content:""; position:absolute; inset:-7px -9px -6px -8px; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cpath d='M41 6C30 1 10 4 5 17c-5 13 8 23 25 22 16-1 27-9 25-21C53 8 42 3 30 4' fill='none' stroke='%23FF6A1F' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
 /* the number, and beside it any date to note ("New Year's Eve") as a
    quiet grey label — a marker, not an event */
 .dd__top{display:flex; align-items:center; gap:6px; min-width:0}
+.dd.has-stk .dd__top{padding-right:clamp(30px, 2.6vw, 42px)}
 .dd__mark{min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font:600 11px/1.2 var(--body); letter-spacing:.02em; color:var(--muted)}
 
 /* ── 4 CHIPS, BARS, DOTS ──────────────────────────────────────── */
 .dd__chips{flex:1 1 0; min-height:0; display:flex; flex-direction:column; gap:3px; min-width:0}
 .chip{
-  display:block; min-width:0; padding:4px 7px; border-radius:6px;
+  display:block; min-width:0; padding:4px 7px 0; border-radius:6px;
+  /* the bottom padding is a transparent border instead: overflow clips
+     at the padding box, so a clamped name's third line can no longer
+     peek out under the second */
+  border-bottom:4px solid transparent;
+  /* never squeezed: fit() in board.js measures where each chip ends and
+     folds what does not fit into "+N more" — a chip that shrank instead
+     always looked as if it fit, and came out sliced */
+  flex:none;
   background:color-mix(in srgb, var(--c) 17%, #fff);
   font:600 12px/1.25 var(--body); color:var(--ink-b);
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
@@ -139,7 +188,7 @@ button.dd:hover{background:#FAFAF7}
 .chip.is-past{opacity:.55}
 .chip[hidden], .dd__more[hidden]{display:none}
 /* a cramped square (fit() in board.js): one line each */
-.dd.is-tight .chip{-webkit-line-clamp:1; padding-top:3px; padding-bottom:3px}
+.dd.is-tight .chip{-webkit-line-clamp:1; padding-top:3px; border-bottom-width:3px}
 .dd__more{align-self:flex-start; padding:2px 6px; border-radius:5px; font:600 11.5px/1.3 var(--body); color:var(--muted)}
 button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
 
@@ -162,12 +211,32 @@ button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
 .dd__dots{display:none}
 
 /* ── 5 THE DAY PANEL AND EVENT CARDS ──────────────────────────── */
-.bd__day{min-width:0; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#D6D5CF transparent; padding-right:2px}
-.bd__dhead{margin:4px 0 16px}
-.bd__dname{display:flex; align-items:center; gap:8px; margin:0 0 4px; font:600 12px/1 var(--body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
-.bd__dname span{padding:3px 7px; border-radius:999px; background:#FF7A33; color:var(--ink-b); letter-spacing:.04em}
+/* The day is pinned straight onto the cork. It keeps room round its
+   edge for the pins, the lean and the stickers, which would otherwise
+   be clipped where the column scrolls. */
+.bd__day{
+  position:relative; z-index:1; min-width:0; min-height:0; overflow:auto; overscroll-behavior:contain;
+  scrollbar-width:thin; scrollbar-color:rgba(40,20,5,.4) transparent;
+  padding:12px 16px 34px 8px;
+  /* where the column scrolls, its bottom fades into the cork rather
+     than slicing a ticket in half */
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 34px), transparent);
+          mask-image:linear-gradient(#000 calc(100% - 34px), transparent);
+}
+/* the day's name on a strip of masking tape */
+.bd__dhead{
+  position:relative; isolation:isolate; display:inline-block; margin:4px 0 22px 2px; padding:12px 26px 13px 20px;
+  rotate:-1.6deg; filter:drop-shadow(0 1px 1px rgba(40,20,5,.25)) drop-shadow(0 5px 6px rgba(40,20,5,.28));
+}
+.bd__dhead::before{
+  content:""; position:absolute; inset:0; z-index:-1; background:#FFF4CC;
+  background-image:linear-gradient(90deg, rgba(160,120,40,.06), rgba(255,255,255,0) 30%, rgba(160,120,40,.05));
+  clip-path:polygon(0 4%, 100% 0, 98.4% 18%, 100% 34%, 98.6% 52%, 100% 70%, 98.4% 86%, 99.6% 100%, 0 97%, 1.6% 82%, 0 64%, 1.4% 46%, 0 30%, 1.6% 14%);
+}
+.bd__dname{display:flex; align-items:center; gap:10px; margin:0 0 2px; font:400 24px/1 var(--script); color:#C93A08}
+.bd__dname span{padding:4px 8px 3px; border-radius:999px; background:#FF7A33; color:var(--ink-b); font:700 11px/1 var(--body); letter-spacing:.08em; text-transform:uppercase}
 .bd__ddate{margin:0; font:700 26px/1.15 var(--body); letter-spacing:-.01em}
-.bd__evs{display:flex; flex-direction:column; gap:12px}
+.bd__evs{display:flex; flex-direction:column; gap:18px}
 /* An event is a TICKET, not a card with a coloured edge: a stub on the
    left in the category's tint carrying the start time large, a
    perforation with a notch bitten out top and bottom, then the details.
@@ -176,10 +245,12 @@ button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
    mask, so they show whatever is behind the ticket. */
 .ev{
   --stub:74px; --notch:7px;
-  position:relative; background:var(--surface); border-radius:14px; overflow:hidden;
+  position:relative; background:var(--surface); border-radius:14px;
   box-shadow:0 0 0 1px var(--line), 0 1px 2px rgba(17,17,16,.05);
 }
-.ev__ph{aspect-ratio:16/9; background:#EDECE8}
+.ev__tk{border-radius:14px; overflow:hidden}
+.ev__ph + .ev__tk{border-top-left-radius:0; border-top-right-radius:0}
+.ev__ph{aspect-ratio:16/9; background:#EDECE8; border-radius:14px 14px 0 0; overflow:hidden}
 .ev__ph img{display:block; width:100%; height:100%; object-fit:cover}
 .ev__tk{
   position:relative; display:grid; grid-template-columns:var(--stub) minmax(0,1fr);
@@ -220,8 +291,14 @@ button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
 .ev__go:hover{gap:10px; border-color:var(--ink-b)}
 .ev--ours .ev__go{border-color:var(--c)}
 .ev.is-past .ev__ph img{filter:grayscale(.5)}
-/* a date to note, in the day panel and the list: one slim line */
-.mk{padding:12px 14px; border-radius:12px; background:var(--wash); border:1px dashed #DAD9D3}
+/* a date to note: a sticky note, in the day panel and the list */
+.mk{
+  position:relative; padding:16px 16px 18px; border-radius:3px; background:#FFE98F;
+  background-image:linear-gradient(rgba(120,90,0,.06) 0 14px, rgba(0,0,0,0) 14px);
+  box-shadow:0 1px 1px rgba(40,20,5,.18), 0 14px 14px -10px rgba(40,20,5,.42);
+}
+.mk .mk__k{color:#6E5A12}
+.mk .mk__d{color:#3D3510}
 .mk__n{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin:0; font:700 15px/1.3 var(--body)}
 .mk__k{font:600 11px/1 var(--body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
 .mk__d{margin:4px 0 0; font:500 13.5px/1.4 var(--body); color:#4E4E49}
@@ -229,22 +306,73 @@ button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
 .mk__go svg, .ev__go svg{flex:none}
 .mk__go svg{width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
 .bd__sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
-.bd__empty p{margin:0 0 14px; font:500 15px/1.4 var(--body); color:var(--muted)}
+/* nothing on: a blue sticky note, with what is next */
+.bd__empty{
+  position:relative; padding:20px 18px 18px; border-radius:3px; background:#BFE3FF; rotate:1.2deg;
+  background-image:linear-gradient(rgba(0,40,90,.06) 0 14px, rgba(0,0,0,0) 14px);
+  box-shadow:0 1px 1px rgba(40,20,5,.18), 0 16px 16px -10px rgba(40,20,5,.42);
+}
+.bd__empty p{margin:0 0 14px; font:400 26px/1 var(--script); color:#13406E}
 .bd__next{
   display:grid; gap:4px; width:100%; padding:14px 16px; text-align:left; cursor:pointer;
-  border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink-b);
-  transition:background-color .15s, border-color .15s;
+  border:0; border-radius:10px; background:rgba(255,255,255,.78); color:var(--ink-b);
+  transition:background-color .15s, transform .2s cubic-bezier(.2,.8,.3,1);
 }
 .bd__next span{font:600 11.5px/1 var(--body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
 .bd__next b{font:700 16px/1.3 var(--body)}
 .bd__next em{font:500 13.5px/1.3 var(--body); font-style:normal; color:#4E4E49}
-.bd__next:hover{background:var(--wash); border-color:#DAD9D3}
+.bd__next:hover{background:#fff; transform:translateY(-1px)}
+.bd__next span{color:#3D5E80}
+
+/* tickets pinned to the cork, each a little crooked; picking one up
+   straightens it */
+.bd__day .ev{
+  rotate:-.8deg;
+  box-shadow:0 1px 1px rgba(40,20,5,.22), 0 4px 8px -3px rgba(40,20,5,.3), 0 16px 22px -12px rgba(40,20,5,.55);
+  transition:rotate .35s cubic-bezier(.2,.8,.3,1), translate .35s cubic-bezier(.2,.8,.3,1), box-shadow .35s;
+}
+.bd__day .ev:nth-child(even){rotate:.9deg}
+.bd__day .ev:nth-child(3n){rotate:-.3deg}
+.bd__day .ev:hover{rotate:0deg; translate:0 -3px; box-shadow:0 1px 1px rgba(40,20,5,.2), 0 10px 14px -4px rgba(40,20,5,.3), 0 26px 30px -14px rgba(40,20,5,.55)}
+.ev__pin{display:none}
+.bd__day .ev__pin{display:block; top:-6px; left:calc(var(--stub) / 2 - 8px)}
+.bd__day .ev:has(.ev__ph) .ev__pin{left:calc(50% - 8px)}
+.bd__day .ev:nth-child(4n+1) .ev__pin{--pin:#E8452C}
+.bd__day .ev:nth-child(4n+2) .ev__pin{--pin:#2F6FE4}
+.bd__day .ev:nth-child(4n+3) .ev__pin{--pin:#12A150}
+.bd__day .ev:nth-child(4n) .ev__pin{--pin:#FFC21A}
+.bd__day .mk{rotate:1.4deg}
+.bd__day .mk:nth-child(even){rotate:-1.1deg}
+
+/* ── STICKERS (js/board-stickers.js) ─────────────────────────────── */
+.stk{position:absolute; display:block; pointer-events:none; rotate:var(--r, 0deg)}
+.stk svg{
+  display:block; width:100%; height:100%; overflow:visible;
+  filter:drop-shadow(0 1px .5px rgba(40,20,5,.28)) drop-shadow(0 5px 5px rgba(40,20,5,.24));
+}
+/* on a date: across the corner of its square, over the line */
+.stk--day{z-index:3; top:-12px; right:-8px; width:clamp(40px, 3.3vw, 54px); aspect-ratio:1}
+/* on that event's ticket */
+.stk--ev{z-index:5; top:-18px; right:-14px; width:60px; aspect-ratio:1}
+/* on the paper, in the header's empty run */
+.stk--head{position:relative; flex:none; width:62px; aspect-ratio:1; margin:-16px 9% -16px auto}
+.stk--head-sm{display:none}
+/* tucked under the bottom edge of the calendar: the paper lies over them */
+.stk--tuck{z-index:0; bottom:-64px; width:clamp(92px, 7vw, 124px); aspect-ratio:1}
+.stk--tuck-l{left:5%}
+.stk--tuck-r{right:12%; bottom:-58px; width:clamp(100px, 7.6vw, 134px)}
+/* stuck on the cork, behind the tickets */
+.stk--cork{z-index:0; width:clamp(78px, 6vw, 104px); aspect-ratio:1}
+.stk--cork-a{right:-6px; top:38%}
+.stk--cork-b{right:calc(var(--day-w) - 120px); bottom:-34px}
+.bd.is-list .stk--cork{display:none}
 
 /* ── 6 LIST VIEW ──────────────────────────────────────────────── */
 /* the list is the whole month, so the day panel steps aside */
 .bd.is-list .bd__day{display:none}
-.bd.is-list .bd__body{grid-template-columns:minmax(0,1fr)}
-.bd__list{flex:1 1 auto; min-height:0; overflow:auto; scrollbar-width:thin; padding-right:4px}
+.bd.is-list .bd__frame{grid-template-columns:minmax(0,1fr)}
+.bd__list .stk--ev{width:52px; top:-14px; right:-10px}
+.bd__list{flex:1 1 auto; min-height:0; overflow:auto; scrollbar-width:thin; padding:16px 16px 8px 4px; margin:-16px -16px 0 -4px}
 .bd__list[hidden]{display:none}
 .bd__rows{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px}
 .bd__rows{max-width:880px; margin-inline:auto}
@@ -266,8 +394,10 @@ button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
 /* ── 7 FULL SCREEN ────────────────────────────────────────────── */
 html.bd-max, html.bd-max body{overflow:hidden}
 html.bd-max .bd{
-  position:fixed; inset:0; z-index:300; overflow:auto; overscroll-behavior:contain; background:#F2F1ED;
-  padding:max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  position:fixed; inset:0; z-index:300; overflow:auto; overscroll-behavior:contain;
+  background:#9C6C3C url(/images/cork.jpg) 0 0 / 360px 360px;
+  box-shadow:inset 0 0 120px rgba(40,20,5,.45);
+  padding:max(26px, env(safe-area-inset-top)) max(26px, env(safe-area-inset-right)) max(52px, env(safe-area-inset-bottom)) max(26px, env(safe-area-inset-left));
 }
 html.bd-max .bd__frame{height:max(800px, 100%)}
 
@@ -288,15 +418,22 @@ html.bd-max .bd__frame{height:max(800px, 100%)}
 
 /* ── 9 TABLETS AND PHONES ─────────────────────────────────────── */
 @media (max-width:1279px){
+  /* the header takes two rows here and the filters two lines, which
+     left the weeks too short to show a single chip under a run's bar;
+     the board may run a little past one screen instead */
+  .bd__frame{height:max(920px, calc(100svh - var(--hdr-h, 80px) - 36px))}
   .bd__head{grid-template-columns:minmax(0,1fr) auto}
-  .bd__lead{grid-column:1 / -1}
+  .bd__lead{grid-column:1 / -1; display:flex; align-items:center}
+  .stk--head{display:none}
+  .stk--head-sm{display:block; width:58px; margin:-10px 12% -18px auto}
 }
 /* Tablets: the day panel drops below the month; events two across. */
 @media (max-width:1099px){
-  .bd__frame, html.bd-max .bd__frame{height:auto}
+  .bd__frame, html.bd-max .bd__frame{height:auto; grid-template-columns:minmax(0,1fr); gap:clamp(48px, 7vw, 64px)}
   .bd__grid{grid-template-rows:repeat(var(--weeks, 5), var(--row-h, 118px))}
-  .bd__body{grid-template-columns:minmax(0,1fr); grid-template-rows:auto}
-  .bd__day{overflow:visible}
+  .bd__day{overflow:visible; padding:0 6px 8px; -webkit-mask-image:none; mask-image:none}
+  .stk--cork-a{top:auto; bottom:14%}
+  .stk--cork-b{right:auto; left:-8px; bottom:-30px}
   .bd__evs{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr))}
   .bd__list{overflow:visible}
 }
@@ -304,7 +441,19 @@ html.bd-max .bd__frame{height:max(800px, 100%)}
    the main thing, underneath. */
 @media (max-width:759px){
   .bd{--row-h:54px}
-  .bd__frame{padding:16px 12px; border-radius:20px; gap:14px}
+  .bd__sheet{padding:18px 12px 16px; gap:14px}
+  .bd__frame{gap:52px}
+  .bd__tape{width:96px; height:26px; top:-13px}
+  .bd__pin{width:14px; height:14px; top:7px} .bd__pin--l{left:7px} .bd__pin--r{right:7px}
+  .stk--day{width:22px; top:-5px; right:-5px}
+  .dd.has-stk .dd__top{padding-right:0}
+  .stk--head-sm{width:50px; margin-right:6%}
+  .stk--tuck{width:80px; bottom:-40px}
+  .stk--tuck-r{width:84px; bottom:-34px; right:7%}
+  .stk--cork{width:70px}
+  .stk--ev{width:50px; top:-14px; right:-8px}
+  .bd__dhead{margin-bottom:18px}
+  .bd__day .ev{rotate:-.5deg} .bd__day .ev:nth-child(even){rotate:.6deg}
   .bd__head{grid-template-columns:minmax(0,1fr) auto; gap:14px 12px}
   .bd__lead h1, .bd__lead h2{font-size:46px}
   .bd__month{grid-column:1; gap:8px}
@@ -339,8 +488,16 @@ html.bd-max .bd__frame{height:max(800px, 100%)}
   .bd__rows .ev__ph{aspect-ratio:16/9}
 }
 
-/* ── the page around it ───────────────────────────────────────── */
-.band--board{padding:clamp(12px, 1.4vw, 20px) 0 clamp(36px, 4vw, 64px)}
-.shell--board{max-width:1720px; padding:0 clamp(8px, 1.4vw, 24px)}
-.bd__noscript{padding:18px 20px; max-width:52ch; font:500 16px/1.5 var(--body)}
-@media (max-width:759px){ .shell--board{padding:0 8px} }
+/* ── the page around it: the cork ─────────────────────────────── */
+/* images/cork.jpg is a 720px seamless tile (drawn by
+   images/stickers/source/cork-generator.html), shown at 360px so it
+   is sharp on retina screens. The inset shadow darkens the top and
+   bottom edges, so the band reads as a board set into the page. */
+.band--board{
+  background:#9C6C3C url(/images/cork.jpg) 0 0 / 360px 360px;
+  box-shadow:inset 0 34px 50px -34px rgba(40,20,5,.6), inset 0 -34px 50px -34px rgba(40,20,5,.6);
+  padding:clamp(44px, 4.6vw, 76px) 0 clamp(78px, 7vw, 112px);
+}
+.shell--board{max-width:1720px; padding:0 clamp(16px, 2.6vw, 44px)}
+.bd__noscript{padding:18px 20px; max-width:52ch; font:500 16px/1.5 var(--body); background:#FFFEFA; border-radius:5px}
+@media (max-width:759px){ .shell--board{padding:0 14px} }

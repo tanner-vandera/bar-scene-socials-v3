@@ -3398,7 +3398,7 @@ a.card:active      { --tx:0px; --ty:0px; --sc:.985; box-shadow:2px 2px 0 var(--i
    bands, the way the ink colour used to.
    ============================================================ */
 .cur{
-  position:fixed; left:0; top:0; z-index:210;   /* over .drop (200) */
+  position:fixed; left:0; top:0; z-index:1000;  /* over everything: .drop (200), the full-screen calendar (300) — it hid there until 12/22/26 */
   /* bigger than it used to be: the art is hand-drawn with real
      interior detail, and at 30px the clover and the snowflake
      both closed up into a blob */

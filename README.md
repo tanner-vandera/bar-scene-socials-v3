@@ -589,6 +589,56 @@ now.
 on phones, `#month` links) came from the 2026 "Last Call" prototype
 (`~/bar-scene-socials`, branch `prototype/new-visual-direction`).
 
+## The calendar as a cork board (2026-12-22)
+
+The owners found the clean white calendar too corporate and asked for the
+dorm-room pin board feel back. The calendar now hangs on a cork board, with
+FigJam-style craft on top; inside the paper it stays as legible as before.
+
+- **Cork:** `images/cork.jpg`, a 720px seamless tile drawn procedurally by
+  `images/stickers/source/cork-generator.html` (granules, pores, flecks, a
+  little relief). It's shown at 360px for retina. Used on `.band--board` and
+  in full screen.
+- **Paper:** the month is a wall calendar (`.bd__sheet`), held on with washi
+  tape and two push pins.
+- **The day you pick** sits straight on the cork, outside the paper:
+  - its name on a strip of masking tape;
+  - its events as pinned tickets, each a little crooked (they straighten on
+    hover);
+  - dates to know as yellow sticky notes;
+  - an empty day as a blue sticky note with what's next.
+
+  The column's bottom fades into the cork where it scrolls.
+- **Today** is ringed in orange marker.
+- **Stickers** are original art in `js/board-stickers.js`: inline SVG so the
+  lettering uses the site's faces, flat colour, a white die-cut border and a
+  soft shadow.
+  - **On dates:** an event in `js/board-events.js` names one with
+    `sticker: 'clover'`. It goes on that day's square and on the event's
+    ticket. Keep them rare, one or two a month. Placed now: drop (Jan 3),
+    nye, star (TSO), heart, hoops (National Marquette Day, Villanova finale),
+    clover (Shamrock), pint (St. Patrick's), sun (spring break), bolt (Foo
+    Fighters), vinyl (Phoebe Bridgers), star (Summerfest wk 1).
+  - **Loose:** fixed in `js/board.js`:
+    - BSS logo and MKE, tucked under the paper's bottom edge;
+    - 21+ and a record, on the cork behind the tickets;
+    - a smiley in the header's empty run.
+
+    None sits over anything to read or tap.
+- **Seams:** the neighbouring sheets tear over the cork (homepage: the
+  events row above, Featured Bars below; Happening Now: the paper below).
+
+Fixed along the way:
+- **Clipped chip text:** a clamped chip name could show a sliver of its third
+  line. The chip's bottom padding is now a transparent border.
+- **Squeezed chips:** chips were being squashed in a full square instead of
+  folding into "+N more" (`flex:none`, and `fit()`'s margin is 4px).
+- **Mid-width height:** from 1100–1279px the board may run past one screen
+  (min 920px), so a chip still fits under a run's bar.
+- **Cursor in full screen:** the custom cursor (`.cur`, css/bss.css) sat
+  below the full-screen calendar and vanished there. It's now on top of
+  everything (z-index 1000).
+
 ## 12 Bars of Christmas (2026-11-02)
 
 **The headline event from 11/2/26**, the way Haunted Bar Hop was through

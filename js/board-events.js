@@ -28,6 +28,11 @@
                                         events (1 first); everything is still shown.
        marker: true                     a date to note, not an event (a holiday, a school
                                         break): shown as a light tag or band, never a card
+       sticker: 'clover'                optional: a sticker slapped on this day's square
+                                        and on its ticket. The set is in js/board-stickers.js
+                                        (clover, drop, nye, heart, hoops, pint, sun, bolt,
+                                        star, vinyl, smiley, twentyone, mke, logo). Keep
+                                        them rare — one or two a month is the point
      }
 
    Past dates hide themselves: anything that ended before today drops
@@ -66,20 +71,20 @@ window.BSS_BOARD = {
       href: '/12barsofchristmas', cta: 'See the recap', img: '12bars-of-christmas-hero-2.jpg' },
 
     /* ── OURS ─────────────────────────────────────────────── */
-    { id: 'bss-shamrock-ticket-drop-2027', date: '2027-01-03', name: 'Shamrock Shuffle 18 — Ticket Drop', where: 'barscenesocials.com', cat: 'ours', priority: 1,
+    { id: 'bss-shamrock-ticket-drop-2027', sticker: 'drop', date: '2027-01-03', name: 'Shamrock Shuffle 18 — Ticket Drop', where: 'barscenesocials.com', cat: 'ours', priority: 1,
       href: '/shamrockshuffle', note: 'Tickets go on sale for Shamrock Shuffle 18 (3/6/27).' },
       /* TODO: add `time` once the release time is set */
-    { id: 'shamrock-2027', date: '2027-03-06', time: '12–6pm', name: 'Shamrock Shuffle 18', where: 'Four districts · 21+', cat: 'ours', priority: 1,
+    { id: 'shamrock-2027', sticker: 'clover', date: '2027-03-06', time: '12–6pm', name: 'Shamrock Shuffle 18', where: 'Four districts · 21+', cat: 'ours', priority: 1,
       href: '/shamrockshuffle', cta: 'See the districts', img: 'shamrock-shuffle-card.jpg', note: 'Save the date' },
 
     /* ── December 2026 ────────────────────────────────────── */
     { id: 'mubb-vs-xavier', date: '2026-12-19', time: '5:30pm', name: 'Marquette vs. Xavier', where: 'Fiserv Forum', cat: 'sports', priority: 2,
       href: 'https://gomarquette.com/sports/mens-basketball/schedule' },
-    { id: 'fiserv-tso-2026', date: '2026-12-26', time: '3pm & 7:30pm', name: 'Trans-Siberian Orchestra — The Ghosts of Christmas Eve', where: 'Fiserv Forum', cat: 'music', priority: 3,
+    { id: 'fiserv-tso-2026', sticker: 'star', date: '2026-12-26', time: '3pm & 7:30pm', name: 'Trans-Siberian Orchestra — The Ghosts of Christmas Eve', where: 'Fiserv Forum', cat: 'music', priority: 3,
       href: 'https://www.fiservforum.com/events/detail/tso-26', cta: 'Tickets' },
 
     /* New Year's Eve (Thursday) */
-    { id: 'marker-nye-2026', date: '2026-12-31', name: 'New Year’s Eve', cat: 'dates', marker: true, priority: 1 },
+    { id: 'marker-nye-2026', sticker: 'nye', date: '2026-12-31', name: 'New Year’s Eve', cat: 'dates', marker: true, priority: 1 },
     { id: 'nye-safehouse-bond-ball', date: '2026-12-31', time: '10pm–2am', name: 'New Year’s Eve Bond Ball', where: 'SafeHouse', address: '779 N Front St, Milwaukee, WI 53202', cat: 'nights', priority: 1,
       href: 'https://www.milwaukeemag.com/close-out-2026-at-these-new-years-eve-events/', note: '007-themed gala, DJs, magicians, all-you-can-drink tickets; buy in advance.' },
     { id: 'nye-hyatt-lets-go-dancing', date: '2026-12-31', time: '9pm–1am', name: 'Let’s Go Dancing — NYE at Vue Rooftop Ballroom', where: 'Hyatt Regency Milwaukee', address: '333 W Kilbourn Ave, Milwaukee, WI 53203', cat: 'nights', priority: 2,
@@ -110,13 +115,13 @@ window.BSS_BOARD = {
       href: 'https://gomarquette.com/sports/mens-basketball/schedule' },
     { id: 'fiserv-we-them-ones-2027', date: '2027-02-05', time: '8pm', name: 'We Them One’s Comedy Tour 2027', where: 'Fiserv Forum', cat: 'nights', priority: 2,
       href: 'https://www.fiservforum.com/events/detail/wto-2027', cta: 'Tickets' },
-    { id: 'national-marquette-day-2027', date: '2027-02-06', time: '12:30pm', name: 'National Marquette Day — Marquette vs. Georgetown', where: 'Fiserv Forum', cat: 'sports', priority: 1,
+    { id: 'national-marquette-day-2027', sticker: 'hoops', date: '2027-02-06', time: '12:30pm', name: 'National Marquette Day — Marquette vs. Georgetown', where: 'Fiserv Forum', cat: 'sports', priority: 1,
       href: 'https://www.marquette.edu/national-marquette-day/', note: 'The biggest Marquette game-day bar day of the year. Alumni and student events all weekend.' },
     { id: 'lcu-xscape-room-tour-2027', date: '2027-02-09', name: 'The Xscape Room Tour (Xscape, Lloyd, Eric Benét)', where: 'Landmark Credit Union Live', cat: 'music', priority: 3,
       href: 'https://www.ticketmaster.com/event/0700656B08C4C7DB', cta: 'Tickets' },
     { id: 'lcu-aries-spears-2027', date: '2027-02-12', name: 'Aries Spears', where: 'Landmark Credit Union Live', cat: 'nights', priority: 3,
       href: 'https://www.ticketmaster.com/event/0700650D9D42390D', cta: 'Tickets' },
-    { id: 'marker-valentines-2027', date: '2027-02-14', name: 'Valentine’s Day', cat: 'dates', marker: true, priority: 1, note: 'A Sunday — Saturday the 13th is the big night out.' },
+    { id: 'marker-valentines-2027', sticker: 'heart', date: '2027-02-14', name: 'Valentine’s Day', cat: 'dates', marker: true, priority: 1, note: 'A Sunday — Saturday the 13th is the big night out.' },
     { id: 'vday-candlelight-hilton-2027', date: '2027-02-14', time: '4:30pm & 6:45pm', name: 'Candlelight: Valentine’s Day Special', where: 'Hilton Milwaukee City Center', address: '509 W Wisconsin Ave, Milwaukee, WI 53203', cat: 'nights', priority: 3,
       href: 'https://feverup.com/m/675285', cta: 'Tickets' },
     { id: 'fiserv-flat-out-friday-2027', date: '2027-02-19', time: '7pm', name: 'Flat Out Friday', where: 'Fiserv Forum', cat: 'sports', priority: 2,
@@ -127,13 +132,13 @@ window.BSS_BOARD = {
       href: 'https://gomarquette.com/sports/mens-basketball/schedule' },
     { id: 'lcu-polyphia-2027', date: '2027-02-24', name: 'Polyphia — Be Not Afraid World Tour', where: 'Landmark Credit Union Live', cat: 'music', priority: 2,
       href: 'https://www.ticketmaster.com/event/070064C9A3332F5D', cta: 'Tickets' },
-    { id: 'mubb-vs-villanova', date: '2027-02-26', time: '8pm', name: 'Marquette vs. Villanova (Home Finale)', where: 'Fiserv Forum', cat: 'sports', priority: 2,
+    { id: 'mubb-vs-villanova', sticker: 'hoops', date: '2027-02-26', time: '8pm', name: 'Marquette vs. Villanova (Home Finale)', where: 'Fiserv Forum', cat: 'sports', priority: 2,
       href: 'https://gomarquette.com/sports/mens-basketball/schedule' },
     { id: 'lcu-mersiv-2027', date: '2027-02-26', name: 'Mersiv — Nostalgia Tour', where: 'Landmark Credit Union Live', cat: 'music', priority: 2,
       href: 'https://www.ticketmaster.com/event/07006554E0D3885E', cta: 'Tickets' },
 
     /* ── March 2027 ───────────────────────────────────────── */
-    { id: 'fiserv-phoebe-bridgers-2027', date: '2027-03-04', time: '7:30pm', name: 'Phoebe Bridgers — The Lost Tour', where: 'Fiserv Forum', cat: 'music', priority: 1,
+    { id: 'fiserv-phoebe-bridgers-2027', sticker: 'vinyl', date: '2027-03-04', time: '7:30pm', name: 'Phoebe Bridgers — The Lost Tour', where: 'Fiserv Forum', cat: 'music', priority: 1,
       href: 'https://www.fiservforum.com/events/detail/phoebe-bridgers', cta: 'Tickets', note: 'Support: Paper Wings.' },
     { id: 'fiserv-pbr-2027', date: '2027-03-06', end: '2027-03-07', name: 'PBR: Unleash The Beast', where: 'Fiserv Forum', cat: 'sports', priority: 3,
       href: 'https://www.fiservforum.com/events/detail/pbr-2027', cta: 'Tickets' },
@@ -143,8 +148,8 @@ window.BSS_BOARD = {
       href: 'https://www.fiservforum.com/events/detail/jhene-aiko', cta: 'Tickets' },
     { id: 'lcu-remi-wolf-2027', date: '2027-03-13', name: 'Remi Wolf — The Mud Tour', where: 'Landmark Credit Union Live', cat: 'music', priority: 1,
       href: 'https://www.ticketmaster.com/event/07006546AC2956C5', cta: 'Tickets' },
-    { id: 'marker-st-patricks-day-2027', date: '2027-03-17', name: 'St. Patrick’s Day', cat: 'dates', marker: true, priority: 2 },
-    { id: 'marker-mu-spring-break-2027', date: '2027-03-18', end: '2027-03-29', name: 'Marquette spring/Easter break', cat: 'dates', marker: true, priority: 1,
+    { id: 'marker-st-patricks-day-2027', sticker: 'pint', date: '2027-03-17', name: 'St. Patrick’s Day', cat: 'dates', marker: true, priority: 2 },
+    { id: 'marker-mu-spring-break-2027', sticker: 'sun', date: '2027-03-18', end: '2027-03-29', name: 'Marquette spring/Easter break', cat: 'dates', marker: true, priority: 1,
       href: 'https://www.marquette.edu/central/registrar/2027-spring-academic-calendar.php', note: 'Undergrad. The Law School’s break is separate: Mar 8–14.' },
     { id: 'fiserv-lituation-tour-2027', date: '2027-03-19', time: '7:30pm', name: 'The LITuation Tour', where: 'Fiserv Forum', cat: 'music', priority: 2,
       href: 'https://www.fiservforum.com/events/detail/lituation-tour', cta: 'Tickets', note: 'Boosie BadAzz, Webbie, Juvenile, Waka Flocka, Young Dro, Yung Joc, Lil Scrappy, Travis Porter, Hurricane Chris.' },
@@ -168,7 +173,7 @@ window.BSS_BOARD = {
       href: 'https://www.ticketmaster.com/event/07006563913628A1', cta: 'Tickets' },
     { id: 'lcu-two-door-cinema-club-2027', date: '2027-05-08', name: 'Two Door Cinema Club — Tourist History 15th Anniversary Tour', where: 'Landmark Credit Union Live', cat: 'music', priority: 1,
       href: 'https://www.ticketmaster.com/event/07006544B7BA32BE', cta: 'Tickets' },
-    { id: 'amfam-foo-fighters-2027', date: '2027-05-11', name: 'Foo Fighters — Take Cover Tour', where: 'American Family Field', address: '1 Brewers Way, Milwaukee, WI 53214', cat: 'music', priority: 1,
+    { id: 'amfam-foo-fighters-2027', sticker: 'bolt', date: '2027-05-11', name: 'Foo Fighters — Take Cover Tour', where: 'American Family Field', address: '1 Brewers Way, Milwaukee, WI 53214', cat: 'music', priority: 1,
       href: 'https://biztimes.com/foo-fighters-to-perform-at-american-family-field-next-year/', note: 'With Garbage and Teen Mortgage. The North American tour opener.' },
 
     /* ── June 2027 ────────────────────────────────────────── */
@@ -176,7 +181,7 @@ window.BSS_BOARD = {
       href: 'https://www.fiservforum.com/events/detail/defleppard', cta: 'Tickets' },
 
     /* Summerfest — Henry Maier Festival Park. Headliner times TBA. */
-    { id: 'summerfest-2027-wk1', date: '2027-06-24', end: '2027-06-26', name: 'Summerfest 2027 — Weekend 1', where: 'Henry Maier Festival Park', cat: 'festival', priority: 1, href: 'https://www.summerfest.com' },
+    { id: 'summerfest-2027-wk1', sticker: 'star', date: '2027-06-24', end: '2027-06-26', name: 'Summerfest 2027 — Weekend 1', where: 'Henry Maier Festival Park', cat: 'festival', priority: 1, href: 'https://www.summerfest.com' },
     { id: 'summerfest-2027-wk2', date: '2027-07-01', end: '2027-07-03', name: 'Summerfest 2027 — Weekend 2', where: 'Henry Maier Festival Park', cat: 'festival', priority: 1, href: 'https://www.summerfest.com' },
     { id: 'summerfest-2027-wk3', date: '2027-07-08', end: '2027-07-10', name: 'Summerfest 2027 — Weekend 3', where: 'Henry Maier Festival Park', cat: 'festival', priority: 1, href: 'https://www.summerfest.com' },
     { id: 'sf27-zac-brown-band', date: '2027-06-25', name: 'Summerfest: Zac Brown Band', where: 'American Family Insurance Amphitheater', cat: 'music', priority: 2, href: 'https://www.summerfest.com' },
