@@ -31,12 +31,14 @@
        sticker: 'clover'                optional: a sticker slapped on this day's square
                                         and on its ticket. The set is in js/board-stickers.js
                                         (clover, drop, nye, heart, hoops, pint, sun, bolt,
-                                        star, vinyl, smiley, twentyone, mke, logo). Keep
+                                        star, vinyl, snowflake, smiley, twentyone, mke, logo). Keep
                                         them rare — one or two a month is the point
      }
 
    Past dates hide themselves: anything that ended before today drops
    off the calendar on its own. Keep the entry; it is the archive.
+   Our own events (cat 'ours') stay through the end of their month,
+   marked "That's a wrap" — so give a finished crawl a recap link.
 
    Order does not matter; the calendar sorts. A day can hold any number
    of events: the square shows what fits and a "+N more", the day panel
@@ -67,7 +69,7 @@ window.BSS_BOARD = {
     { id: '12bars-ga-2026', date: '2026-11-16', name: '12 Bars on general sale', where: 'Full price from today', cat: 'ours' },
     { id: 'mubb-vs-wisconsin-2026', date: '2026-12-05', time: '1pm', name: 'Marquette vs. Wisconsin', where: 'Fiserv Forum', cat: 'sports', priority: 3,
       href: 'https://gomarquette.com/sports/mens-basketball/schedule', note: 'Final: Marquette 85, Wisconsin 52.' },
-    { id: '12bars-2026', date: '2026-12-12', time: '12pm', name: '12 Bars of Christmas', where: 'Brady, Water or MLK & Third', cat: 'ours',
+    { id: '12bars-2026', sticker: 'snowflake', date: '2026-12-12', time: '12pm', name: '12 Bars of Christmas', where: 'Brady, Water or MLK & Third', cat: 'ours',
       href: '/12barsofchristmas', cta: 'See the recap', img: '12bars-of-christmas-hero-2.jpg' },
 
     /* ── OURS ─────────────────────────────────────────────── */

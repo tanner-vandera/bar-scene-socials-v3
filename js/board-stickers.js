@@ -127,6 +127,15 @@
            '<text x="50" y="68" style="' + D + ';font-size:64px;letter-spacing:.02em" fill="#fff" text-anchor="middle">MKE</text>' +
            '<path d="' + heart(84, 30, .32) + '" fill="#FF5C8A" stroke="#fff" stroke-width="2.4"/>'
     },
+    snowflake: (function () {
+      var arm = 'M50 50V10M50 22l-9-8M50 22l9-8M50 34l-8-7M50 34l8-7';
+      var arms = [0, 60, 120, 180, 240, 300].map(function (r) { return '<path d="' + arm + '" transform="rotate(' + r + ' 50 50)"/>'; }).join('');
+      return {
+        cut: '<g fill="none" stroke-width="21">' + arms + '</g><circle cx="50" cy="50" r="12"/>',
+        art: '<g fill="none" stroke="#5BB8F5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' + arms + '</g>' +
+             '<circle cx="50" cy="50" r="8" fill="#5BB8F5"/><circle cx="50" cy="50" r="3" fill="#E6F5FF"/>'
+      };
+    })(),
     logo: {
       cut: '<circle cx="50" cy="50" r="44"/>',
       art: '<circle cx="50" cy="50" r="44" fill="' + INK + '"/>' +

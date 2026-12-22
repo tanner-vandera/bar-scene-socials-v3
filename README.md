@@ -553,7 +553,10 @@ published are left blank, never guessed. The Shamrock ticket drop (Jan 3) has
 no release time yet: add `time` to it in `js/board-events.js` once it's set.
 
 **Past events hide themselves.** Anything that ended before today is left off
-the calendar; its entry stays in the file as the archive.
+the calendar; its entry stays in the file as the archive. **Except our own**
+(`cat: 'ours'`, since 12/22/26): they stay through the end of their month,
+faded and tagged "That's a wrap", so 12 Bars still shows on December 2026.
+Give a finished crawl a recap link (`cta: 'See the recap'`).
 
 **Dates to know** (`marker: true`) — holidays and school breaks — are a grey
 label beside the day number, or a pale hatched band across a run, and a slim
@@ -618,7 +621,8 @@ FigJam-style craft on top; inside the paper it stays as legible as before.
     ticket. Keep them rare, one or two a month. Placed now: drop (Jan 3),
     nye, star (TSO), heart, hoops (National Marquette Day, Villanova finale),
     clover (Shamrock), pint (St. Patrick's), sun (spring break), bolt (Foo
-    Fighters), vinyl (Phoebe Bridgers), star (Summerfest wk 1).
+    Fighters), vinyl (Phoebe Bridgers), star (Summerfest wk 1), snowflake
+    (12 Bars).
   - **Loose:** fixed in `js/board.js`:
     - BSS logo and MKE, tucked under the paper's bottom edge;
     - 21+ and a record, on the cork behind the tickets;

@@ -52,6 +52,7 @@
   function short(k) { return MN[km(k) - 1].slice(0, 3) + ' ' + kd(k); }
   var now = new Date();
   var TODAY = K(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  var MONTH_START = K(now.getFullYear(), now.getMonth() + 1, 1);
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -72,8 +73,11 @@
       var s = parse(e.date), en = e.end ? parse(e.end) : s;
       return Object.assign({}, e, { s: s, e: Math.max(s, en), run: en > s });
     })
-    /* the past drops off by itself; the entry stays in the data */
-    .filter(function (e) { return e.e >= TODAY; })
+    /* The past drops off by itself; the entry stays in the data. Our own
+       events are the exception: they stay through the end of their month
+       as "That's a wrap", with the recap link, so the month we just threw
+       a crawl in still shows it (12/22/26). */
+    .filter(function (e) { return e.e >= TODAY || (e.cat === 'ours' && e.e >= MONTH_START); })
     .sort(function (a, b) { return a.s - b.s || rank(a) - rank(b) || a.e - b.e; });
   function isExt(h) { return /^https?:\/\//.test(h || ''); }
 
