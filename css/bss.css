@@ -2777,6 +2777,13 @@ a.card:hover{--tx:-3px; --ty:-3px; box-shadow:6px 7px 0 var(--ink)}
   height:calc(clamp(64px,8.4vw,116px) * var(--k,1));
   opacity:.82;
 }
+/* a partner with no logo file yet: its name in the display face, the
+   logos' colour and roughly their visual size (js/bss.js) */
+.partners__name{
+  font-family:var(--display); font-weight:400; text-transform:uppercase; white-space:nowrap;
+  font-size:clamp(64px,8.4vw,116px); line-height:.6; letter-spacing:.04em;
+  color:#FFFFFF; opacity:.82;
+}
 .partners__item img[src$="nutrl.png"]{--k:1.42}       /* NUTRL is square */
 .partners__item img[src$="suncruiser.png"]{--k:.98}   /* Sun Cruiser is wide at 2.23 */
 .partners__item img[src$="saintbrady.png"]{--k:.84}   /* Saint Brady is widest at 2.75 */

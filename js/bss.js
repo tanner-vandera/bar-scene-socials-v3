@@ -64,7 +64,18 @@
     { id:'jameson',    name:'Jameson',         src:'jameson.png',    k:1,    w:755,  h:430 },
     { id:'suncruiser', name:'Sun Cruiser',     src:'suncruiser.png', k:.98,  w:960,  h:430 }
   ];
-  window.BSS_PARTNERS = { christmas: XMAS_PARTNERS };
+  /* SHAMROCK SHUFFLE 18 SPONSORS (owners, 2026-12-23). Guinness and
+     Green T have no logo file yet, so they show as their name set in
+     the display face (no src). When their white-on-transparent logos
+     arrive, drop them in images/sponsors/ and add src, w and h here. */
+  var SHAMROCK_PARTNERS = [
+    { id:'millerlite', name:'Miller Lite', src:'millerlite.png', k:1.15, w:285, h:205 },
+    { id:'jameson',    name:'Jameson',     src:'jameson.png',    k:1,    w:755, h:430 },
+    { id:'guinness',   name:'Guinness' },
+    { id:'suncruiser', name:'Sun Cruiser', src:'suncruiser.png', k:.98,  w:960, h:430 },
+    { id:'greent',     name:'Green T' }
+  ];
+  window.BSS_PARTNERS = { christmas: XMAS_PARTNERS, shamrock: SHAMROCK_PARTNERS };
 
   /* Draws the same .partners strip the Haunted page has in static
      markup: a "set" of marks, then the same set again, the copies
@@ -83,6 +94,8 @@
     if (!list || !list.length) return;
     var reps = 1;
     function item(p, hidden) {
+      if (!p.src) return '<li class="partners__item"' + (hidden ? ' aria-hidden="true"' : '') + '>' +
+        '<span class="partners__name">' + esc(p.name) + '</span></li>';
       return '<li class="partners__item"' + (hidden ? ' aria-hidden="true"' : '') + '>' +
         '<img src="/images/sponsors/' + esc(p.src) + '" alt="' + (hidden ? '' : esc(p.name)) + '"' +
         (p.w ? ' width="' + p.w + '" height="' + p.h + '"' : '') +
