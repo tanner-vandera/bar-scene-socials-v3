@@ -471,7 +471,7 @@ html.sk-reviewing .sk-review-only{display:block !important; outline:2px dashed r
    (.hero__meta: display face, caps, a small dot between the parts) —
    information, not a button (12/23/26). No glow: that is for type on
    a photograph. */
-.sk-early{display:block; text-align:center; text-wrap:balance; margin:0 auto clamp(30px,3.6vw,46px)}
+.sk-early{display:block; text-align:center; text-wrap:balance; margin:0 auto clamp(30px,3.6vw,46px); color:var(--sk-deep-ink)}  /* the section's cream, not the hero's white */
 .sk-notice{display:inline-block; margin:0 auto clamp(26px,3.2vw,40px); padding:12px 20px; border-radius:999px; background:var(--sk-pop); color:var(--sk-ink); font:700 15px/1.3 var(--body); text-align:center}
 .sk-center{text-align:center}
 
