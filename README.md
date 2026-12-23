@@ -471,6 +471,25 @@ Still deliberately restrained, but no longer absent:
   off entirely under reduced motion.
 - **Body links** draw a rule that thickens on hover, so colour is no longer the
   only affordance (WCAG 1.4.1).
+- **The pile** (12/16/26). On a phone (below 561px) a polaroid row marked
+  `.pile` stacks as you scroll instead of running as one tall column: each
+  print rises, lands on the one before with a small settle, the one beneath
+  sinks back, and the pile then leaves together. Since 12/17 each print
+  follows the last a short gap below it rather than overlapping it, so every
+  photo is seen whole before the next slides over it (before, the next print
+  covered half of each photo as it landed); the settle is transform-only and
+  quicker (.26s) so the scroll stays smooth.
+  All five polaroid rows opt in (homepage x2, Haunted, 12 Bars, Shamrock).
+  The stacking is plain `position:sticky` (works with scripts blocked);
+  `pile()` in `bss.js` only adds the landed/buried states. Wider screens are
+  untouched, and so is any screen under 540px tall (a phone on its side):
+  there a print would not fit under the header. Touch and hover never
+  reorder the pile — the house hover's lift-over-neighbours is switched
+  off inside it. Checked at 320x568, 360x640, 375x812, 390x844, 430x932,
+  540x720, 540x500, 812x375 and 768x1024. Gotcha: an `overflow:hidden`
+  on any ancestor kills sticky — see "THE PILE" in `bss.css`.
+- **The Shamrock page moves more than the rest of the site, on purpose** —
+  see "Event skins", Motion.
 
 ## Performance
 
@@ -481,101 +500,149 @@ images never load in an offscreen iframe, so anything auditing cards must force
 
 ## Dates
 
-All dates are **MM/DD/YY** — including the ticket stubs. `MONTHS` in `js/bss.js`
-and `TIX_DATE` (the date a ticket prints on its stubs when the markup gives no
+All dates are **MM/DD/YY** — including the ticket stubs. `js/board-events.js`
+(the calendar) and `TIX_DATE` (the date a ticket prints on its stubs when the markup gives no
 `data-date`) are the two places a date is defined in code; everything else is
 literal in the markup. `TIX_DATE` was 12/12/26 from 11/2/26 and is 3/6/27 (the
 next crawl, Shamrock) since 12/16/26; in practice it only prints on the drawer
 ticket now. The Haunted page's tickets carry their own `data-date="10/31/26"`.
 
-## The calendar
+## The calendar (2026-12)
 
-`MONTHS` at the top of `js/bss.js` is the single definition of the calendar —
-October, November and December 2026 as of 2026-10-21. Both the homepage section
-and Happening Now render from it through `[data-calendar]`, so they cannot
-drift apart. A month names only its year and month (`{ y: 2026, m: 11 }`); the
-blank squares before the 1st and the day count are worked out from the date, so
-adding a month cannot mis-count the grid.
+One events calendar (branch `calendar-board`), on both the homepage and
+Happening Now — the same script, stylesheet and event list on each page, so
+the two cannot drift. The homepage's copy carries `data-board-hash="off"`
+so it never writes `#month` into the homepage's address. The older collage
+calendar (`MONTHS` in `js/bss.js` and the "RISO CALENDAR" styles) was
+removed on 2026-12-17.
 
-**Which month shows.** The month today falls in, clamped to the ends of the
-list — so the homepage turns over to November on Nov 1 by itself, and stays on
-December after the last month runs out rather than showing nothing. Happening
-Now also honours a `#november`-style address, which is how to link straight to
-a month.
+**Where things live.**
+- `js/board-events.js` — the list of events. **Add, change or remove events
+  here and nowhere else.** Each event has a `date` (YYYY-MM-DD), an optional
+  `end` for runs of several days, `time`, `name`, `where`, a category (`cat`),
+  and optionally `href`/`cta` (the button), `img` (a photo from /images, shown
+  in the day panel) and `note`. The six categories and their colours are at
+  the top of the same file.
+- `js/board.js` — draws the calendar. `css/board.css` — how it looks.
 
-**The switcher (Happening Now only).** The month's name in the display face,
-back/forward arrows, and one pill tab per month (`monthSwitch()` in bss.js).
-A tab carries a dot in the colour of any event of ours inside it. It is an ARIA
-tablist — arrow keys, Home and End move between months, the grid is the panel
-— and the address follows along via `replaceState`, without a history entry
-per click. It came back once there were real months to switch to; the old six
-dashed tabs went because five of them led nowhere.
+**What a visitor gets.** A month grid with each event as a small chip on its
+day (a coloured edge per category; our own events in solid orange) and runs of
+days as one bar across them. Picking a day lists all its events in the panel
+beside the grid (below it on tablets and phones). Category filters (the first
+click shows just that kind), a Month/List switch, Today, back/forward arrows,
+and Full screen, which lets the calendar take the whole window (Esc or the
+browser's Back closes it). Arrow keys move day to day; PageUp/PageDown change
+month. On phones the grid shows a dot per event and swiping the day's events
+sideways walks day by day.
 
-**A month with nothing on it** prints with a taped note over the grid
-("Nothing pinned up yet") so it reads as "not yet" rather than as a page that
-failed to load. It disappears as soon as the month has one event or run.
+**Months on the calendar** run from the first event's month to the last's,
+always including the current month; it opens on today.
 
-**The World Series run.** The navy "MLB Playoffs" strip across Oct 1–14 became
-the World Series, Oct 23–31, in the Brewers' own yellow (`--stick-brew`). It is
-the one strip laid along the TOP of its squares (`top: true`), directly under
-the dates, because each game carries its own tag (`games` on the span, drawn by
-`gameTag()` in that day's square): on a bottom strip a Game 1 tag sat right
-above the NEXT week's numerals. Dashed tags with a star are "if necessary".
-Every game is 7pm Central (Games 3–5 are 8pm Eastern from Tampa), so the time is
-said once, on the title sticker on the 23rd (navy, Brewers yellow, the same
-label type as every other sticker). The strip itself is plain yellow — a dashed
-"stitch" along its edges came off, because dashed already means "if necessary"
-on the tags. Oct 31 is both Game 7 (if necessary) and Haunted Bar Hop; our card
-drops below the strip there rather than fighting it.
+**Links.** `/happeningnow#march-2027` opens a month; `#2026-12-19` opens a day.
 
-**On phones (≤760px)** the purple confetti tickets come off the grid along with
-the doodled arrows, and the switcher drops its back/forward arrows so the three
-month tabs share the row.
+**Squares never overflow.** After drawing, `fit()` measures each square and
+folds what does not fit into "+N more" (trying one-line chips first). The
+calendar is one screen tall on desktops (never under 800px).
 
-**Our own dates take their event's colour.** `theme` on an event of ours:
-Haunted Bar Hop is the orange card; 12 Bars of Christmas (Dec 12) is the same
-card in `--red-d` with off-white type (6.26:1), a doodled string of lights and
-snowflake/green-ticket confetti. What separates ours from everyone else's is
-still the painted photo card, not orange alone.
+**The events (loaded 2026-12-17)** come from the researched import list
+(Dec 18, 2026 → Nov 2027): New Year's Eve parties, Fiserv Forum and Landmark
+Credit Union Live shows, Marquette home games, Foo Fighters, Summerfest, school
+breaks and holidays. Categories: Ours · Live music · Game day · Nights out
+(parties, comedy, shows) · Festivals · Dates to know. Times the source had not
+published are left blank, never guessed. The Shamrock ticket drop (Jan 3) has
+no release time yet: add `time` to it in `js/board-events.js` once it's set.
 
-**The route.** Headed "Milwaukee's best bars on Brady Street" (was "Ten stops,
-one street" until 2026-09-20). The route is thirteen named bars — Nomad World Pub through
-Hosed on Brady (Up-Down Arcade Bar, Nashville North and Hosed on Brady joined
-on 2026-10-06) — and every "sixteen bars" on the site went with the placeholders.
-The same list appears on the homepage and the Haunted page, and the count is
-spelled out in copy ("Thirteen bars") on the Haunted page meta descriptions, the
-homepage Haunted card and the tickets page: change all of them together.
-Check-in is 2:30pm–4:00pm at Up-Down Arcade Bar (Halloween day list).
-The rows carry names only; the one-line captions under them ("Bingo stamp here",
-"DJ 4-7pm") were invented colour under placeholder names, and with a real route
-in they would be ten more things to keep true.
+**Past events hide themselves.** Anything that ended before today is left off
+the calendar; its entry stays in the file as the archive. **Except our own**
+(`cat: 'ours'`, since 12/22/26): they stay through the end of their month,
+faded and tagged "That's a wrap", so 12 Bars still shows on December 2026.
+Give a finished crawl a recap link (`cta: 'See the recap'`).
 
-**One event on the calendar, and it is ours.** The three other listings were placeholders for
-other people's shows with nothing real behind them. An empty month with one
-thing painted on it is a better answer to "is anything on?" than three invented
-ones. The `.listing` on Happening Now was trimmed to match — it renders the same
-events in list form, and leaving three rows under a one-event calendar would
-have been a bug rather than a feature. Two copy lines that counted events ("Two
-to four things a month", "Four a month, chosen by us") went with them, and the
-scrawl on both pages now reads "if it's orange, go." because nothing is circled
-any more.
+**Dates to know** (`marker: true`) — holidays and school breaks — are a grey
+label beside the day number, or a pale hatched band across a run, and a slim
+dashed line in the day panel. Never a card.
 
-**Our own date is painted, not annotated.** `td.ours` gets a solid `--orange`
-block, rotated ~1.4deg by a pseudo-element (a `<td>` itself cannot be
-transformed), the same 6px halftone as the rest of the print, the day numeral in
-the display face, the event name in the **script** face, and two doodled arrows
-that hang outside the cell on purpose. A ring said "worth going to" — right for
-somebody else's show, far too polite for the only event on the page that we run.
-Other events still get `CALRING`; the JS scopes it `:not(.ours)`.
+**Links.** Our own pages open in place; outside addresses (tickets, venue
+pages) open in a new tab, with `rel="noopener"`. Buttons default to "More
+info" for outside links.
 
-**The type on that block is near-black, always** — `--orange` is mid-luminance,
-white on it is 3.3:1 and fails. Measured: numeral and name 5.69:1, detail line
-4.91:1. Note that every `.band--ink .cal *` and `.sheet.sheet .cal *` rule is
-scoped `td:not(.ours)`: those blocks theme the calendar for the ground it sits
-on, and this cell is not themed. Excluding it there is the fix — out-specifying
-it does not work, because `.sheet.sheet .cal .dnum` is (0,4,0) and beats
-`.cal td.ours .dnum` at (0,3,1). That is exactly how the numeral first shipped
-at 2.32:1 on the orange.
+**Event cards are tickets** (2026-12-17): a stub on the left in the
+category's tint with the start time large ("7:30 / PM"; a run's length,
+"3 / DAYS"; or "TBA / TIME" when none is published), a perforation with
+notches cut top and bottom, then the details and a text link underlined in
+the category colour. Our own events get a solid orange stub. The small
+chips on the grid are a plain tint — no coloured edge.
+
+**List view** is the whole month, so the day panel is hidden there; each
+date shows once, however many events share it.
+
+**Priority** (1 feature · 2 list · 3 optional) orders a day's events; all are
+shown. **Monthly update:** add entries to `js/board-events.js`. Sources to
+check each month: fiservforum.com/events, landmarkculive.com/shows,
+gomarquette.com (men's basketball), marquette.edu/national-marquette-day,
+summerfest.com, milwaukeeworldfestival.com (PrideFest, Polish Fest, Festa,
+Irish Fest dates), the Marquette and UWM academic calendars, and Milwaukee
+Magazine / Urban Milwaukee for NYE, Valentine's and St. Patrick's roundups.
+
+**Sample events.** Entries marked `sample: true` show ONLY in review
+(localhost, or `?review` on a deployed page), tagged "Sample". There are none
+now.
+
+**Lineage.** The layout ideas (month list, filters, runs as bars, arrow keys, dots
+on phones, `#month` links) came from the 2026 "Last Call" prototype
+(`~/bar-scene-socials`, branch `prototype/new-visual-direction`).
+
+## The calendar as a cork board (2026-12-22)
+
+The owners found the clean white calendar too corporate and asked for the
+dorm-room pin board feel back. The calendar now hangs on a cork board, with
+FigJam-style craft on top; inside the paper it stays as legible as before.
+
+- **Cork:** `images/cork.jpg`, a 720px seamless tile drawn procedurally by
+  `images/stickers/source/cork-generator.html` (granules, pores, flecks, a
+  little relief). It's shown at 360px for retina. Used on `.band--board` and
+  in full screen.
+- **Paper:** the month is a wall calendar (`.bd__sheet`), held on with washi
+  tape and two push pins.
+- **The day you pick** sits straight on the cork, outside the paper:
+  - its name on a strip of masking tape;
+  - its events as pinned tickets, each a little crooked (they straighten on
+    hover);
+  - dates to know as yellow sticky notes;
+  - an empty day as a blue sticky note with what's next.
+
+  The column's bottom fades into the cork where it scrolls.
+- **Today** is ringed in orange marker.
+- **Stickers** are original art in `js/board-stickers.js`: inline SVG so the
+  lettering uses the site's faces, flat colour, a white die-cut border and a
+  soft shadow.
+  - **On dates:** an event in `js/board-events.js` names one with
+    `sticker: 'clover'`. It goes on that day's square and on the event's
+    ticket. Keep them rare, one or two a month. Placed now: drop (Jan 3),
+    nye, star (TSO), heart, hoops (National Marquette Day, Villanova finale),
+    clover (Shamrock), pint (St. Patrick's), sun (spring break), bolt (Foo
+    Fighters), vinyl (Phoebe Bridgers), star (Summerfest wk 1), snowflake
+    (12 Bars).
+  - **Loose:** fixed in `js/board.js`:
+    - BSS logo and MKE, tucked under the paper's bottom edge;
+    - 21+ and a record, on the cork behind the tickets;
+    - a smiley in the header's empty run.
+
+    None sits over anything to read or tap.
+- **Seams:** the neighbouring sheets tear over the cork (homepage: the
+  FAQ's cream above, the Shamrock close's green below; Happening Now: the
+  paper below).
+
+Fixed along the way:
+- **Clipped chip text:** a clamped chip name could show a sliver of its third
+  line. The chip's bottom padding is now a transparent border.
+- **Squeezed chips:** chips were being squashed in a full square instead of
+  folding into "+N more" (`flex:none`, and `fit()`'s margin is 4px).
+- **Mid-width height:** from 1100–1279px the board may run past one screen
+  (min 920px), so a chip still fits under a run's bar.
+- **Cursor in full screen:** the custom cursor (`.cur`, css/bss.css) sat
+  below the full-screen calendar and vanished there. It's now on top of
+  everything (z-index 1000).
 
 ## 12 Bars of Christmas (2026-11-02)
 
@@ -726,7 +793,33 @@ the partners carousel and the street-picker CSS (`.stubs--streets`,
 in the commit before this one. When Shamrock goes on sale, the "Up next"
 pair goes back to "One to join now" with a ticket, and `TIX` points at it.
 
-**The homepage** sections 01–05 are the 12 Bars page's own, verbatim: hero,
+**Shamrock takes the homepage, 12/18/26.** The homepage now leads with
+Shamrock Shuffle, the way it led with Haunted through October and 12 Bars
+from 11/2/26. Sections 01–05 (inside one `data-skin="shamrock"` wrapper) are
+copied from `shamrockshuffle.html`; change both together:
+
+- **Ported:** the hero (lockup, date, "Not on sale yet", "Follow for the
+  drop", all five season states), the "Milwaukee's biggest St. Patrick's
+  party" info block with the four areas (each links to its district card on
+  the event page) plus a new "See the districts" button, the ribbon, "What
+  you get", the three "Last March" prints, the $133,000+ photo band, and
+  the "So, are we shuffling?" close in place of the 12 Bars-red one.
+- **Kept on the event page only:** the district picker with its prices and
+  sold-out states, the FAQ, and the hidden 2026 charity list. Those are
+  decisions you make once you're on the event page; the homepage hands you
+  over with "See the districts" and the area names.
+- **Off the homepage:** the 12 Bars hero and red band, "Your ticket
+  includes", the Toys for Tots figure, the 12 Bars partners carousel (no
+  Shamrock partners are confirmed, so there is no Shamrock carousel), and
+  `css/xmas-poster.css` with its icicles and snow. The 12 Bars card stays in
+  the event row, locked, "That's a wrap".
+- `bin-seo.py`: the homepage description leads with Shamrock and the share
+  image is `images/og/shamrockshuffle.jpg`.
+
+Everything below in this paragraph and the next is the 12 Bars era, kept for
+next November. The 12 Bars homepage is in git history (before 12/18/26).
+
+**The homepage (11/2/26–12/18/26)** sections 01–05 were the 12 Bars page's own, verbatim: hero,
 the red "Ugly sweaters for a good cause" band with last year's two prints,
 "Your ticket includes", the street picker (until 12/16/26) and the $22,000+
 figure (which the owners asked to look like the Shamrock one). The event row
@@ -795,6 +888,257 @@ after 10/31.
 guide says to move away from (3D clip-art Santa, bubble lettering). It was used
 for its facts only, not its look — "Swarmm Events presents" is not on the site.
 
+## Event skins (2026-12-16)
+
+**One house, a poster for each event.** The house is `css/bss.css` +
+`js/bss.js`: seasonless, near-black, the venue. A *skin* is one event's
+poster laid over it — its colours, its type, its mark — switched on by
+`data-skin="<event>"` on `<body>` (a whole event page) or on one card
+anywhere else. Shamrock Shuffle is the first. Files:
+
+- `css/event-skin.css` — the skin. Its header lists the rules; sections
+  are numbered (1 settings, 2 surfaces, 3 type, 4 lockup, 5 seasons,
+  6 info block, 7 district picker, 8 what you get, 9 FAQ, 10 shamrocks,
+  11 the ribbon, 12 the shamrocks in motion, 13 the photo band).
+- `js/event-skin.js` — seasons, the review switcher, the sway, and the
+  scroll's push on the ribbon. The page works with it blocked.
+- `bin-shamrock.py` — owns the shamrock drawing and writes it into the
+  CSS (`--sk-glyph`). Edit the drawing there, run it with `--write`.
+
+Loaded by `shamrockshuffle.html` and the homepage (CSS + JS) and, for the
+Shamrock card's lockup only, by About, Tickets, and the "Up next" blocks on
+the 12 Bars and Haunted pages (CSS only).
+
+**A skin on part of a page (12/18/26).** `data-skin` also works on a plain
+wrapper `<div>`: the homepage wraps its Shamrock sections in one, so only
+they wear the skin and the rest of the page stays the house. Three rules
+that used to need `body[data-skin]` (the big figure, its caption, the caption
+on the photo band) now take any `[data-skin]`. Seasons still live on
+`<html data-season>`, so a page carrying Shamrock sections carries that
+attribute too, and the review switcher shows there on localhost.
+
+**Where it came from.** The "Day Party" prototype in the
+`shamrock-day-party` worktree (12/9, never pushed), brought over piece by
+piece, one commit each: colours + type, the lockup and its sway, the
+districts and seasons, the shamrocks. Taken: the palette, Lilita One,
+the Shrikhand lockup, the sway, the shamrock (redrawn), the district
+picker and every state of it, the info block, what you get, the FAQ.
+**Left behind on purpose:** the keg-badge hero (the house photo hero
+stays, with the lockup in it), the hard outlines and offset "sticker"
+shadows on cards, photos, FAQ and buttons, the chunky Lilita buttons (the
+house `.btn` stays, with a `.btn--sk` fill), the rounded photo frames (the
+house's taped polaroids stay), the foam section edges (the house's torn
+paper stays) and the 12 Bars cross-promo (12 Bars wrapped).
+
+**What a skin never replaces:** the header, menu and footer, the photo
+hero, `.btn`, `[data-ticket]` tickets, stickers, taped polaroids, `.tear`
+edges, the reveal and the count-up. A skin surface (`.sk-light`,
+`.sk-mint`, `.sk-stripe`, `.sk-deep`) only re-points the house's own colour
+tokens, the move `.on-white` makes, so those pieces read right on the
+event's grounds with no rules of their own.
+
+**The second pass (12/16, same day), from review.** The info block lost
+its lime dividers (each area is a clover in its colour over its name, and
+links to its card); the charity list is held back (below); the clover in
+the lockup is a lit spring-green gradient; the lockup's tilt is the
+`rotate` property, so the cards' house hover lifts it without flattening
+it; the page closes on "So, are we shuffling?" in the lockup's build;
+flag orange took on more (below); one band got a photograph; and the
+polaroid rows pile up on phones site-wide (see "Photography").
+
+**Type, with restraint.** Two event faces, one job each: Lilita One for
+section headlines, district names, the ribbon and the big figure;
+Shrikhand for the lockup and the page's closing line, built the same way,
+and nothing else. Labels, buttons, chips and body copy stay in the
+house's Space Grotesk.
+
+**Flag orange** (`--sk-pop`, `#FF863A`) is the page's accent and is only
+ever a FILL or a mark, never small type (as text it needs `#B4500F`): the
+ribbon, the hero's ticket, every button on pub green (hover turns cream —
+an orange outline there would put the type at 3.1:1), the "Sold out"
+stamps, the strike through a sold district, the open FAQ mark, the clover
+before every section label and a few of the margin clovers.
+
+**The ribbon** is the event's facts (date, "Est. 2010", four districts,
+Milwaukee, 21+) on an orange band laid across the seam where the cream
+info panel meets the pub-green picker — green, cream and orange in one
+place. A marquee; the page's scroll pushes it (faster down, backwards up)
+and it eases back. Its run is written three times in the markup so the
+loop has no seam: edit all three.
+
+**The photo band.** The charity band is the house's `.band--shot`,
+printed as a green duotone (`mix-blend-mode:luminosity` over pub green)
+under a plate darkest where the type sits. Its contrast was MEASURED: the
+band rebuilt in a canvas with the same blend, filter and plate, every
+pixel behind each line sampled (the house `_audit.js` does not model the
+blend). Worst pixel, at 1600 / 1280 / 768 / 375px: the 13px lime label
+5.1 / 4.8 / 6.0 / 4.8 (needs 4.5), the figure 3.6 / 3.35 / 5.5 / 5.2 and
+the caption 7.3 / 7.4 / 9.4 / 8.7 (need 3). Below 861px the plate is
+wider, because there the type runs nearly edge to edge. The first pass, at full picture brightness, put the figure at 1.1:1
+over the brightest faces — if the picture changes, re-measure.
+
+**Motion.** The owners said "too much" once; on 12/16 they asked for this
+page "electric and alive". So the clovers move — but each only on a cue,
+quickly, and never in a loop: the lockup's clover turns as the hero
+appears and under the pointer; the four areas' clovers pop in and turn
+when hovered; each section label's clover pops with its heading; the
+kit's bullets tick in; "Sold out" lands like a stamp; a burst of clovers
+flies out when the charity figure finishes counting; the margin clovers
+turn and drift with the scroll (scroll-linked, so Firefox leaves them
+still). The only loops are the two swaying words ("Shuffle!",
+"shuffling?") and the ribbon. All of it rides the house reveal's
+`.is-in`, so none of it needs its own script, and reduced motion turns
+every bit of it off.
+
+### Seasons — one page for the event's whole life
+
+`<html data-season="…">` on `shamrockshuffle.html` is the live state:
+
+| Season | What the page says |
+|---|---|
+| `save` (now) | Not on sale yet; follow on Instagram; each district "Drops soon" |
+| `onsale` | On sale now; "Early bird tickets through January: $19.50" under the headline; a ticket and the $19.50 early-bird price on each district |
+| `selling` | "Two districts left"; Water and Brady stamped "Sold out" in the picker and priced at the $35 placeholder (after the early bird) |
+| `dayof` | Happening today; each district links to its specials |
+| `recap` | That's a wrap on #18; see the photos |
+
+Anything with `data-when="onsale selling"` shows only in those seasons;
+everything else shows in all of them. `data-sold-when` on a district lists
+the seasons it shows as sold. **To preview:** on localhost a pill bar at the
+bottom flips seasons; on a deployed page add `?review` (then `?season=`
+works too). Without `?review`, a link cannot change what the page claims.
+
+**Placeholders** are tagged `.sk-ph` and show only in review: district
+copy, bar counts, prices ($35), the lanyard sponsor, the music lineup, the
+sale date, check-in and transfer policy. The words beside each tag show to
+everyone, so confirm or replace them before launch. Also unconfirmed and
+untagged: **noon–6pm** (hero and closing line) and **which district gets
+which colour**.
+
+**Held back entirely: the charity list.** The five names ("Proudly
+benefiting") were read off the 2026 poster, so they are last year's.
+The block carries `.sk-review-only`: hidden from every visitor, shown in
+review inside a dashed frame. When the owners confirm 2027's list, update
+the names and take the class off. The charity FIGURE ($133,000+) is the
+live site's own and stays. "Est. 2010" is printed on the event's shirt
+(`images/shamrock-shuffle-polaroid-3.jpg`).
+
+### When Shamrock goes on sale — every place that changes
+
+1. `shamrockshuffle.html`: `data-season="onsale"`; each district ticket's
+   `href` → its TicketSignup page (they point at `#districts` now); real
+   prices; confirm or replace every `.sk-ph` and remove the tags.
+2. `bin-seo.py`: Shamrock gets `offers` (one per district, the way
+   `xmas_offers()` did 12 Bars) and a start time once announced; its
+   description drops "Not on sale yet". Then `/usr/bin/python3 bin-seo.py`.
+3. `js/bss.js`: `TIX` → `/shamrockshuffle#districts`, `TIX_SUB`, `TIX_DATE`;
+   the 3/6 calendar chip gets its "on sale" chip and `chipGo`.
+4. Shamrock cards (home, About, Tickets): "On sale now" sticker
+   (`sticker--onsale`); Tickets page: the "Nothing is on sale" line goes.
+5. The "Up next" pair (12 Bars and Haunted pages) goes back to "One to
+   join now" with a ticket. Happening Now gets a Shamrock row.
+6. `sitemap.xml` lastmod, then `./bin-bump.sh`.
+
+Selling out: `data-season="selling"`, put the right districts in
+`data-sold-when`, and make the notice and the hero chip name them. Day of:
+`dayof`, and point the four "specials" buttons at a real specials page (the
+12 Bars lanyard page, `12barsofchristmas/specials.html`, is the model).
+Recap: `recap`, then the "That's a wrap" steps in the 12 Bars section.
+
+**Before it ships at all:** Shrikhand loads from Google Fonts, the only
+face on the site that is not self-hosted (see `css/fonts.css` for why
+that matters). Self-host it in `fonts/` (OFL 1.1 allows it), or swap the
+lockup for the owners' own logo art — the markup notes in the CSS say how.
+
+## Shamrock page order and copy (2026-12-23)
+
+The owners' notes, on both the homepage and /shamrockshuffle:
+
+- **Order:** hero, orange ribbon, green tickets section (the four
+  district cards). The cream "what this is" section — the four clovers
+  and the hidden "Proudly benefiting" charity list — came off; its copy
+  moved onto the tickets section. The charity block is in git history
+  (before 2026-12-23) for when the 2027 list is confirmed, styles
+  (`.sk-areas`, `.sk-benefit`) included — they were cleared out of
+  css/event-skin.css in the pre-publish pass.
+- **The tickets section copy no longer changes by season.** The four
+  stage lines under its headline came off by request.
+- **Headlines use the house pairing** — `d3 fx` with the last word in
+  `.scr` script, no label above — like 12 Bars and Haunted. Set in the
+  skin's own face (the skin points `--display` at Lilita One). The
+  charity figure keeps its label: it captions the number, it is not a
+  section headline.
+- **"Shuffle ticket includes"** is the house 2x2 `.incl` block (Day of green /
+  Your street / The party / Giving back), the same structure as 12 Bars'
+  "Your ticket includes".
+- **The homepage now carries the full ticket picker** (`id="districts"`),
+  so its hero buttons point at `#districts` on the same page.
+- **Homepage order (2026-12-23):** hero, ribbon, tickets, Shuffle ticket
+  includes, A Milwaukee Tradition (photos), Event partners, the $133,000+
+  charity band, FAQ's, the Happening Now calendar, "So, are we shuffling?".
+  The events row ("Milwaukee's most anticipated bar crawls") and Featured
+  bars came off; /featured, /12barsofchristmas and /hauntedbarhop are still
+  in the nav. The FAQ is a hand-kept copy of /shamrockshuffle#faq —
+  change one, change both.
+- **Partners strip:** `SHAMROCK_PARTNERS` in js/bss.js (Miller Lite,
+  Jameson, Guinness, Sun Cruiser, Saint Brady Green T), on the house black
+  like the other events' strips.
+
+## Seams, buttons and polish (2026-12-18)
+
+**Torn edges, redrawn.** Every `.tear` is drawn by `js/bss.js` ("THE TORN
+EDGE") at its real width, instead of one pinned 1200-wide edge stretched to
+fit (squeezed 3x on a phone, so it turned to fuzz, and identical at every
+seam). Each seam has its own edge, seeded from the page and its position, so
+it never changes between visits. On top of the shape:
+- **The rim:** dark and coloured sheets show the paper's pale core along the
+  tear, softer on the near-blacks (`.tear--hush`). Not on the header.
+- **The lift:** a faint two-layer shadow, cast toward the torn side only,
+  drawn inside the SVG and clipped (a CSS drop-shadow drew a line at the
+  join).
+- **Grain:** sheets whose section has `.grain` carry it.
+- **Patterns:** a sheet whose section has a gradient background (the
+  Shamrock FAQ stripes) is cut from that background.
+
+The sheet runs 2px past its box so no hairline shows. If the script fails, a
+`.tear` is an empty strip and nothing breaks.
+
+**Rules for placing them** (checked on every page 12/18/26):
+- One edge per join, filled with the colour of the sheet that lies on top.
+- None between two fields of the same colour.
+- The ribbon is its own seam: no tear under it, and its tilt is capped so
+  its ends stay on the join.
+- A wrapper `<div data-skin>` is looked through: the footer tear finds the
+  last real section inside one.
+- The 12 Bars icicles and snowdrifts are deliberate shapes, not tears.
+
+Added 12/18: the near-black steps into the closing bands (12 Bars, Haunted,
+Tickets), Haunted's photo band, and the homepage's photo band into the
+events row. The homepage's doubled tears are fixed.
+
+**Buttons: the pour.** Every `.btn` and the Menu button fill from the bottom
+on hover, in `--btn-pour`, eased through a registered `--pour` property
+(browsers without `@property` just swap). Variants set variables, never the
+`background` shorthand, which would wipe the fill.
+- The white CTA pours house orange.
+- On Shamrock light grounds `.btn--sk` pours flag orange.
+- Keyboard focus shows the same filled state.
+
+Two old clashes fixed:
+- `.sk-light .btn:hover` made "See the districts" cream on cream (1.0:1).
+- `.ftr a` made the footer's orange button white on orange (2.4:1).
+
+Every button measured at rest and on hover: lowest 4.8:1.
+
+**Polish.**
+- Prose avoids orphans (`text-wrap:pretty`).
+- Shamrock selection is lime.
+- The scrollbar is themed, in the house colours and the Shamrock ones.
+- Late-loading lazy photos fade up as they land (`img.is-arriving`, only on
+  images not yet loaded).
+- "Toys for Tots" stays on one line.
+- The homepage cursor is the clover.
+
 ## Two layout traps in this stylesheet
 
 Both already bit once. `.photo` and the `.collage`/`.hero` container rules sit at equal
@@ -840,7 +1184,7 @@ that edge under 3:1:
 |---|---|---|
 | Haunted Bar Hop | 1.83 | ≤6.9% |
 | 12 Bars of Christmas | 2.63 | ≤0.5% |
-| Shamrock Shuffle | 2.00 | ≤0.2% |
+| Shamrock Shuffle | 2.00 | ≤0.2% (measured on the neon lockup; since 12/16/26 the skin's outlined lockup, see "Event skins") |
 | Home (Brady Street) | 1.90 | ≤6.1% |
 
 **The look and the darkness are coupled, and the overlay is the only honest
@@ -961,7 +1305,8 @@ mechanism rather than a downgrade.
 
 **Real Shamrock photography.** `images/shamrock-shuffle-polaroid-{1,2,3}.jpg` —
 the crew in the green tees, the DJ, and the back patio — replace the three flat
-colour placeholders in "What it'll be". All three are cropped to the same 3:4
+colour placeholders in "What it'll be" (since 12/16/26 "What it'll look
+like", on the mint band of the Shamrock skin — still the house polaroids). All three are cropped to the same 3:4
 so they read as prints off one camera; the third is a landscape original and is
 centre-cropped. Letting it keep its native 4:3 left it 210px shorter than its
 neighbours and the row read as a broken grid. Captions moved off the `.photo`
@@ -985,6 +1330,16 @@ links to. It was "What's worth leaving for".
   the 12th; the Brady Street page says "raised over $20,000" where the other
   two and this site say $22,000.
 - **What becomes of the Haunted page** now that the crawl has happened.
+- **Shamrock, before early bird opens on 1/3/27:**
+  - the four TicketSignup links. Every ticket button still points at
+    `#districts`; they only show in the on-sale seasons, so nothing is
+    broken while the page is on "Save the date".
+  - flip `<html data-season="save">` to `onsale` on index.html and
+    shamrockshuffle.html, and give the Event in bin-seo.py its offers.
+  - the regular price: the `selling` cards say $35, a placeholder.
+- **Shamrock, from the owners, later:** the pickup location (the FAQ says
+  TBD), the 2027 charity list, and whether Walker's Point needs its
+  cross-street (2nd & National came off the card with the district labels).
 - `images/og/default.jpg` says "Since 2018" over a Halloween frame. 12 Bars is
   in its thirteenth year (since 2013) and Shamrock its eighteenth, so "since
   2018" reads oddly next to them — worth checking with the owners.

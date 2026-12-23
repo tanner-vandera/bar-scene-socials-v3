@@ -64,7 +64,20 @@
     { id:'jameson',    name:'Jameson',         src:'jameson.png',    k:1,    w:755,  h:430 },
     { id:'suncruiser', name:'Sun Cruiser',     src:'suncruiser.png', k:.98,  w:960,  h:430 }
   ];
-  window.BSS_PARTNERS = { christmas: XMAS_PARTNERS };
+  /* SHAMROCK SHUFFLE 18 SPONSORS (owners, 2026-12-23). Green T is Saint
+     Brady's (the Haunted strip's file). guinness.png is the owner's
+     logo turned white. A partner with no src would show as its name in
+     the display face (.partners__name). Miller Lite and Jameson run a
+     step larger here than in the 12 Bars list, to sit optically level
+     with the Guinness and Green T marks (12/23/26). */
+  var SHAMROCK_PARTNERS = [
+    { id:'millerlite', name:'Miller Lite', src:'millerlite.png', k:1.3,  w:285, h:205 },
+    { id:'jameson',    name:'Jameson',     src:'jameson.png',    k:1.15, w:755, h:430 },
+    { id:'guinness',   name:'Guinness',    src:'guinness.png',   k:1.15, w:680, h:347 },
+    { id:'suncruiser', name:'Sun Cruiser', src:'suncruiser.png', k:.98,  w:960, h:430 },
+    { id:'greent',     name:'Saint Brady Green T', src:'saintbrady.png', k:.84, w:1142, h:416 }
+  ];
+  window.BSS_PARTNERS = { christmas: XMAS_PARTNERS, shamrock: SHAMROCK_PARTNERS };
 
   /* Draws the same .partners strip the Haunted page has in static
      markup: a "set" of marks, then the same set again, the copies
@@ -83,6 +96,8 @@
     if (!list || !list.length) return;
     var reps = 1;
     function item(p, hidden) {
+      if (!p.src) return '<li class="partners__item"' + (hidden ? ' aria-hidden="true"' : '') + '>' +
+        '<span class="partners__name">' + esc(p.name) + '</span></li>';
       return '<li class="partners__item"' + (hidden ? ' aria-hidden="true"' : '') + '>' +
         '<img src="/images/sponsors/' + esc(p.src) + '" alt="' + (hidden ? '' : esc(p.name)) + '"' +
         (p.w ? ' width="' + p.w + '" height="' + p.h + '"' : '') +
@@ -144,263 +159,6 @@
     { href: '/contact',       label: 'Contact',       key: 'contact' }
   ];
 
-  /* ---------------------------------------------------------
-     THE MONTHS — one definition, rendered on both the homepage
-     and Happening Now so the two can never drift apart.
-
-     Each month names its year and month and nothing else about
-     the grid: the leading blanks and the day count are worked out
-     from the date (see grid() below), so a new month is
-     `{ y: 2027, m: 1, events: {} }` and cannot be mis-counted.
-
-     Happening Now carries a switcher across all of them. The
-     homepage shows one — the month today falls in, clamped to the
-     ends of this list. See activeIndex().
-     --------------------------------------------------------- */
-  /* Two kinds of thing go on this month.
-
-     `events` are single days. Everything that is not ours renders as a
-     STICKER — a small tilted label laid on the square, the way somebody
-     would stick one on a calendar pinned to a wall. Ours renders as the
-     painted cell it always did.
-
-     `spans` are runs of days, drawn as a strip laid ACROSS the squares
-     rather than repeated in each one. A run that crosses a Saturday is
-     split into one strip per week row automatically — see segments().
-     `lane` stacks strips that share a row: 0 sits on the bottom rule, 1
-     sits above it.
-
-     NOTHING IN HERE IS ORANGE, EVER. "If it's orange, go" is the whole
-     promise of the page and it only holds while orange means us and
-     nothing else — the gold and the navy and the blue are what make the
-     one orange square read as ours. That block is now the ONLY thing
-     carrying our own date, so it has to win on colour alone: the name
-     inside it is set in the same label face as every other name on the
-     grid.
-
-     `tilt` is authored per item, not randomised at runtime. A fresh
-     angle on every navigation reads as a rendering bug rather than a
-     hand.
-
-     OUR OWN DATES carry their event's own colour as `theme`. Haunted
-     Bar Hop is the orange it always was; 12 Bars of Christmas is the
-     red its own page is built on. Both are painted photo cards, which
-     is what still separates ours from everybody else's stickers. */
-  var MONTHS = [{
-    y: 2026, m: 10,
-    events: {
-      4:  { name: 'Chance the Rapper', where: 'Landmark CU Live',
-            tone: 'sky',  tilt: -2.4 },
-      14: { name: 'Chief Keef',        where: 'Landmark CU Live',
-            tone: 'lime', tilt:  1.9 },
-      /* The title of the World Series run: a navy sticker in Brewers
-         yellow, set in the same label type as every other sticker, with
-         the kick-off time and the "if necessary" key under it. It is not
-         orange — the colour is the team's, not ours. */
-      23: { name: 'World Series', where: 'Brewers vs. Rays',
-            note: ['Every game 7pm CT', '* if necessary'], tone: 'brew', big: true, tilt: -2.2 },
-      31: { name: 'Haunted Bar Hop',   where: 'Brady St · 3pm',
-            ours: true, href: '/hauntedbarhop', chip: 'That’s a wrap',
-            shot: 'haunted-bar-hop-crowd.jpg' }
-    },
-    spans: [
-      /* THE WORLD SERIES. The playoff strip that used to run under the
-         first fortnight is this now: Brewers gold, and laid along the TOP
-         of the squares, directly under the dates, instead of along the
-         bottom like every other strip.
-
-         That is what lets each game carry its own callout. A tag on a
-         bottom strip sits right above the NEXT week's numerals — Game 1
-         on the 23rd would have read as Game 1 on the 30th — whereas up
-         here every tag sits under its own date. It also keeps clear of
-         our own card on the 31st, which drops below the strip rather than
-         fighting it for the bottom of the square.
-
-         `games` are keyed by day and drawn in that day's own square (see
-         gameTag()), not inside the strip, so a screen reader hears the
-         game with its date. Every game is 7pm Central — Games 3-5 are
-         listed at 8pm Eastern from Tampa — so the time is said once, on
-         the title sticker, rather than seven times. `maybe` is "if
-         necessary".
-
-         The name rides the first square of the run with no game in it
-         (the 25th, a travel day), because the 23rd and 24th are both
-         taken by tags. Rows with no free square stay unlabelled — the
-         title sticker on the 23rd already says what this is. */
-      { from: 23, to: 31, name: 'World Series', where: 'Go Crew!', tone: 'brew',
-        top: true, tilt: -0.35, labelOn: 25,
-        games: {
-          23: { n: 1, home: true },
-          24: { n: 2, home: true },
-          26: { n: 3 },
-          27: { n: 4 },
-          28: { n: 5, maybe: true },
-          30: { n: 6, home: true, maybe: true },
-          31: { n: 7, home: true, maybe: true }
-        } },
-      /* Two lines, and no reserved opening. This run is only two squares
-         wide — about 390px at a full desktop and barely 220px at 1024 —
-         and "OKTOBERFEST" beside "Henry Maier Festival Park" does not
-         fit on one line in that at any width worth designing for. Set
-         as a stack it fits everywhere, and a chunkier two-line tape is
-         a better anchor for the row than a thin one. The lockup rests
-         on its far END rather than its opening (see the pin), so the
-         words keep the left and nothing needs holding clear.
-         Lane 0 since the playoff strip under it moved to the World
-         Series — left on lane 1 it floated a lane above nothing. */
-      { from: 2, to: 4,  name: 'Oktoberfest', where: 'Henry Maier Festival Park',
-        tone: 'gold', lane: 0, tilt: 1.4, stack: true, marked: true }
-    ],
-    /* The pasted-on layer. A pin is a PICTURE and nothing else — no
-       name, no date, no link — so it is alt="" and the label in the cell
-       or the strip does all the talking. A screen reader that announced
-       "Chief Keef" twice in one square would be reading the collage, not
-       the calendar.
-
-       Pins are keyed by day and are INDEPENDENT of events: the
-       Oktoberfest lockup sits on the 3rd, which has no event of its
-       own, because what it marks is the run crossing that week.
-
-       x / y / size / rot are authored one at a time so no two sit the
-       same way, and they are sized to OVERRUN their squares — this grid
-       is a thing to look at, not a listing to read off, and a sticker
-       that stops politely at a cell border stops looking stuck on.
-
-       The day numeral is still the one thing that always wins, but it
-       no longer wins by geometry (the pins are far too big to be kept
-       out of its corner now). It wins by depth instead: every numeral
-       is z-index 6, above all of this, and carries a soft plate of the
-       sheet colour so it stays readable over whatever passes beneath
-       it. Below 760px the pins ignore x and centre on the square, so
-       what they overrun is a neighbour rather than the sheet edge.
-       See .cal .pin and .cal .dnum in bss.css. */
-    pins: {
-      /* `size` is a WIDTH; height follows the file. The Oktoberfest
-         lockup is a 2.4:1 banner rather than a square badge, so its
-         number is much larger than the others for a mark that is
-         actually SHORTER on the page. */
-      /* Anchored to its RIGHT edge, on the last square of the gold run,
-         so it comes to rest on the far end of the tape and overruns
-         BACKWARDS across Oct 2. Two reasons it is not at the opening:
-         the words on this tape are long and need the left, and Oct 3 is
-         a Saturday — a mark this wide hung off the left edge of that
-         square would run off the sheet entirely.
-         y rests it on the TOP edge of the tape rather than in the middle
-         of it, because this tape is the one carrying two lines of words
-         and a mark lying across them takes the venue off the end of the
-         line. */
-      3:  { img: 'sticker-oktoberfest.png',       x:  3, size: 176, rot: -7,
-            anchor: 'bottom', align: 'right', y: 67 },
-      4:  { img: 'sticker-chance-the-rapper.png', x: 38, y:  0, size: 108, rot:  7 },
-      14: { img: 'sticker-chief-keef.png',        x: 36, y:  0, size: 106, rot: 10 },
-      /* The glove came with the run: it used to open the playoff strip
-         on the 1st and now heads the World Series title on the 23rd. It
-         hangs from the top like the artists' cut-outs, below the gold
-         strip rather than on it — the strip up there is carrying the
-         Game 1 tag. Far enough right that it overruns into the 24th and
-         the title only catches its lower-left edge: the title is the
-         widest sticker on the grid, and any further in it would bury
-         the glove it is captioning. */
-      23: { img: 'sticker-brewers.png',           x: 64, y:  0, size: 100, rot: -8 },
-      /* Two of the curtain's tickets, come to rest either side of our own
-         square — one in the day above it, one in the day beside it. They
-         are not ON the orange block: that block is the loudest thing on
-         the page and confetti laid over it would only take bites out of
-         it. Sitting just outside, they point at it instead. */
-      /* Kept left in the square above: the doodled arrow that points down
-         at our own date hangs into the right of it, and a ticket parked
-         under the arrowhead reads as the thing being pointed at. */
-      24: [{ mark: 'ticket', x: 16, size: 74, rot:  15, anchor: 'bottom', y: 16 }],
-      /* pin--crowded: on a phone our own card widens out across the end
-         of the month and lands exactly here, so this one stands down.
-         The 24th's ticket sits in the row above and is unaffected. */
-      30: [{ mark: 'ticket', x: 48, size: 62, rot: -18, anchor: 'bottom', y: 34,
-             cls: 'pin--crowded' }]
-    }
-  }, {
-    /* The 12 Bars ticket month. More dates go in `events` as they are
-       confirmed. */
-    y: 2026, m: 11,
-    events: {
-      /* The day the early bird closes and full price starts. A sticker and
-         not a painted card: it is a date to know, not a night out, and the
-         painted square stays the one thing that means "come to this".
-         TicketSignup opens general admission and the team-of-four ticket
-         at 12:00am Eastern on Mon 11/16 — 11pm Central on the 15th, but
-         the 16th is the day a Milwaukee buyer sees it change. */
-      16: { name: '12 Bars GA', where: 'Full price from today',
-            tone: 'blush', tilt: 1.6 }
-    },
-    spans: [
-      /* THE EARLY BIRD, 11/3 (the owners' on-sale date) through 11/15,
-         laid across the squares the way Oktoberfest is in October. It
-         keeps the homepage's November — the month it opens on until Dec 1
-         — from printing as an empty grid, and it says what the owners
-         most want said this month: buy before the 15th. Crosses two
-         Saturdays, so it draws as three strips; the name rides the first. */
-      { from: 3, to: 15, name: '12 Bars early bird', where: '$11 · three streets',
-        tone: 'sky', lane: 0, tilt: -0.6 }
-    ]
-  }, {
-    y: 2026, m: 12,
-    events: {
-      /* Ours, so a painted photo card like the Haunted one on Oct 31 —
-         in the red the 12 Bars page is built on rather than the orange.
-         The 12th is a Saturday, the same last-column square the 31st is,
-         so the card hangs and overruns exactly the way that one does.
-         No venue yet, so the line under the name is the city. */
-      /* The chip read "Early bird till 11/15" until general admission
-         opened on 11/16, then "On sale now" (bright green, chipGo) until
-         12/16/26. Since then it is "That's a wrap", plain, the same as the
-         Haunted square on Oct 31. */
-      12: { name: '12 Bars of Christmas', where: '3 streets · 12pm',
-            ours: true, theme: 'red', href: '/12barsofchristmas',
-            chip: 'That’s a wrap', shot: '12bars-of-christmas-hero-2.jpg',
-            pos: '50% 52%' }
-    },
-    pins: {
-      /* Same move as the purple tickets either side of Oct 31: confetti
-         just outside our square, pointing at it, never on it. Here it is
-         a snowflake above (the 12 Bars page's own cursor) and a green
-         ticket beside. */
-      5:  [{ mark: 'snow',   x: 14, size: 54, rot:  12, anchor: 'bottom', y: 18,
-             ink: '#5DA4F0' }],
-      11: [{ mark: 'ticket', x: 46, size: 62, rot: -16, anchor: 'bottom', y: 34,
-             ink: '#91EC8E', cls: 'pin--crowded' }]
-    }
-  }];
-
-  var MONTH_NAMES = ['January','February','March','April','May','June','July',
-                     'August','September','October','November','December'];
-
-  /* The grid facts for one month, from the calendar rather than by hand:
-     `lead` is the blank squares before the 1st (Sunday-first), `days` the
-     length. Filled in once, the first time a month is drawn. */
-  function grid(mo) {
-    if (mo.days) return mo;
-    mo.lead  = new Date(mo.y, mo.m - 1, 1).getDay();
-    mo.days  = new Date(mo.y, mo.m, 0).getDate();
-    mo.name  = MONTH_NAMES[mo.m - 1];
-    mo.label = mo.name + ' ' + mo.y;
-    mo.slug  = mo.name.toLowerCase();
-    return mo;
-  }
-  MONTHS.forEach(grid);
-
-  /* Which month to open on: the one today is in. Before the first month
-     it is the first; after the last it stays on the last rather than
-     showing nothing. On Happening Now a #november (or #december …) in
-     the address wins over both, so a month can be linked to. */
-  function activeIndex() {
-    var hash = (location.hash || '').slice(1).toLowerCase();
-    for (var i = 0; i < MONTHS.length; i++) if (MONTHS[i].slug === hash) return i;
-    var now = new Date(), t = now.getFullYear() * 12 + now.getMonth() + 1;
-    for (var j = MONTHS.length - 1; j >= 0; j--) {
-      if (MONTHS[j].y * 12 + MONTHS[j].m <= t) return j;
-    }
-    return 0;
-  }
-  var MONTH = MONTHS[activeIndex()];
 
   var page = document.body.getAttribute('data-page') || '';
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
@@ -602,391 +360,210 @@
   /* hand-drawn marks — 2 shapes reused everywhere, never regenerated
      per instance, so the "drawn by a person" feel stays consistent */
     'M170 24C152 8 96 2 54 13 12 24 2 53 15 71 28 89 79 98 123 92 167 86 197 65 190 43 186 29 161 17 139 13"/></svg>';
-  /* A torn paper edge for the seams where a light field meets a dark one.
-     Not a zigzag: a slowly wandering baseline with fibre-scale jitter on
-     top and a few deeper notches where the sheet gave way. Generated once
-     and pinned, so the tear is identical on every page and every build —
-     a re-randomised edge would flicker between navigations. */
-  var TEAR = '<svg viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">' +
-    '<path d="M0,26.0 L0,15.9 L0.0,15.9 L8.7,16.1 L23.3,13.9 L36.8,14.1 L49.3,16.7 L57.5,15.7 L70.2,16.8 L78.2,16.1 L90.2,14.6 L104.7,16.5 L116.5,14.7 L130.2,14.1 L136.6,16.1 L143.8,16.3 L155.3,15.0 L164.4,15.4 L171.0,14.8 L182.0,14.8 L190.3,15.4 L198.0,14.9 L207.4,13.0 L221.7,15.0 L235.4,9.8 L244.6,12.8 L255.1,12.8 L261.9,14.2 L275.9,14.7 L283.3,15.5 L295.2,15.9 L307.5,15.8 L315.3,14.8 L322.5,15.3 L334.7,14.7 L343.6,13.9 L351.2,14.7 L359.7,15.2 L369.2,17.5 L378.5,16.4 L384.8,16.2 L399.1,11.4 L405.7,16.5 L419.3,17.7 L432.8,15.9 L446.1,14.9 L457.4,14.8 L464.0,9.4 L471.0,17.6 L483.7,16.3 L494.8,16.9 L508.0,13.5 L519.9,14.0 L526.9,15.5 L535.1,13.6 L544.5,15.1 L556.9,13.4 L570.2,12.7 L581.7,13.4 L593.6,12.3 L606.4,12.5 L620.8,8.7 L627.7,8.5 L637.3,8.9 L645.1,11.0 L656.9,10.6 L669.2,7.5 L681.0,8.1 L689.9,9.5 L701.0,7.7 L713.9,9.9 L727.4,6.8 L740.3,7.3 L748.3,9.5 L756.0,8.1 L764.5,9.5 L776.4,7.8 L789.7,10.0 L798.9,10.3 L811.6,11.0 L825.3,10.5 L839.1,11.1 L850.2,12.5 L861.5,13.1 L872.8,10.9 L887.4,13.4 L896.0,13.3 L905.3,10.8 L917.0,11.0 L924.6,12.2 L939.2,14.1 L948.2,14.0 L957.6,13.1 L967.9,13.1 L979.5,11.9 L991.7,12.6 L998.7,11.7 L1010.3,13.3 L1018.2,12.4 L1024.7,11.6 L1037.8,12.5 L1050.2,12.6 L1062.7,10.8 L1077.4,10.7 L1087.4,10.3 L1095.5,10.9 L1102.8,11.5 L1117.6,10.5 L1130.3,11.2 L1139.9,11.7 L1148.5,11.9 L1154.8,12.8 L1167.4,14.4 L1181.9,14.2 L1191.4,13.5 L1200.0,15.3 L1200.0,26.0 Z"/></svg>';
-
-  var CALRING = '<svg class="must" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' +
-    'M84 19C72 7 33 3 15 14 -3 25 2 62 14 76 26 90 71 93 87 80 99 70 97 40 88 26"/></svg>';
-
-  /* Doodled arrows on our own date. Two of them, drawn as if someone had
-     gone at the printed calendar with a pen: one sweeping in from the
-     left edge of the cell, one short jab from above. Both hang slightly
-     outside the cell on purpose — a table cell is a box and the whole
-     point of the mark is that it ignores it.
-
-     Separate paths for the shaft and the head rather than a marker,
-     because a marker inherits stroke-width and the head then thickens
-     with it; drawn open, the head keeps its own weight. */
-  var CALARROWS =
-    '<svg class="cal__arrow cal__arrow--in" viewBox="0 0 120 70" aria-hidden="true">' +
-      '<path d="M3 58C22 30 54 12 104 22"/>' +
-      '<path d="M88 8 106 23 84 34"/>' +
-    '</svg>' +
-    '<svg class="cal__arrow cal__arrow--down" viewBox="0 0 60 90" aria-hidden="true">' +
-      '<path d="M30 3C40 26 33 50 22 78"/>' +
-      '<path d="M6 58 21 82 39 66"/>' +
-    '</svg>';
-
-  /* A string of lights drawn across the top of the 12 Bars card — the
-     same pen as the arrows, sagging between three points the way a real
-     string does, with a bulb hanging off each dip and rise. Drawn in the
-     calendar's own inks rather than Christmas primaries, so it is a
-     doodle on the print and not clip art stuck to it. */
-  var CALLIGHTS =
-    '<svg class="cal__lights" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true">' +
-      '<path class="cal__cord" d="M1 5C30 25 66 26 100 9 134 26 170 25 199 4"/>' +
-      [[17, 14, '#F2B01E'], [42, 20, '#91EC8E'], [70, 19, '#F8F8F6'],
-       [123, 18, '#5DA4F0'], [152, 21, '#F2B01E'], [180, 15, '#91EC8E']]
-        .map(function (b, i) {
-          return '<ellipse cx="' + b[0] + '" cy="' + (b[1] + 5) + '" rx="3.2" ry="4.6" fill="' + b[2] +
-            '" transform="rotate(' + (i % 2 ? 9 : -9) + ' ' + b[0] + ' ' + (b[1] + 5) + ')"/>';
-        }).join('') +
-    '</svg>';
-
-  /* A week row is the only grouping the grid actually knows about, so a
-     run of days that crosses a Saturday has to be drawn as two strips.
-     Returns { startDay: columnsCovered } — one entry per row the run
-     touches. */
-  function segments(sp, mo) {
-    var out = {}, d = sp.from;
-    while (d <= sp.to) {
-      var col = (mo.lead + d - 1) % 7;
-      var n = Math.min(7 - col, sp.to - d + 1);
-      out[d] = n;
-      d += n;
-    }
-    return out;
-  }
-
-  /* One strip. Only the FIRST segment of a run carries the name — the
-     others are the same strip continuing, and repeating the label on
-     each one reads as two separate events. It sits at the start because
-     that is where a run reads from, and because it is where the mark
-     that belongs to it sits. (A narrow first segment will clip its own
-     label; the strip hides the overflow rather than letting it spill
-     across the squares either side.) */
-  function strip(sp, n, labelled, at) {
-    var words = labelled
-      ? (sp.name ? '<b>' + esc(sp.name) + '</b>' : '') +
-        (sp.where ? '<em>' + esc(sp.where) + '</em>' : '')
-      : '';
-    /* A top strip shares its squares with the game tags, so its words are
-       held to the one square they sit in (--at columns along) instead of
-       running on underneath the next tag. */
-    if (sp.top && words) {
-      words = '<span class="span__label" style="--at:' + (at || 0) + '">' + words + '</span>';
-    }
-    return '<span class="span span--' + sp.tone + (sp.thin ? ' span--thin' : '') +
-      (sp.stack ? ' span--stack' : '') + (sp.marked ? ' span--marked' : '') +
-      (sp.top ? ' span--top' : '') +
-      (sp.lead && labelled ? ' span--lead' : '') + '"' +
-      ' style="--n:' + n + ';--lane:' + (sp.lane || 0) + ';--tilt:' + (sp.tilt || 0) + 'deg' +
-      (sp.lead ? ';--lead:' + sp.lead + 'px' : '') + '">' +
-      words +
-      '</span>';
-  }
-
-  /* One game of a run, in its own day's square, laid on the strip above.
-     "Game 1" at full width and "G1" once a square is too narrow for the
-     word — the same text, with the middle of it hidden, so a screen
-     reader always hears the whole of it. An "if necessary" game is the
-     dashed one with the star, and says so out loud. */
-  function gameTag(g) {
-    return '<span class="game' + (g.maybe ? ' game--maybe' : '') + '">' +
-      '<b>G<span class="game__long">ame </span>' + g.n +
-        (g.maybe ? '<i aria-hidden="true">*</i>' : '') + '</b>' +
-      '<em>' + (g.home ? 'home' : 'away') + '</em>' +
-      (g.maybe ? '<span class="sr">, if necessary</span>' : '') +
-    '</span>';
-  }
-
-  /* A pin normally hangs from the top of the square, under the numeral.
-     `anchor:'bottom'` measures from the bottom instead, which is what
-     puts the Brewers glove down ON the playoff strip rather than
-     floating in the middle of a week with no visible connection to it. */
-  function pin(p) {
-    var cls = 'pin' + (p.anchor === 'bottom' ? ' pin--bottom' : '') +
-              (p.align === 'right' ? ' pin--right' : '') +
-              (p.mark ? ' pin--mark' : '') +
-              (p.cls ? ' ' + p.cls : '');
-    var st = '--sx:' + p.x + '%;--sy:' + p.y + 'px;--ss:' + p.size +
-             'px;--tilt:' + p.rot + 'deg';
-    /* An inline mark rather than a file. Purely decorative — a <span>,
-       aria-hidden, and deliberately NOT an <a>: it is the same silhouette
-       the homepage curtain drops, borrowed as confetti, and a ticket
-       shape that navigated somewhere would be a promise the calendar
-       cannot keep. */
-    if (p.mark === 'ticket') {
-      return '<span class="' + cls + ' pin--ticket" aria-hidden="true" style="' + st + '">' +
-        miniTicket(p.ink || TIX_INK) + '</span>';
-    }
-    /* The 12 Bars cursor's snowflake, inked by mask rather than recoloured
-       — the file is white, for a dark page, and would vanish on the sheet.
-       The mask sits on an inner box so the pin's drop shadow (a filter,
-       which runs before the mask) is not cut away with the background. */
-    if (p.mark === 'snow') {
-      return '<span class="' + cls + ' pin--snow" aria-hidden="true" style="' + st +
-        ';--mk:' + (p.ink || '#5DA4F0') + '"><i></i></span>';
-    }
-    return '<img class="' + cls + '" src="/images/stickers/' + p.img + '" alt="" ' +
-      'loading="lazy" decoding="async" style="' + st + '">';
-  }
-
-  /* OUR OWN DATE, and the only square on the grid that is a CARD rather
-     than a mark on a square. It is built in the same order as the event
-     cards on the homepage — picture, name, the line under it, a status
-     pill — because it is the same object at a twelfth of the size, and
-     the calendar is the one place on the site where ours has to out-read
-     four other people's nights.
-
-     It keeps the orange. The field and its halftone are still the td's
-     own ::before and ::after; the card lays over them at the same inset
-     and the same 1.4deg, so the picture sits INSIDE the orange rather
-     than replacing it. That matters twice over: "if it's orange, go" is
-     the page's whole promise, and near-black on --orange measures 5.7:1,
-     so every word here passes without a scrim, a plate or a halo. Put
-     the photograph behind the type instead and this one small square
-     would need the whole hero apparatus to stay legible.
-
-     The numeral is not in here — it is the shared .dnum, drawn by the
-     cell and sitting above the card at z-index 6, which is why the card
-     carries a top padding rather than a first row. */
-  function ourCard(ev) {
-    return '<a class="ourcard" href="' + (ev.href || '#') + '">' +
-      (ev.shot
-        ? '<span class="ourcard__shot"><img src="images/' + ev.shot + '" alt="" ' +
-          'loading="lazy" decoding="async"' +
-          (ev.pos ? ' style="object-position:' + ev.pos + '"' : '') + '></span>'
-        : '') +
-      '<span class="ourcard__name">' + esc(ev.name) + '</span>' +
-      '<span class="ourcard__meta">' + esc(ev.where) + '</span>' +
-      (ev.chip ? '<span class="ourcard__chip' + (ev.chipGo ? ' ourcard__chip--go' : '') + '">' + esc(ev.chip) + '</span>' : '') +
-    '</a>';
-  }
-
-  /* Somebody else's event. A span and not an <a>: there is no ticket
-     page of ours behind these, and a link that goes nowhere is worse
-     than no link — same call as the dead forms that came off the event
-     pages. */
-  function sticker(ev) {
-    return '<span class="stick stick--' + (ev.tone || 'blush') + (ev.big ? ' stick--big' : '') + '"' +
-      ' style="--tilt:' + (ev.tilt || 0) + 'deg">' +
-      '<b>' + esc(ev.name) + '</b>' +
-      (ev.where ? '<em>' + esc(ev.where) + '</em>' : '') +
-      [].concat(ev.note || []).map(function (n) { return '<small>' + esc(n) + '</small>'; }).join('') +
-    '</span>';
-  }
-
-  function calendar(mo) {
-    mo = grid(mo || MONTH);
-    var head = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
-      .map(function (d) { return '<th>' + d + '</th>'; }).join('');
-
-    /* Which strips begin on which day, which days sit under a top strip,
-       and which carry a game. Built first so a cell can be rendered in
-       one pass. */
-    var starts = {}, under = {}, games = {};
-    (mo.spans || []).forEach(function (sp) {
-      var seg = segments(sp, mo), k, d;
-      var tag = sp.labelOn || sp.from;
-      for (k in seg) {
-        var on = tag >= +k && tag < +k + seg[k];
-        (starts[k] = starts[k] || []).push(strip(sp, seg[k], on, tag - k));
-      }
-      if (sp.top) for (d = sp.from; d <= sp.to; d++) under[d] = true;
-      for (d in sp.games || {}) games[d] = sp.games[d];
-    });
-
-    var cells = [];
-    for (var i = 0; i < mo.lead; i++) cells.push('<td></td>');
-    for (var d = 1; d <= mo.days; d++) {
-      var ev = mo.events[d];
-      var pn = (mo.pins || {})[d];
-      var strips = starts[d] ? starts[d].join('') : '';
-      var cls = [];
-      if (ev) cls.push('has');
-      if (pn && pn.anchor !== 'bottom') cls.push('has-pin');
-      if (ev && ev.ours) cls.push('ours', 'ours--' + (ev.theme || 'orange'));
-      if (under[d]) cls.push('under-top');
-      /* The ring is opt-in now. It used to be on every event cell, which
-         was invisible while the month held one painted square and would
-         have drawn a circle round all four stickers the moment it did
-         not. */
-      if (ev && ev.must && !ev.ours) cls.push('must-ring');
-      if (strips) cls.push('has-span');
-
-      var body = '<span class="dnum">' + d + '</span>';
-      if (games[d]) body += gameTag(games[d]);
-      if (pn) body += [].concat(pn).map(pin).join('');
-      if (ev && ev.ours) {
-        body += ourCard(ev);
-      } else if (ev) {
-        body += sticker(ev);
-      }
-
-      cells.push('<td' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>' +
-        body + strips + '</td>');
-    }
-    while (cells.length % 7) cells.push('<td></td>');
-
-    var rows = '';
-    for (var r = 0; r < cells.length; r += 7) rows += '<tr>' + cells.slice(r, r + 7).join('') + '</tr>';
-
-    /* A month with nothing on it yet gets a note pinned over the grid, so
-       an empty November reads as "not yet" rather than as broken. It goes
-       the moment the month has a single event or run in it. */
-    var empty = !Object.keys(mo.events || {}).length && !(mo.spans || []).length;
-
-    return '<table class="cal" aria-label="' + esc(mo.label) + '"><thead><tr>' + head +
-      '</tr></thead><tbody>' + rows + '</tbody></table>' +
-      (empty
-        ? '<p class="cal__empty"><b>Nothing pinned up yet</b>' +
-          '<em>dates landing soon</em></p>'
-        : '');
-  }
-
-  /* The doodles that ride on top of a drawn month: the ring round a
-     must-go, the arrows at our own date, and the string of lights over a
-     12 Bars card. Run after every draw, not once at boot, because the
-     switcher redraws the grid. */
-  function decorate(el) {
-    /* The ring is for OTHER people's events — ours gets the painted cell
-       and the arrows instead, and a ring drawn on top of a solid block
-       would only read as a smudge. */
-    [].forEach.call(el.querySelectorAll('td.must-ring:not(.ours)'), function (td) {
-      td.insertAdjacentHTML('afterbegin', CALRING);
-    });
-    [].forEach.call(el.querySelectorAll('td.ours'), function (td) {
-      td.insertAdjacentHTML('beforeend', CALARROWS);
-    });
-    [].forEach.call(el.querySelectorAll('td.ours--red'), function (td) {
-      td.insertAdjacentHTML('beforeend', CALLIGHTS);
-    });
-  }
-
   /* ---------------------------------------------------------
-     THE MONTH SWITCHER — Happening Now only. The month's name,
-     a back and a forward arrow, and one tab per month. A tab
-     carries a dot in the colour of any event of ours inside it,
-     so you can see which month has a night of ours on it before
-     you open it.
-
-     Tabs in the ARIA sense: the left and right arrow keys move
-     between them, and the grid below is the panel they control.
-     The month name is a live region, so a screen reader hears
-     where it has landed.
-     --------------------------------------------------------- */
-  var DOT = { orange: 'var(--orange)', red: 'var(--red)' };
-
-  function monthSwitch(host, cal) {
-    var cur = activeIndex();
-    var calId = cal.id || (cal.id = 'cal-panel');
-    cal.setAttribute('role', 'tabpanel');
-
-    var tabs = MONTHS.map(function (mo, i) {
-      var dot = '';
-      for (var d in mo.events) {
-        if (mo.events[d].ours) { dot = DOT[mo.events[d].theme || 'orange']; break; }
-      }
-      return '<button type="button" role="tab" class="mtab" id="mtab-' + mo.slug + '"' +
-        ' aria-controls="' + calId + '" data-i="' + i + '">' +
-        mo.name.slice(0, 3) +
-        (dot ? '<i class="mtab__dot" style="background:' + dot + '" aria-hidden="true"></i>' : '') +
-        '</button>';
-    }).join('');
-
-    var ARW = function (d) {
-      return '<svg viewBox="0 0 40 24" aria-hidden="true">' +
-        (d < 0 ? '<path d="M37 13C27 11 15 12 4 12"/><path d="M13 3 3 12 13 21"/>'
-               : '<path d="M3 11C13 13 25 12 36 12"/><path d="M27 3 37 12 27 21"/>') +
-        '</svg>';
+     THE TORN EDGE (redrawn 12/18/26)
+     Every .tear is a sheet of paper torn across, laid over the field
+     next to it. Until 12/18 the site had ONE pinned 1200-wide edge,
+     stretched to fit: on a phone it was squeezed 3x and turned to fuzz,
+     on a wide screen it went soft, and every seam on a page was the
+     same seam. Now each one is drawn at its real pixel width, so the
+     tooth of the tear is the same on every screen, and each seam gets
+     its own edge.
+       · SEEDED, not random. The seed is the page path + the tear's
+         place on the page, so a seam looks the same every visit and
+         never flickers between navigations. The header's seed is fixed,
+         so its edge is the same on every page.
+       · THE SHAPE: a slow wander (two long waves), fibre-scale
+         roughness on top (a mean-reverting walk, 2–6px steps), and
+         every 100–350px a place where the sheet gave way — a bite into
+         the sheet or a flap of fibre left standing.
+       · THE RIM: tear a printed sheet and the white core of the paper
+         shows along the edge. Dark and coloured sheets get that rim,
+         thin and uneven (never an outline); light sheets do not, since
+         white on white is nothing.
+       · GRAIN: if the field the sheet belongs to carries .grain, its
+         torn edge carries the same tooth, so the edge is not a flat
+         strip on a textured sheet.
+       · THE LIFT: a faint two-layer shadow cast toward the torn side.
+     Redrawn when the seam's width changes. If this never runs the
+     .tear is an empty, transparent strip: nothing breaks. */
+  function mulberry(a) {
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
-
-    host.innerHTML =
-      '<div class="monthbar">' +
-        '<h2 class="monthbar__label" aria-live="polite"></h2>' +
-        '<div class="monthbar__nav">' +
-          '<button type="button" class="mstep" data-step="-1" aria-label="Previous month">' + ARW(-1) + '</button>' +
-          '<div class="mtabs" role="tablist" aria-label="Choose a month">' + tabs + '</div>' +
-          '<button type="button" class="mstep" data-step="1" aria-label="Next month">' + ARW(1) + '</button>' +
-        '</div>' +
-      '</div>';
-
-    var label = host.querySelector('.monthbar__label');
-    var btns  = [].slice.call(host.querySelectorAll('.mtab'));
-    var steps = host.querySelectorAll('.mstep');
-    var still = window.matchMedia &&
-                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function show(i, dir, focus) {
-      if (i < 0 || i >= MONTHS.length) return;
-      var mo = MONTHS[i];
-      cur = i;
-      label.innerHTML = esc(mo.name) + ' <span>' + mo.y + '</span>';
-      btns.forEach(function (b, j) {
-        b.setAttribute('aria-selected', String(j === i));
-        b.tabIndex = j === i ? 0 : -1;
-      });
-      if (focus) btns[i].focus();
-      var held = document.activeElement;
-      steps[0].disabled = i === 0;
-      steps[1].disabled = i === MONTHS.length - 1;
-      /* An arrow that has just run out of months goes dead under the
-         keyboard; hand focus to the month it arrived at instead of
-         dropping it back to the top of the page. */
-      if ((held === steps[0] || held === steps[1]) && held.disabled) btns[i].focus();
-      cal.setAttribute('aria-labelledby', btns[i].id);
-      cal.innerHTML = calendar(mo);
-      decorate(cal);
-      /* A short slide in from the side you moved toward, so the change
-         reads as turning a page rather than the grid blinking. */
-      if (dir && !still) {
-        cal.classList.remove('is-turning');
-        cal.style.setProperty('--turn', (dir > 0 ? 18 : -18) + 'px');
-        void cal.offsetWidth;
-        cal.classList.add('is-turning');
-      }
-      /* The address follows along so a month can be shared, without
-         adding a history entry per click. */
-      if (history.replaceState) {
-        history.replaceState(null, '', location.pathname + location.search + '#' + mo.slug);
+  }
+  function hashStr(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function tearEdge(W, H, seed) {
+    var r = mulberry(seed);
+    var TAU = 6.2832;
+    var p1 = r() * TAU, p2 = r() * TAU, l1 = 520 + r() * 520, l2 = 170 + r() * 140;
+    var mid = H * 0.56, a1 = H * 0.15, a2 = H * 0.06;
+    var lo = H * 0.1, hi = H * 0.9;
+    var walk = 0, x = 0, pts = [], notch = 40 + r() * 220;
+    function clamp(v) { return v < lo ? lo : v > hi ? hi : v; }
+    function base(x) { return mid + a1 * Math.sin(x / l1 * TAU + p1) + a2 * Math.sin(x / l2 * TAU + p2); }
+    while (x < W) {
+      walk = walk * 0.82 + (r() - 0.5) * H * 0.1;
+      pts.push([x, clamp(base(x) + walk + (r() - 0.5) * H * 0.05)]);
+      x += 2 + r() * 4;
+      if (x > notch && x < W - 30) {
+        /* where the sheet gave way: 70% a bite into the sheet, 30% a low
+           flap of fibre left standing above the line */
+        var dir = r() < 0.7 ? 1 : -1;
+        var w = 7 + r() * 16, d = H * (dir > 0 ? 0.12 + r() * 0.18 : 0.06 + r() * 0.08) * dir;
+        var y0 = base(x) + walk;
+        pts.push([x + w * 0.25, clamp(y0 + d * 0.7)]);
+        pts.push([x + w * 0.5, clamp(y0 + d)]);
+        pts.push([x + w * 0.8, clamp(y0 + d * 0.45)]);
+        x += w;
+        notch = x + 100 + r() * 250;
       }
     }
-
-    host.addEventListener('click', function (e) {
-      var t = e.target.closest('.mtab, .mstep');
-      if (!t || t.disabled) return;
-      var to = t.classList.contains('mtab') ? +t.getAttribute('data-i')
-                                             : cur + +t.getAttribute('data-step');
-      if (to !== cur) show(to, to - cur);
-    });
-    host.querySelector('.mtabs').addEventListener('keydown', function (e) {
-      var to = { ArrowLeft: cur - 1, ArrowRight: cur + 1, Home: 0, End: MONTHS.length - 1 }[e.key];
-      if (to === undefined) return;
-      e.preventDefault();
-      to = Math.max(0, Math.min(MONTHS.length - 1, to));
-      if (to !== cur) show(to, to - cur, true);
-    });
-
-    /* A #month link followed from this same page does not reload it, so
-       follow the address when it changes under us too. */
-    window.addEventListener('hashchange', function () {
-      var to = activeIndex();
-      if (to !== cur) show(to, to - cur);
-    });
-
-    /* Opening on the month in the address: render without the slide, and
-       without writing a #hash into a plain /happeningnow on first load. */
-    var hadHash = !!location.hash;
-    show(cur, 0);
-    if (!hadHash && history.replaceState) {
-      history.replaceState(null, '', location.pathname + location.search);
+    pts.push([W, clamp(base(W) + walk)]);
+    return pts;
+  }
+  /* the sheet runs 2px past its own box (the svg is overflow:visible),
+     so the last, half-covered row of pixels can never let the field it
+     lies on show through as a pale hairline at the join */
+  function pathOf(pts, W, H, lift) {
+    H += 2;
+    var d = 'M0,' + H;
+    for (var i = 0; i < pts.length; i++) {
+      d += 'L' + pts[i][0].toFixed(1) + ',' + (pts[i][1] - (lift ? lift(i) : 0)).toFixed(1);
     }
+    return d + 'L' + W + ',' + H + 'Z';
+  }
+  function lumOf(rgb) {
+    var m = /(\d+),\s*(\d+),\s*(\d+)/.exec(rgb || '');
+    return m ? (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255 : 1;
+  }
+  /* the field this sheet belongs to: the section it tears away FROM is
+     its neighbour; the one it belongs to is below a --down, above an --up */
+  function ownerOf(el) {
+    var n = el.classList.contains('tear--up') ? el.previousElementSibling : el.nextElementSibling;
+    while (n && n.tagName === 'DIV' && n.hasAttribute('data-skin') && !n.classList.contains('band')) {
+      n = el.classList.contains('tear--up') ? n.lastElementChild : n.firstElementChild;
+    }
+    return n;
+  }
+  var tearN = 0;
+  function drawTear(el) {
+    /* the real, fractional size: a rounded viewBox letterboxes inside
+       a 27.36px strip and leaves a hairline of the field behind showing */
+    var box = el.getBoundingClientRect();
+    var W = +box.width.toFixed(2), H = +box.height.toFixed(2);
+    if (!W || !H || (el.__tw === W && el.__th === H)) return;
+    el.__tw = W; el.__th = H;
+    if (el.__seed == null) {
+      el.__seed = el.classList.contains('tear--hdr') ? hashStr('bss-header') :
+                  hashStr(location.pathname + '#' + (tearN++));
+    }
+    var pts = tearEdge(W, H, el.__seed);
+    var owner = ownerOf(el);
+    /* rim on dark and coloured sheets; softer on the near-blacks, where
+       two almost identical fields meet and the seam wants a whisper */
+    var L = lumOf(getComputedStyle(el).color);
+    var rim = L < 0.72;
+    el.classList.toggle('tear--hush', L < 0.12);
+    var grain = owner && owner.classList && owner.classList.contains('grain');
+    var id = 'tg' + el.__seed;
+    var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">';
+    if (grain) {
+      out += '<filter id="' + id + '" x="0" y="0" width="100%" height="100%">' +
+        '<feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch" result="n"/>' +
+        '<feColorMatrix in="n" type="matrix" values="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .16" result="g"/>' +
+        '<feBlend in="g" in2="SourceGraphic" mode="overlay" result="b"/>' +
+        '<feComposite in="b" in2="SourceGraphic" operator="in"/></filter>';
+    }
+    /* THE LIFT: the sheet's shadow on the field it is laid over, cast
+       toward the torn side only. Drawn here rather than as a CSS
+       drop-shadow, which also bled out of the sheet's flat far side and
+       drew a soft line across the join. The clip stops it at the box. */
+    var shade = 'ts' + el.__seed, clip = 'tc' + el.__seed;
+    out += '<filter id="' + shade + 'a" x="-5%" y="-100%" width="110%" height="300%"><feGaussianBlur stdDeviation=".6"/></filter>' +
+           '<filter id="' + shade + 'b" x="-5%" y="-100%" width="110%" height="300%"><feGaussianBlur stdDeviation="2.6"/></filter>' +
+           '<clipPath id="' + clip + '"><rect x="-20" y="-40" width="' + (W + 40) + '" height="' + (H + 40) + '"/></clipPath>';
+    var shadowShape;
+    if (rim) {
+      /* the paper's core, 0.35–2px proud of the printed edge, uneven */
+      var rr = mulberry(el.__seed ^ 0x9E37), ph = rr() * 6.28, run = 0;
+      var lift = function (i) {
+        run = run * 0.72 + rr() * 0.5;
+        return 0.35 + 0.8 * (1 + Math.sin(pts[i][0] / 41 + ph)) * 0.5 + run * 0.7;
+      };
+      shadowShape = pathOf(pts, W, H, lift);
+    }
+    var body = pathOf(pts, W, H);
+    shadowShape = shadowShape || body;
+    out += '<g class="tear__lift" clip-path="url(#' + clip + ')">' +
+             '<path d="' + shadowShape + '" transform="translate(0,-3)" fill-opacity=".13" filter="url(#' + shade + 'b)"/>' +
+             '<path d="' + shadowShape + '" transform="translate(0,-1)" fill-opacity=".24" filter="url(#' + shade + 'a)"/>' +
+           '</g>';
+    if (rim) out += '<path class="tear__rim" d="' + shadowShape + '"/>';
+    /* A PATTERNED SHEET (the Shamrock FAQ's stripes): a flat fill would
+       stop the pattern dead at the edge, so the sheet is cut from the
+       owner's own background instead — an HTML layer wearing it, masked
+       to the torn shape. On an --up tear the layer turns back the other
+       way so the pattern stays the right way up, and its mask turns with
+       it. */
+    var pattern = owner && getComputedStyle(owner).backgroundImage;
+    pattern = pattern && pattern.indexOf('gradient') > -1 ? pattern : '';
+    if (!pattern) {
+      out += '<path d="' + body + '"' + (grain ? ' filter="url(#' + id + ')"' : '') + '/>';
+    }
+    out += '</svg>';
+    if (pattern) {
+      var up = el.classList.contains('tear--up');
+      var mask = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + (H + 2) + '" preserveAspectRatio="none">' +
+        '<path d="' + body + '"' + (up ? ' transform="rotate(180 ' + W / 2 + ' ' + H / 2 + ')"' : '') + '/></svg>';
+      var url = 'url("data:image/svg+xml,' + encodeURIComponent(mask) + '")';
+    }
+    el.innerHTML = out;
+    if (pattern) {
+      /* set as properties, not a style="" string: the mask's url("…")
+         quotes would end the attribute */
+      var sheet = document.createElement('span');
+      sheet.className = 'tear__sheet';
+      sheet.style.backgroundColor = getComputedStyle(owner).backgroundColor;
+      sheet.style.backgroundImage = pattern;
+      ['webkitMask', 'mask'].forEach(function (k) { sheet.style[k] = url + ' 0 0 / 100% 100% no-repeat'; });
+      if (up) sheet.style.transform = 'rotate(180deg)';
+      el.appendChild(sheet);
+    }
+  }
+  /* THE ARRIVAL (12/18/26). A lazy photo that is still downloading when
+     its section scrolls in used to pop in, whole, a beat later. Now it
+     fades up over .5s as it lands. Only pictures that are NOT already
+     loaded are touched, and the class comes off on error too, so this
+     can never hide a picture that is ready or leave one hidden. Reduced
+     motion: the CSS drops the fade, the picture just appears. */
+  function arrive() {
+    [].forEach.call(document.querySelectorAll('img[loading="lazy"]'), function (img) {
+      if (img.complete) return;
+      img.classList.add('is-arriving');
+      function done() { img.classList.remove('is-arriving'); }
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    });
+  }
+  function tears() {
+    var all = document.querySelectorAll('.tear');
+    [].forEach.call(all, drawTear);
+    if (!window.ResizeObserver) return;
+    var queued = false;
+    var ro = new ResizeObserver(function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; [].forEach.call(document.querySelectorAll('.tear'), drawTear); });
+    });
+    [].forEach.call(all, function (el) { ro.observe(el); });
   }
 
   /* ---------------------------------------------------------
@@ -1184,16 +761,26 @@
     /* Hold the box at the FINAL string's width. The figure is centred, so
        without this every digit that appears re-centres the whole line and
        the number twitches sideways the entire way up. min-width (not
-       width) so a narrow viewport can still grow the box. */
+       width) so a narrow viewport can still grow the box.
+       12/22/26: the lock was a fixed px figure, and it could go stale —
+       measured in the fallback face before the real one arrived, or mid-
+       reveal (getBoundingClientRect counts transforms) — leaving a box
+       far wider than a phone, with the figure centred inside it and
+       hanging off the right edge. Now it is measured as layout width
+       (offsetWidth ignores transforms), held in em so it follows the
+       font size, capped at the container (min(…, 100%)), and released
+       the moment the count ends, so at rest nothing is locked at all. */
     function lockWidth(item) {
       var el = item.el, prev = el.textContent;
+      if (item.done) return;
       el.style.display = 'inline-block';
       el.style.minWidth = '';
       el.textContent = fmt(item, item.target);
-      var w = el.getBoundingClientRect().width;
+      var w = el.offsetWidth, fs = parseFloat(getComputedStyle(el).fontSize) || 16;
       el.textContent = prev;
-      el.style.minWidth = Math.ceil(w) + 'px';
+      el.style.minWidth = 'min(' + (w / fs + 0.02).toFixed(3) + 'em, 100%)';
     }
+    function release(item) { item.done = true; item.el.style.minWidth = ''; }
     function lockAll() { [].forEach.call(items, lockWidth); }
 
     lockAll();
@@ -1222,7 +809,7 @@
           last = v; painted = ts;
         }
         if (p < 1) requestAnimationFrame(frame);
-        else item.el.textContent = fmt(item, item.target);   /* exact, always */
+        else { item.el.textContent = fmt(item, item.target); release(item); }   /* exact, always */
       }
       requestAnimationFrame(frame);
       /* Belt and braces. rAF stops in a background tab and is throttled
@@ -1233,6 +820,7 @@
          happens to the frame loop. */
       setTimeout(function () {
         item.el.textContent = fmt(item, item.target);
+        release(item);
       }, DUR + 400);
     }
 
@@ -1272,6 +860,71 @@
      an IntersectionObserver misses elements that are scrolled past between
      ticks. Worst case here is only a missed strike, but there is no reason
      to keep two different answers to the same question in one file. */
+  /* THE PILE (bss.css, "THE PILE"). On a phone a .pile row of polaroids
+     stacks with position:sticky — that part is pure CSS. This only marks
+     each print .is-landed once it reaches its place on the pile, and the
+     one beneath it .is-buried, so the CSS can settle one and sink the
+     other. "Reached its place" is worked out from the ROW's position and
+     each print's place in the flow, never from the print's own box: the
+     print is tilted and scaled, so its bounding box is not where it sits.
+     Does nothing above 560px or under reduced motion, and lets go of
+     every class when the screen widens. */
+  function pile() {
+    var rows = [].slice.call(document.querySelectorAll('.pile'));
+    if (!rows.length || !window.matchMedia) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var phone = window.matchMedia('(max-width:560px) and (min-height:540px)');
+    var layout = [];
+
+    function measure() {
+      layout = rows.map(function (row) {
+        var kids = [].slice.call(row.children), y = 0;
+        return kids.map(function (el, i) {
+          var cs = getComputedStyle(el);
+          if (i) y += parseFloat(cs.marginTop) || 0;
+          var at = { el: el, flow: y, top: parseFloat(cs.top) || 0 };
+          y += el.offsetHeight;
+          return at;
+        });
+      });
+    }
+    function clear() {
+      rows.forEach(function (row) {
+        row.classList.remove('is-piling');
+        [].forEach.call(row.children, function (el) { el.classList.remove('is-landed', 'is-buried'); });
+      });
+    }
+    var ticking = false;
+    function check() {
+      ticking = false;
+      if (!phone.matches) return;
+      rows.forEach(function (row, r) {
+        var rowTop = row.getBoundingClientRect().top, items = layout[r] || [];
+        items.forEach(function (it, i) {
+          var landed = rowTop + it.flow <= it.top + 0.5;
+          var next = items[i + 1];
+          var buried = !!next && rowTop + next.flow <= next.top + 0.5;
+          it.el.classList.toggle('is-landed', landed);
+          it.el.classList.toggle('is-buried', buried);
+        });
+      });
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+    function sync() {
+      if (phone.matches) {
+        rows.forEach(function (row) { row.classList.add('is-piling'); });
+        measure(); check();
+      } else clear();
+    }
+    sync();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', sync);
+    if (phone.addEventListener) phone.addEventListener('change', sync);
+    /* heights change once the pictures and the real faces arrive */
+    window.addEventListener('load', sync);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+  }
+
   function ignite() {
     var reduced = window.matchMedia &&
                   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1462,7 +1115,7 @@
     logo:      '/images/cursors/logo.svg'
   };
   var CURSOR_FOR = {
-    home:      'snowflake',
+    home:      'clover',      /* the headline event's — Shamrock since 12/18/26 */
     halloween: 'ghost',
     shamrock:  'clover',
     christmas: 'snowflake'
@@ -1593,7 +1246,13 @@
        flat strip with no grain between two grainy fields, which is exactly
        the grey seam it was supposed to avoid. */
     if (f) {
-      var lastSection = document.querySelector('main > section:last-of-type');
+      /* the last block of the page, looking inside a skin wrapper
+         (<div data-skin>) — the homepage closes on one since 12/18/26 */
+      var mainEl = document.querySelector('main');
+      var lastBlock = mainEl && mainEl.lastElementChild;
+      while (lastBlock && lastBlock.tagName === 'DIV' && lastBlock.hasAttribute('data-skin')) lastBlock = lastBlock.lastElementChild;
+      var lastSection = lastBlock && lastBlock.tagName === 'SECTION' ? lastBlock :
+                        document.querySelector('main > section:last-of-type');
       var ftr = f.querySelector('.ftr');
       if (lastSection && ftr) {
         var above = getComputedStyle(lastSection).backgroundColor;
@@ -1603,30 +1262,13 @@
         /* A page whose last section is a white band already closes on its
            own torn edge in the markup. Adding a second one here stacks two
            tears, ~50px of ragged edge, instead of one seam. */
-        var mainEl = document.querySelector('main');
-        var endsInTear = mainEl && mainEl.lastElementChild &&
-                         mainEl.lastElementChild.classList.contains('tear');
+        var endsInTear = lastBlock && lastBlock.classList.contains('tear');
         if (above !== below && !endsInTear) {
           ftr.insertAdjacentHTML('beforebegin',
             '<span class="tear tear--down" style="--tear-fill:var(--ink-deep)"></span>');
         }
       }
     }
-
-    /* Happening Now: the switcher draws the grid it controls. Anywhere
-       else (the homepage) the grid is drawn once, on the month today is
-       in, under a plain label. */
-    var sw = document.querySelector('[data-month-switch]');
-    var swCal = sw && document.querySelector('[data-calendar]');
-    if (sw && swCal) monthSwitch(sw, swCal);
-    [].forEach.call(document.querySelectorAll('[data-calendar]'), function (el) {
-      if (el === swCal) return;
-      el.innerHTML = calendar(MONTH);
-      decorate(el);
-    });
-    [].forEach.call(document.querySelectorAll('[data-month-label]'), function (el) {
-      el.textContent = MONTH.label;
-    });
 
     [].forEach.call(document.querySelectorAll('[data-partners]'), partners);
 
@@ -1640,9 +1282,8 @@
         [].forEach.call(document.querySelectorAll('[data-ticket]'), ticket);
       });
     }
-    [].forEach.call(document.querySelectorAll('.tear'), function (el) {
-      if (!el.firstElementChild) el.insertAdjacentHTML('beforeend', TEAR);
-    });
+    tears();
+    arrive();
     /* Tells the pre-paint guard in every <head> that the script arrived, so
        it does not strip .has-js and un-hide everything. Set before the
        work below, not after — a throw further down must not look like a
@@ -1651,6 +1292,7 @@
 
     reveal();
     countUp();
+    pile();
     drop();
     ignite();
     cursor();

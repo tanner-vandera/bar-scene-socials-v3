@@ -9,7 +9,7 @@ SITE = 'https://www.barscenesocials.com'
 # Cache-bust token for assets replaced UNDER THEIR EXISTING NAME. Kept in
 # step with the stylesheets by bin-bump.sh, which rewrites every ?v= in the
 # HTML; the value here only matters when this script regenerates the block.
-ASSET_V = '1797470419'
+ASSET_V = '1798051573'
 TIX  = 'https://www.ticketsignup.io/TicketEvent/HauntedBarHopOnBrady'
 IG   = 'https://www.instagram.com/barscenesocials/'
 
@@ -84,16 +84,15 @@ HAUNTED_DESC = ("Milwaukee's only Halloween bar crawl on Brady Street. Fourteen 
 
 PAGES = {
  'index.html': dict(
-   # The share card follows the headline event (12 Bars from 11/2/26):
-   # default.jpg is a Halloween frame, and a link pasted into a group chat
-   # in December should not open on Spider-Men. Back to 'default' after.
-   url='/', slug='12barsofchristmas',
+   # The share card follows the headline event: 12 Bars from 11/2/26,
+   # Shamrock Shuffle from 12/18/26 (the homepage now leads with it).
+   # default.jpg is a Halloween frame — don't fall back to it mid-season.
+   url='/', slug='shamrockshuffle',
    title="Bar Scene Socials — Milwaukee's Most Anticipated Bar Crawls",
-   # Leads with whichever event is on sale — 12 Bars from 11/2/26. Since
-   # 12/16/26 nothing is: 12 Bars is a wrap and Shamrock is not on sale
-   # yet, so it says both, with no price.
-   desc=("Milwaukee's bar crawls. 12 Bars of Christmas 2026 was a wrap — thanks for raising a mug "
-         "for Toys for Tots. Next up: Shamrock Shuffle 18 on 3/6/27. 21+."),
+   # Leads with the headline event. Shamrock is not on sale yet, so no
+   # price and no "tickets" — just the date.
+   desc=("Milwaukee's bar crawls. Next up: the 18th annual Shamrock Shuffle, Wisconsin's biggest "
+         "St. Patrick's Day party. 3/6/27, four streets. Early bird from 1/3. 21+."),
    ogtype='website',
    ld=[{"@context":"https://schema.org","@graph":[
         ORG,
@@ -153,13 +152,20 @@ PAGES = {
  'shamrockshuffle.html': dict(
    url='/shamrockshuffle', slug='shamrockshuffle',
    title="Shamrock Shuffle #18 — Milwaukee St. Patrick's Bar Crawl",
-   desc=("Saturday 3/6/27 in Milwaukee — the eighteenth Shamrock Shuffle, the crawl that started "
-         "Bar Scene Socials. Not on sale yet. 21+."),
+   desc=("Wisconsin's biggest St. Patrick's Day party: the 18th annual Shamrock Shuffle, "
+         "3/6/27, noon–6pm on four Milwaukee streets. Early bird from 1/3. 21+."),
    ogtype='article',
-   # same as Christmas — date only, so endDate is the same day.
-   ld=[event("Shamrock Shuffle #18","shamrockshuffle","2027-03-06","2027-03-06",
-        place(), "Milwaukee's Shamrock Shuffle bar crawl, eighteenth year. Green shirts, ten-plus "
-                 "bars and a patio you will not leave. 21+.")]),
+   # Noon–6pm (the page's date line). 3/6/27 is still CST, -06:00 — US
+   # DST starts 3/14/27. No offers until the ticket links are live (trap 2
+   # in README "Search & sharing": a fake InStock offer is worse than none).
+   ld=[event("Shamrock Shuffle #18","shamrockshuffle",
+        "2027-03-06T12:00:00-06:00","2027-03-06T18:00:00-06:00",
+        place(name="Brady Street, Water Street, 3rd St. / MLK Dr. and Walker's Point, Milwaukee"),
+        "The 18th annual Shamrock Shuffle, the biggest St. Patrick's Day party in Wisconsin. "
+        "Pick one of four streets — Brady, Water, 3rd St. / MLK Dr. or Walker's Point. Every "
+        "ticket includes a t-shirt, a Jameson passport lanyard with food and drink specials, no "
+        "cover at participating bars, and a donation to local Milwaukee charities, which the "
+        "Shuffle has raised over $133,000 for since 2010. 21+.")]),
 
  'tickets.html': dict(
    url='/tickets', slug='12barsofchristmas',
@@ -168,12 +174,12 @@ PAGES = {
    # Milwaukee 12/12/26" with the $15.63 / $52.67 prices.
    title="Tickets — Bar Scene Socials, Milwaukee Bar Crawls",
    desc=("Nothing on sale right now: 12 Bars of Christmas 2026 was a wrap. Shamrock Shuffle 18 "
-         "is Saturday 3/6/27 in Milwaukee — not on sale yet. 21+."),
+         "is Saturday 3/6/27 in Milwaukee — early bird tickets from 1/3. 21+."),
    ogtype='website', ld=[]),
 
  'happeningnow.html': dict(
    url='/happeningnow', slug='default',
-   title="Happening Now — Milwaukee Events, November & December 2026",
+   title="Happening Now — Milwaukee Events Calendar",
    desc=("A very short answer to “is anything on in Milwaukee?” — what is worth leaving "
          "the house for this month, picked by the people who run the bar crawls."),
    ogtype='website', ld=[]),
