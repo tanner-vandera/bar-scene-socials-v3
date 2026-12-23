@@ -137,6 +137,14 @@ html:has(> body[data-skin="shamrock"]){scrollbar-color:#457637 #FFFDF2}
 .sk-light{background:var(--sk-ground)}
 .sk-mint{background:var(--sk-ground-2)}
 .sk-stripe{background:repeating-linear-gradient(90deg,var(--sk-ground-2) 0 56px,var(--sk-stripe) 56px 112px)}
+/* the same two mints run across rather than down ("Shuffle ticket
+   includes", 12/23/26) */
+.sk-stripe--h{background:repeating-linear-gradient(180deg,var(--sk-ground-2) 0 56px,var(--sk-stripe) 56px 112px)}
+/* Flag orange as a whole band ("What it'll look like", 12/23/26). It
+   takes .sk-light's tokens and puts every line of type in the near-black
+   green: 5.9:1 on #FF863A, where the softer --sk-ink-2 would fall short. */
+.sk-orange{background:var(--sk-pop); --text-2:var(--sk-ink); --text-3:var(--sk-ink); color:var(--sk-ink)}
+.sk-orange .taped{box-shadow:3px 5px 0 rgba(23,48,26,.28)}
 .sk-deep{
   --paper:var(--sk-deep); --paper-2:var(--sk-deep-2); --paper-3:var(--sk-deep-2);
   --ink:var(--sk-deep-ink); --ink-deep:var(--sk-deep-2);
