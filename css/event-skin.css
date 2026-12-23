@@ -108,7 +108,7 @@
 [data-skin="shamrock"] [data-pick="third"]  {--pick:#23873A; --pick-ink:#FFFFFF; --pick-text:#1E7433}  /* white 4.6, display only */
 [data-skin="shamrock"] [data-pick="brady"]  {--pick:#9BCF45; --pick-ink:#17301A; --pick-text:#4E7A17}  /* 7.7 */
 [data-skin="shamrock"] [data-pick="water"]  {--pick:#F47B2A; --pick-ink:#17301A; --pick-text:#B4500F}  /* 5.2 */
-[data-skin="shamrock"] [data-pick="walkers"]{--pick:#F2B62A; --pick-ink:#17301A; --pick-text:#8A6200}  /* 7.8 */
+[data-skin="shamrock"] [data-pick="walkers"]{--pick:#F4A419; --pick-ink:#17301A; --pick-text:#8A5600}  /* 6.9; 12/23/26 richer, more orange gold */
 
 /* ============================================================
    2. SURFACES — the event's grounds, as house tokens
