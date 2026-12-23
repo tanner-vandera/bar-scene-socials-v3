@@ -142,6 +142,13 @@ html:has(> body[data-skin="shamrock"]){scrollbar-color:#457637 #FFFDF2}
 .sk-stripe{background:repeating-linear-gradient(90deg,var(--sk-ground-2) 0 56px,var(--sk-stripe) 56px 112px)}  /* no band uses it since 12/23/26 */
 /* the headline cream as a whole band (12/23/26) */
 .sk-beige{background:var(--sk-beige)}
+/* The house near-black inside the skin: the Event partners band, so it
+   matches the partners band on 12 Bars and Haunted. The skin re-points
+   --paper and --ink, so this puts the house values back. */
+.sk-black{
+  --paper:#111110; --ink:#F8F8F6; --text:#F8F8F6; --text-2:rgba(248,248,246,.72); --text-3:rgba(248,248,246,.6);
+  position:relative; isolation:isolate; background:#111110; color:var(--text-2);
+}
 .sk-deep{
   --paper:var(--sk-deep); --paper-2:var(--sk-deep-2); --paper-3:var(--sk-deep-2);
   --ink:var(--sk-deep-ink); --ink-deep:var(--sk-deep-2);
