@@ -467,6 +467,17 @@ html.sk-reviewing .sk-review-only{display:block !important; outline:2px dashed r
 .sk-district{scroll-margin-top:calc(var(--hdr-h, 80px) + 24px)}
 
 /* the one sharp accent: a selling-out notice */
+/* The early-bird line (onsale only). Set as type, not a pill: a filled
+   rounded shape on this page means "press me" (.btn--sk is that exact
+   orange), and this is information, not an action (12/23/26). Script
+   word, plain line, the price in the event face. */
+.sk-early{
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline;
+  column-gap:.55em; row-gap:2px; margin:0 auto clamp(30px,3.6vw,46px); text-align:center;
+  font:500 clamp(16px,1.4vw,19px)/1.2 var(--body); color:var(--sk-deep-ink);
+}
+.sk-early .scr{font-size:clamp(30px,2.8vw,40px); line-height:1; color:var(--sk-pop)}
+.sk-early b{font:400 clamp(30px,2.8vw,40px)/1 var(--sk-display); color:var(--sk-deep-hi); letter-spacing:.01em}
 .sk-notice{display:inline-block; margin:0 auto clamp(26px,3.2vw,40px); padding:12px 20px; border-radius:999px; background:var(--sk-pop); color:var(--sk-ink); font:700 15px/1.3 var(--body); text-align:center}
 .sk-center{text-align:center}
 

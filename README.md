@@ -996,8 +996,8 @@ every bit of it off.
 | Season | What the page says |
 |---|---|
 | `save` (now) | Not on sale yet; follow on Instagram; each district "Drops soon" |
-| `onsale` | On sale now; a ticket and a price on each district |
-| `selling` | "Two districts left"; Water and Brady stamped "Sold out" in the picker and crossed off the four-areas list |
+| `onsale` | On sale now; "Early bird tickets through January: $19.50" under the headline; a ticket and the $19.50 early-bird price on each district |
+| `selling` | "Two districts left"; Water and Brady stamped "Sold out" in the picker and priced at the $35 placeholder (after the early bird) |
 | `dayof` | Happening today; each district links to its specials |
 | `recap` | That's a wrap on #18; see the photos |
 

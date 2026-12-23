@@ -74,7 +74,9 @@ window.BSS_BOARD = {
 
     /* ── OURS ─────────────────────────────────────────────── */
     { id: 'bss-shamrock-ticket-drop-2027', sticker: 'drop', date: '2027-01-03', name: 'Shamrock Shuffle 18 — Ticket Drop', where: 'barscenesocials.com', cat: 'ours', priority: 1,
-      href: '/shamrockshuffle', note: 'Tickets go on sale for Shamrock Shuffle 18 (3/6/27).' },
+      href: '/shamrockshuffle', note: 'Tickets go on sale for Shamrock Shuffle 18 (3/6/27). Early bird $19.50 through January.' },
+    { id: 'shamrock-earlybird-2027', date: '2027-01-03', end: '2027-01-31', name: 'Shamrock Shuffle early bird', where: '$19.50 · four districts', cat: 'ours',
+      href: '/shamrockshuffle' },
       /* TODO: add `time` once the release time is set */
     { id: 'shamrock-2027', sticker: 'clover', date: '2027-03-06', time: '12–6pm', name: 'Shamrock Shuffle 18', where: 'Four districts · 21+', cat: 'ours', priority: 1,
       href: '/shamrockshuffle', cta: 'See the districts', img: 'shamrock-shuffle-card.jpg', note: 'Save the date' },
