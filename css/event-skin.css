@@ -718,6 +718,10 @@ html.sk-reviewing .sk-review-only{display:block !important; outline:2px dashed r
    here that token is the lime, 4.7:1 on bare pub green and far more on
    the plate */
 .sk-shot{--green-on:var(--sk-deep-hi)}
-[data-skin] .sk-shot .stat__cap{color:var(--sk-deep-ink)}
+[data-skin] .sk-shot .stat__cap{color:var(--sk-deep-ink); max-width:none; text-wrap:balance}  /* one line where it fits (12/23/26: the caption is now the old label) */
 /* the burst over a photograph: lime, orange and cream (kelly would sink) */
 .sk-shot .sk-burst i:nth-child(3n){--c:var(--sk-deep-ink)}
+
+/* "18TH ANNUAL" in the hero: the ordinal in small caps, sitting on the
+   baseline with the cap height of the line's smaller letters (12/23/26) */
+.sk-th{font-size:.66em; letter-spacing:.02em; vertical-align:baseline}
