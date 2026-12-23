@@ -619,4 +619,4 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
 
 /* "18TH ANNUAL" in the hero: the ordinal in small caps, top-aligned
    with the figures like a printed superscript (12/23/26) */
-.sk-th{font-size:.66em; letter-spacing:.02em; position:relative; top:-.21em}  /* lifted by the cap-height gap (measured: Jomhuria, .66em) so its top meets the top of the 18 */
+.sk-th{font-size:.66em; letter-spacing:.02em; vertical-align:.21em}  /* raised by the cap-height gap (measured: Jomhuria, .66em) so its top meets the top of the 18. NOT position:relative + top: the hero line paints its letters with background-clip:text, and a positioned span is painted on its own layer outside that clip, so on phones it vanished (12/23/26) */
