@@ -67,10 +67,12 @@
   /* SHAMROCK SHUFFLE 18 SPONSORS (owners, 2026-12-23). Green T is Saint
      Brady's (the Haunted strip's file). guinness.png is the owner's
      logo turned white. A partner with no src would show as its name in
-     the display face (.partners__name). */
+     the display face (.partners__name). Miller Lite and Jameson run a
+     step larger here than in the 12 Bars list, to sit optically level
+     with the Guinness and Green T marks (12/23/26). */
   var SHAMROCK_PARTNERS = [
-    { id:'millerlite', name:'Miller Lite', src:'millerlite.png', k:1.15, w:285, h:205 },
-    { id:'jameson',    name:'Jameson',     src:'jameson.png',    k:1,    w:755, h:430 },
+    { id:'millerlite', name:'Miller Lite', src:'millerlite.png', k:1.3,  w:285, h:205 },
+    { id:'jameson',    name:'Jameson',     src:'jameson.png',    k:1.15, w:755, h:430 },
     { id:'guinness',   name:'Guinness',    src:'guinness.png',   k:1.15, w:680, h:347 },
     { id:'suncruiser', name:'Sun Cruiser', src:'suncruiser.png', k:.98,  w:960, h:430 },
     { id:'greent',     name:'Saint Brady Green T', src:'saintbrady.png', k:.84, w:1142, h:416 }
