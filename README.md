@@ -630,7 +630,8 @@ FigJam-style craft on top; inside the paper it stays as legible as before.
 
     None sits over anything to read or tap.
 - **Seams:** the neighbouring sheets tear over the cork (homepage: the
-  events row above, Featured Bars below; Happening Now: the paper below).
+  FAQ's cream above, the Shamrock close's green below; Happening Now: the
+  paper below).
 
 Fixed along the way:
 - **Clipped chip text:** a clamped chip name could show a sliver of its third
@@ -1057,9 +1058,9 @@ The owners' notes, on both the homepage and /shamrockshuffle:
   district cards). The cream "what this is" section — the four clovers
   and the hidden "Proudly benefiting" charity list — came off; its copy
   moved onto the tickets section. The charity block is in git history
-  (before 2026-12-23) for when the 2027 list is confirmed. Its styles
-  (`.sk-areas`, `.sk-benefit` in css/event-skin.css) are left in place
-  for that.
+  (before 2026-12-23) for when the 2027 list is confirmed, styles
+  (`.sk-areas`, `.sk-benefit`) included — they were cleared out of
+  css/event-skin.css in the pre-publish pass.
 - **The tickets section copy no longer changes by season.** The four
   stage lines under its headline came off by request.
 - **Headlines use the house pairing** — `d3 fx` with the last word in
@@ -1072,6 +1073,16 @@ The owners' notes, on both the homepage and /shamrockshuffle:
   "Your ticket includes".
 - **The homepage now carries the full ticket picker** (`id="districts"`),
   so its hero buttons point at `#districts` on the same page.
+- **Homepage order (2026-12-23):** hero, ribbon, tickets, Shuffle ticket
+  includes, A Milwaukee Tradition (photos), Event partners, the $133,000+
+  charity band, FAQ's, the Happening Now calendar, "So, are we shuffling?".
+  The events row ("Milwaukee's most anticipated bar crawls") and Featured
+  bars came off; /featured, /12barsofchristmas and /hauntedbarhop are still
+  in the nav. The FAQ is a hand-kept copy of /shamrockshuffle#faq —
+  change one, change both.
+- **Partners strip:** `SHAMROCK_PARTNERS` in js/bss.js (Miller Lite,
+  Jameson, Guinness, Sun Cruiser, Saint Brady Green T), on the house black
+  like the other events' strips.
 
 ## Seams, buttons and polish (2026-12-18)
 
@@ -1319,13 +1330,16 @@ links to. It was "What's worth leaving for".
   the 12th; the Brady Street page says "raised over $20,000" where the other
   two and this site say $22,000.
 - **What becomes of the Haunted page** now that the crawl has happened.
-- **Shamrock, from the owners** (see "Event skins"): the real logo art (or
-  clear self-hosting Shrikhand), the start and finish time, which district
-  gets which lanyard colour, the district copy and bar counts, prices, the
-  2027 charity list (hidden until then), the lanyard sponsor and music
-  lineup, check-in and transfer policy, and the sale date. And more
-  photographs: the page has four Shamrock pictures between the hero, three
-  prints and the photo band, so one print is a crop of the hero.
+- **Shamrock, before early bird opens on 1/3/27:**
+  - the four TicketSignup links. Every ticket button still points at
+    `#districts`; they only show in the on-sale seasons, so nothing is
+    broken while the page is on "Save the date".
+  - flip `<html data-season="save">` to `onsale` on index.html and
+    shamrockshuffle.html, and give the Event in bin-seo.py its offers.
+  - the regular price: the `selling` cards say $35, a placeholder.
+- **Shamrock, from the owners, later:** the pickup location (the FAQ says
+  TBD), the 2027 charity list, and whether Walker's Point needs its
+  cross-street (2nd & National came off the card with the district labels).
 - `images/og/default.jpg` says "Since 2018" over a Halloween frame. 12 Bars is
   in its thirteenth year (since 2013) and Shamrock its eighteenth, so "since
   2018" reads oddly next to them — worth checking with the owners.
