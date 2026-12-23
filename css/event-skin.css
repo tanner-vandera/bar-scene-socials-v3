@@ -245,7 +245,7 @@ html:has(> body[data-skin="shamrock"]){scrollbar-color:#457637 #FFFDF2}
     0 .08em 0 var(--sk-mark-edge), 0 .12em 0 var(--sk-mark-drop);
 }
 .sk-lockup__row{display:block; white-space:nowrap}
-.sk-lockup__row + .sk-lockup__row{margin-left:.5em}
+/* no stagger (12/23/26): "Shuffle!" used to step right by .5em, and with the -5deg tilt it read as off-centre under the hero's centred lines */
 /* the shamrock standing in for the "o" */
 .sk-o{
   /* the drawing fills most of its box, so the margins pull the
@@ -620,3 +620,50 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
 /* "18TH ANNUAL" in the hero: the ordinal in small caps, top-aligned
    with the figures like a printed superscript (12/23/26) */
 .sk-th{font-size:.66em; letter-spacing:.02em; vertical-align:.21em}  /* raised by the cap-height gap (measured: Jomhuria, .66em) so its top meets the top of the 18. NOT position:relative + top: the hero line paints its letters with background-clip:text, and a positioned span is painted on its own layer outside that clip, so on phones it vanished (12/23/26) */
+
+/* ============================================================
+   THE TICKETS PAGE (12/23/26) — /tickets leads with Shamrock
+   The card photo with the lockup over it on the left, the facts on
+   the right: headline, date line, what's in a ticket, the four
+   streets in their colours, the early-bird price and one button.
+   Stacks on phones, photo first. Nothing here changes by season.
+   ============================================================ */
+.sk-tix .pagehead{margin-bottom:clamp(22px,3vw,40px)}
+.sk-tix__grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,4.4vw,72px); align-items:start}
+.sk-tix__shot{position:relative; display:block; border-radius:18px; overflow:hidden; color:inherit; text-decoration:none; box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.sk-tix__shot .photo{border-radius:0; margin:0; aspect-ratio:4/5}
+.sk-tix__shot img{width:100%; height:100%; object-fit:cover}
+.sk-tix__shot img{transition:scale .7s var(--quart)}
+.sk-tix__shot::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,30,15,.1), rgba(10,30,15,.45)); pointer-events:none}
+.sk-tix__shot .sk-lockup{position:absolute; left:50%; top:50%; translate:-50% -50%; z-index:1; width:max-content; max-width:92%; font-size:clamp(46px,6.2vw,96px); text-align:center}
+@media (hover:hover){ .sk-tix__shot:hover img{scale:1.04} }
+.sk-tix__shot:focus-visible{outline:3px solid var(--sk-pop); outline-offset:4px}
+.sk-tix__body{display:grid; gap:clamp(16px,1.8vw,22px); justify-items:start}
+.sk-tix__body h2{margin:0; font-size:clamp(64px,6.9vw,104px); padding-left:.06em}  /* "St. Patrick's Day" holds one line in the half column; the pad keeps the script W's swash inside the shell */  /* "St. Patrick's Day" holds one line in the half column */
+.sk-tix__body .hero__meta{margin:0; color:var(--sk-deep-ink)}
+.sk-tix__body .lede{margin:0; max-width:46ch}
+.sk-tix__streets{list-style:none; margin:4px 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; width:100%; max-width:520px}
+.sk-tix__streets a{display:grid; grid-template-columns:auto 1fr; column-gap:12px; align-items:center; padding:12px 14px; border-radius:14px; background:var(--pick); color:var(--pick-ink); text-decoration:none; transition:translate .25s var(--ease), box-shadow .25s var(--ease)}
+.sk-tix__streets i{grid-row:span 2; width:28px; height:28px; background:currentColor; opacity:.85; rotate:-10deg; -webkit-mask:var(--sk-glyph) center/contain no-repeat; mask:var(--sk-glyph) center/contain no-repeat; transition:rotate .6s cubic-bezier(.3,1.35,.5,1)}
+.sk-tix__streets b{font:400 clamp(19px,1.7vw,23px)/1 var(--sk-display); text-transform:uppercase; letter-spacing:.01em}
+.sk-tix__streets small{font-size:13px; line-height:1.3; font-weight:600; opacity:.8}
+@media (hover:hover){
+  .sk-tix__streets a:hover{translate:0 -2px; box-shadow:0 8px 18px -10px rgba(0,0,0,.55)}
+  .sk-tix__streets a:hover i{rotate:350deg}
+}
+.sk-tix__streets a:focus-visible{outline:3px solid var(--sk-pop); outline-offset:2px}
+.sk-tix__price{margin:2px 0 0; display:grid; gap:2px}
+.sk-tix__price b{font:400 clamp(26px,2.4vw,34px)/1 var(--sk-display); text-transform:uppercase; color:var(--sk-lime)}
+.sk-tix__price span{font-size:14px; color:var(--text-2)}
+@media (max-width:860px){
+  .sk-tix__grid{grid-template-columns:minmax(0,1fr)}
+  .sk-tix__shot .photo{aspect-ratio:4/3}
+  .sk-tix__body h2{font-size:clamp(46px,15.4vw,104px)}  /* one line for "St. Patrick's Day" down to 320px */
+}
+@media (max-width:420px){
+  .sk-tix__streets{gap:8px}
+  .sk-tix__streets a{column-gap:9px; padding:11px 11px}
+  .sk-tix__streets i{width:22px; height:22px}
+  .sk-tix__streets b{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){ .sk-tix__shot img,.sk-tix__streets i{transition:none} }
