@@ -9,7 +9,7 @@ SITE = 'https://www.barscenesocials.com'
 # Cache-bust token for assets replaced UNDER THEIR EXISTING NAME. Kept in
 # step with the stylesheets by bin-bump.sh, which rewrites every ?v= in the
 # HTML; the value here only matters when this script regenerates the block.
-ASSET_V = '1798054145'
+ASSET_V = '1798054573'
 TIX  = 'https://www.ticketsignup.io/TicketEvent/HauntedBarHopOnBrady'
 IG   = 'https://www.instagram.com/barscenesocials/'
 
@@ -168,13 +168,12 @@ PAGES = {
         "Shuffle has raised over $133,000 for since 2010. 21+.")]),
 
  'tickets.html': dict(
-   url='/tickets', slug='12barsofchristmas',
-   # Since 12/16/26 nothing is on sale, so the title names no event and the
-   # description says so plainly. Was "Tickets — 12 Bars of Christmas,
-   # Milwaukee 12/12/26" with the $15.63 / $52.67 prices.
+   # Leads with Shamrock since 12/23/26, like the page itself. Was the
+   # 12 Bars share card and "Nothing on sale right now".
+   url='/tickets', slug='shamrockshuffle',
    title="Tickets — Bar Scene Socials, Milwaukee Bar Crawls",
-   desc=("Nothing on sale right now: 12 Bars of Christmas 2026 was a wrap. Shamrock Shuffle 18 "
-         "is Saturday 3/6/27 in Milwaukee — early bird tickets from 1/3. 21+."),
+   desc=("Shamrock Shuffle 18 tickets: Saturday 3/6/27, noon–6pm on four Milwaukee streets. "
+         "Early bird $19.50, January 3–31, fees included. 21+."),
    ogtype='website', ld=[]),
 
  'happeningnow.html': dict(

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tickets — Bar Scene Socials, Milwaukee Bar Crawls</title>
-<meta name="description" content="Nothing on sale right now: 12 Bars of Christmas 2026 was a wrap. Shamrock Shuffle 18 is Saturday 3/6/27 in Milwaukee — early bird tickets from 1/3. 21+.">
+<meta name="description" content="Shamrock Shuffle 18 tickets: Saturday 3/6/27, noon–6pm on four Milwaukee streets. Early bird $19.50, January 3–31, fees included. 21+.">
 <script>/* Hide the reveal groups BEFORE first paint — see README, "The reveal flash".
    Guarded twice: reduced motion never hides anything, and if bss.js has not
    booted within 2.5s the class is pulled back off so a failed script can
@@ -29,7 +29,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
 <!-- SEO:begin — generated, see README "Search & sharing" -->
 <link rel="canonical" href="https://www.barscenesocials.com/tickets">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/favicon.svg?v=1798054145" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=1798054573" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#111110">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -38,81 +38,94 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://www.barscenesocials.com/tickets">
 <meta property="og:title" content="Tickets — Bar Scene Socials, Milwaukee Bar Crawls">
-<meta property="og:description" content="Nothing on sale right now: 12 Bars of Christmas 2026 was a wrap. Shamrock Shuffle 18 is Saturday 3/6/27 in Milwaukee — early bird tickets from 1/3. 21+.">
-<meta property="og:image" content="https://www.barscenesocials.com/images/og/12barsofchristmas.jpg?v=1798054145">
+<meta property="og:description" content="Shamrock Shuffle 18 tickets: Saturday 3/6/27, noon–6pm on four Milwaukee streets. Early bird $19.50, January 3–31, fees included. 21+.">
+<meta property="og:image" content="https://www.barscenesocials.com/images/og/shamrockshuffle.jpg?v=1798054573">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Tickets — Bar Scene Socials, Milwaukee Bar Crawls">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tickets — Bar Scene Socials, Milwaukee Bar Crawls">
-<meta name="twitter:description" content="Nothing on sale right now: 12 Bars of Christmas 2026 was a wrap. Shamrock Shuffle 18 is Saturday 3/6/27 in Milwaukee — early bird tickets from 1/3. 21+.">
-<meta name="twitter:image" content="https://www.barscenesocials.com/images/og/12barsofchristmas.jpg?v=1798054145">
+<meta name="twitter:description" content="Shamrock Shuffle 18 tickets: Saturday 3/6/27, noon–6pm on four Milwaukee streets. Early bird $19.50, January 3–31, fees included. 21+.">
+<meta name="twitter:image" content="https://www.barscenesocials.com/images/og/shamrockshuffle.jpg?v=1798054573">
 <meta name="geo.region" content="US-WI">
 <meta name="geo.placename" content="Milwaukee">
 <!-- SEO:end -->
-<link rel="stylesheet" href="css/fonts.css?v=1798054145">
-<link rel="stylesheet" href="css/bss.css?v=1798054145">
+<link rel="stylesheet" href="css/fonts.css?v=1798054573">
+<link rel="stylesheet" href="css/bss.css?v=1798054573">
 <!-- the Shamrock card wears its event lockup (css/event-skin.css) -->
-<link rel="stylesheet" href="css/event-skin.css?v=1798054145">
+<link rel="stylesheet" href="css/event-skin.css?v=1798054573">
 </head>
 <body data-page="tickets">
 <div id="chrome-header"></div>
 <main>
-  <!-- ── JUST WRAPPED: 12 BARS OF CHRISTMAS ─────────────── -->
-  <section class="band band--paper2">
+  <!-- ── NEXT UP: SHAMROCK SHUFFLE (12/23/26) ────────────── -->
+  <!-- Shamrock leads the page: it is the next crawl and the only one that
+       will sell. The block says nothing that changes with the season (no
+       "on sale now", no "follow for the drop"), so it is right before
+       early bird opens on 1/3 and after: the one button and the street
+       names all go to the picker on /shamrockshuffle, which is the only
+       place the ticket links live. Styles: "THE TICKETS PAGE" in
+       css/event-skin.css. -->
+  <div data-skin="shamrock">
+  <section class="band sk-deep sk-tix">
+    <span class="sk-scatter" aria-hidden="true">
+      <i class="wide" style="--x:calc(100% - 120px); --y:6%; --s:110px; --r:18deg"></i>
+      <i style="--x:-40px; --y:62%; --s:120px; --r:-22deg"></i>
+      <i class="o wide" style="--x:calc(100% - 70px); --y:84%; --s:40px; --r:-10deg"></i>
+    </span>
     <div class="shell">
       <div class="pagehead pagehead--slim">
         <h1 class="d3 fx">All <em class="scr">tickets</em></h1>
       </div>
-
-      <!-- 12 Bars of Christmas, since 11/2/26 (was Haunted Bar Hop). The
-           print is last year's 12 Bars, so the caption can say so.
-           Since 12/16/26 the crawl has happened and NOTHING is on sale:
-           the sticker reads "That's a wrap", the lede is past tense, and
-           the three street stubs (Brady, Water, MLK & Third — $15.63 GA,
-           $52.67 team of four, pickup bars, bar lists) came off. They are
-           in git history for next December. This block stays at the top
-           until the next event goes on sale and takes it over. -->
-      <div class="cols c-wide-right" data-reveal style="align-items:start">
-        <div class="taped tilt-1">
-          <div class="photo ar-1">
-            <img src="images/12bars-of-christmas-polaroid.jpg"
-                 alt="Someone dancing in the middle of the bar in Christmas pyjamas, arms up, the room going with them" loading="lazy" decoding="async" width="900" height="1170">
+      <div class="sk-tix__grid" data-reveal>
+        <a class="sk-tix__shot" href="/shamrockshuffle">
+          <div class="photo ar-43">
+            <img src="images/shamrock-shuffle-card.jpg" alt="" decoding="async" fetchpriority="high" width="1200" height="799">
           </div>
-          <span class="taped__cap">Last year</span>
-        </div>
-        <div class="stack stack--lg">
-          <div class="row" style="gap:10px">
-            <span class="sticker sticker--ghost sticker--flat">That&rsquo;s a wrap</span>
-            <span class="sticker sticker--ghost sticker--flat">Three streets</span>
-            <span class="sticker sticker--ghost sticker--flat">21+</span>
+          <span class="sk-lockup" aria-label="Shamrock Shuffle"><span class="sk-lockup__row" aria-hidden="true">Shamr<i class="sk-o"><b>o</b></i>ck</span><span class="sk-lockup__row" aria-hidden="true">Shuffle!</span></span>
+        </a>
+        <div class="sk-tix__body">
+          <div class="row" style="gap:8px">
+            <span class="sticker sticker--flat">Next up</span>
+            <span class="sticker sticker--flat">18th annual</span>
+            <span class="sticker sticker--flat">21+</span>
           </div>
-          <h2 class="d2 fx fx--red fx--split"><span class="ink ink--white">12 Bars of</span> <br><em class="scr ink ink--red">Christmas</em></h2>
-          <p class="lede" style="max-width:42ch">Saturday 12/12/26 was the thirteenth year &mdash; three streets, holiday mugs, lanyards full of specials and a donation to Toys for Tots with every ticket. Join us next year.</p>
-          <p class="small">Nothing is on sale right now. Shamrock Shuffle is next, on 3/6/27, with early bird tickets from January 3rd &mdash; see it on the <a href="/shamrockshuffle" style="color:var(--red-on)">event page</a>.</p>
+          <h2 class="d3 fx">Biggest<br>St.&nbsp;Patrick’s Day<br><em class="scr" style="text-transform:none">party</em> <em class="scr" style="text-transform:none">in</em> <em class="scr">Wisconsin</em></h2>
+          <p class="hero__meta">Saturday 3/6/27<span class="sep">·</span>Noon&ndash;6pm<span class="sep">·</span>Milwaukee</p>
+          <p class="lede">One ticket, one street. A Shamrock Shuffle t-shirt, a Jameson passport lanyard for food and drink specials, and no cover at participating bars on your street.</p>
+          <ul class="sk-tix__streets" aria-label="The four streets">
+            <li data-pick="brady"><a href="/shamrockshuffle#d-brady"><i aria-hidden="true"></i><b>Brady Street</b><small>East side</small></a></li>
+            <li data-pick="water"><a href="/shamrockshuffle#d-water"><i aria-hidden="true"></i><b>Water Street</b><small>Downtown</small></a></li>
+            <li data-pick="third"><a href="/shamrockshuffle#d-third"><i aria-hidden="true"></i><b>3rd St. / MLK Dr.</b><small>Downtown</small></a></li>
+            <li data-pick="walkers"><a href="/shamrockshuffle#d-walkers"><i aria-hidden="true"></i><b>Walker’s Point</b><small>South side</small></a></li>
+          </ul>
+          <p class="sk-tix__price"><b>Early bird $19.50</b><span>January 3–31, fees included</span></p>
+          <p style="margin:0"><a class="btn btn--sk" href="/shamrockshuffle#districts">Pick your street</a></p>
         </div>
       </div>
     </div>
   </section>
-  <!-- 12/18/26: the closing band is a deeper black than the band above;
-       a torn sheet of it, not a hard line, marks the step down -->
+  </div>
   <span class="tear tear--down" style="--tear-fill:var(--ink-deep)"></span>
-  <!-- ── NOT YET ON SALE ─────────────────────────────────── -->
+  <!-- ── PAST CRAWLS ─────────────────────────────────────── -->
+  <!-- Both 2026 crawls have happened; their pages are still up. 12 Bars'
+       three street stubs and prices are in git history (before 12/16/26)
+       for next December. -->
   <section class="band band--ink grain grain--dark">
     <div class="shell">
       <div class="row row--between" style="align-items:baseline; margin-bottom:clamp(24px,3vw,42px)">
         <div>
-          <h2 class="d3 fx">The rest <br>of the <em class="scr">season</em></h2></div>
+          <h2 class="d3 fx">Past <em class="scr">crawls</em></h2></div>
       </div>
       <div class="cols c-2" data-reveal>
-        <a class="event event--locked" href="/shamrockshuffle" data-skin="shamrock">
+        <a class="event event--locked" href="/12barsofchristmas">
           <div class="photo event__shot ar-169">
-            <img src="images/shamrock-shuffle-card.jpg" alt="" loading="lazy" decoding="async" width="1200" height="799">
-            <h3 class="event__title sk-lockup" aria-label="Shamrock Shuffle"><span class="sk-lockup__row" aria-hidden="true">Shamr<i class="sk-o"><b>o</b></i>ck</span><span class="sk-lockup__row" aria-hidden="true">Shuffle!</span></h3>
+            <img src="images/12bars-of-christmas-hero-2.jpg" alt="" loading="lazy" decoding="async" width="1365" height="1200">
+            <h3 class="event__title fx fx--red fx--split"><span class="ink ink--white">12 Bars of</span> <br><em class="scr ink ink--red">Christmas</em></h3>
           </div>
           <div class="event__meta">
-            <span class="tiny">3/6/27 · Milwaukee</span>
-            <span class="sticker sticker--ghost sticker--flat">Early bird 1/3</span>
+            <span class="tiny">12/12/26 · Three streets</span>
+            <span class="sticker sticker--ghost sticker--flat">That&rsquo;s a wrap</span>
           </div>
         </a>
         <a class="event event--locked" href="/hauntedbarhop">
@@ -137,6 +150,6 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
      deployment, so there is no key to configure and nothing to build.
      It 404s harmlessly on localhost — data only appears once deployed. -->
 <script defer src="/_vercel/insights/script.js"></script>
-<script src="js/bss.js?v=1798054145"></script>
+<script src="js/bss.js?v=1798054573"></script>
 </body>
 </html>
