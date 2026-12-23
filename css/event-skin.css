@@ -70,9 +70,9 @@
   --sk-stripe:     #F1F7EB;   /* the second stripe tone */
   /* The striped bands' own pair (12/23/26: "thicker, more saturated,
      more visible"). Deeper and further apart than the two mints above,
-     which stay as they are for the plain mint band. Ink is 11.9:1 on
+     which stay as they are for the plain mint band. Ink is 12.4:1 on
      the darker one. */
-  --sk-stripe-a:   #D3EAC1;
+  --sk-stripe-a:   #DAEECB;
   --sk-stripe-b:   #EEF7E5;
   --sk-ink:        #17301A;   /* 14.0:1 on cream, 12.3:1 on mint */
   --sk-ink-2:      #2F542A;   /* body copy: 8.5 on cream, 7.5 on mint */
@@ -142,10 +142,10 @@ html:has(> body[data-skin="shamrock"]){scrollbar-color:#457637 #FFFDF2}
 }
 .sk-light{background:var(--sk-ground)}
 .sk-mint{background:var(--sk-ground-2)}
-.sk-stripe{background:repeating-linear-gradient(90deg,var(--sk-stripe-a) 0 96px,var(--sk-stripe-b) 96px 192px)}
+.sk-stripe{background:repeating-linear-gradient(90deg,var(--sk-stripe-a) 0 140px,var(--sk-stripe-b) 140px 280px)}
 /* the same two mints run across rather than down ("Shuffle ticket
    includes", 12/23/26) */
-.sk-stripe--h{background:repeating-linear-gradient(180deg,var(--sk-stripe-a) 0 96px,var(--sk-stripe-b) 96px 192px)}
+.sk-stripe--h{background:repeating-linear-gradient(180deg,var(--sk-stripe-a) 0 140px,var(--sk-stripe-b) 140px 280px)}
 /* Flag orange as a whole band ("What it'll look like", 12/23/26). It
    takes .sk-light's tokens and puts every line of type in the near-black
    green: 5.9:1 on #FF863A, where the softer --sk-ink-2 would fall short. */
