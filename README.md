@@ -1067,8 +1067,8 @@ The owners' notes, on both the homepage and /shamrockshuffle:
   skin's own face (the skin points `--display` at Lilita One). The
   charity figure keeps its label: it captions the number, it is not a
   section headline.
-- **"Shuffle ticket includes"** is the house 2x2 `.incl` block (The kit /
-  The bars / The party / The cause), the same structure as 12 Bars'
+- **"Shuffle ticket includes"** is the house 2x2 `.incl` block (Day of green /
+  The bars / The party / Giving back), the same structure as 12 Bars'
   "Your ticket includes".
 - **The homepage now carries the full ticket picker** (`id="districts"`),
   so its hero buttons point at `#districts` on the same page.
