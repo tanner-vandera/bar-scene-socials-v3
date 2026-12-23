@@ -92,7 +92,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
     </div>
     <div class="hero__scrim"></div>
     <div class="hero__inner">
-      <p class="hero__meta">The eighteenth annual</p>
+      <p class="hero__meta">The 18th annual</p>
       <!-- The event's lockup (css/event-skin.css, section 4) in place of the
            house's neon headline. "Shuffle!" sways — the skin's one motion. -->
       <h1 class="sk-lockup" aria-label="Shamrock Shuffle!">
@@ -119,55 +119,10 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
       <a class="btn btn--white" data-when="recap" href="#photos">See the photos</a>
     </div>
   </section>
-  <span class="tear tear--down" style="--tear-fill:var(--sk-ground)"></span>
-
-  <!-- ── WHAT THIS IS — the poster's info block ──────────── -->
-  <section class="band sk-light">
-    <span class="sk-scatter" aria-hidden="true">
-      <i class="wide" style="--x:4%; --y:16%; --s:92px; --r:-18deg"></i>
-      <i class="o wide" style="--x:9%; --y:34%; --s:40px; --r:24deg"></i>
-      <i class="k wide" style="--x:calc(96% - 78px); --y:22%; --s:78px; --r:16deg"></i>
-    </span>
-    <div class="shell">
-      <div class="sk-head sk-head--center" data-reveal>
-        <!-- "Est. 2010" is printed on the event's own shirt (images/
-             shamrock-shuffle-polaroid-3.jpg); 2010 to 2027 is the 18th. -->
-        <p class="sk-eyebrow">Est. 2010 · 18 years and counting</p>
-        <h2 class="sk-h2" style="max-width:16ch">Milwaukee’s biggest St.&nbsp;Patrick’s party</h2>
-        <p class="lede">Milwaukee’s most anticipated bar crawl celebration. Celebrate the Irish with a Milwaukee tradition like no other, bringing thousands together for drinks, music, friends, and unforgettable memories.</p>
-      </div>
-      <!-- THE FOUR AREAS — one clover each, in the district's colour, and
-           no rules between them: space does the separating (12/16 review:
-           "ditch the green lines"). Each name jumps to its card in the
-           picker below. District names and colours: the owners' brief
-           (12/9) — one orange, one golden, two greens. Which district gets
-           which colour is a placeholder until the lanyards are printed. -->
-      <div class="sk-areas">
-        <p class="sk-eyebrow">Shuffling across four areas</p>
-        <ul class="sk-areas__list" data-reveal>
-          <li data-pick="water" data-sold-when="selling"><a href="#d-water"><span class="sk-areas__clover" aria-hidden="true"></span><b>Water<br>Street</b><small class="sk-areas__gone">Sold out</small></a></li>
-          <li data-pick="third"><a href="#d-third"><span class="sk-areas__clover" aria-hidden="true"></span><b>Third<br>Street</b><small>MLK Drive</small><small class="sk-areas__gone">Sold out</small></a></li>
-          <li data-pick="brady" data-sold-when="selling"><a href="#d-brady"><span class="sk-areas__clover" aria-hidden="true"></span><b>Brady<br>Street</b><small class="sk-areas__gone">Sold out</small></a></li>
-          <li data-pick="walkers"><a href="#d-walkers"><span class="sk-areas__clover" aria-hidden="true"></span><b>Walker’s<br>Point</b><small>2nd &amp; National</small><small class="sk-areas__gone">Sold out</small></a></li>
-        </ul>
-      </div>
-      <!-- THE CHARITIES — HIDDEN FROM VISITORS until the owners confirm the
-           2027 list. These five were read off the 2026 poster, so they are
-           last year's, not this year's. .sk-review-only shows the block in
-           review (localhost or ?review) and nowhere else. To publish it:
-           confirm the names, then take the class off. -->
-      <div class="sk-benefit sk-review-only">
-        <p class="sk-eyebrow">Proudly benefiting <span class="sk-ph">hidden until the 2027 list is confirmed</span></p>
-        <ul class="sk-benefit__list">
-          <li>City Champs</li><li>Kinship</li><li>Boys &amp; Girls Club</li><li>MS Run the US</li><li>Westown Association</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+  <span class="tear tear--down" style="--tear-fill:var(--sk-deep)"></span>
   <!-- ── THE RIBBON — css/event-skin.css, section 11 ─────── -->
-  <!-- 12/18: no torn edge above it any more. The ribbon IS the seam: it
-       lies across the straight join of cream and green, and a torn edge
-       under it only peeked out at its low end. -->
+  <!-- The ribbon IS the seam: it lies across the join of the hero and
+       the green tickets section (12/23/26: hero, ribbon, tickets). -->
   <!-- Facts only, every one of them stated elsewhere on the page (hence
        aria-hidden). The run appears three times so the loop has no seam;
        edit all three together. -->
@@ -192,13 +147,13 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
       <i class="wide" style="--x:calc(100% - 96px); --y:9%; --s:140px; --r:22deg"></i>
     </span>
     <div class="shell">
+      <!-- 12/23/26: the cream "what this is" section came off and its copy
+           moved here, so the page runs hero, ribbon, tickets. The season
+           lines that used to sit under the headline went with it, by
+           request: this copy shows at every stage. -->
       <div class="sk-head sk-head--center" data-reveal>
-        <p class="sk-eyebrow">Pick your street</p>
-        <h2 class="sk-h2">Four shuffles, one very green Saturday</h2>
-        <p class="lede" data-when="save">Tickets drop on Instagram first. Every district is its own crawl with its own lanyard colour, so pick the one your crew wants.</p>
-        <p class="lede" data-when="onsale selling">One ticket gets you one district for the day. Your lanyard is that district’s colour, so bartenders know you’re with us.</p>
-        <p class="lede" data-when="dayof">Scan the QR on your lanyard for today’s specials on your street.</p>
-        <p class="lede" data-when="recap">Thanks for shuffling. See you on #19.</p>
+        <h2 class="d3 fx" style="max-width:15ch">Biggest St.&nbsp;Patrick’s Day party in <em class="scr">Wisconsin</em></h2>
+        <p class="lede">Milwaukee’s most anticipated bar crawl celebration. Celebrate the Irish with a Milwaukee tradition like no other, bringing thousands together for drinks, music, friends, and unforgettable memories.</p>
       </div>
       <div class="sk-center" data-when="selling"><p class="sk-notice">Pssst — Water and Brady are already gone</p></div>
       <div class="stubs sk-districts" data-reveal>
@@ -245,29 +200,39 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
   </section>
   <span class="tear tear--up" style="--tear-fill:var(--sk-deep)"></span>
 
-  <!-- ── WHAT YOU GET — the original landing page's three columns ── -->
+  <!-- ── SHUFFLE TICKET INCLUDES — the house's 2x2 .incl block, as on
+       12 Bars and Haunted (12/23/26) ── -->
   <section class="band sk-light" id="included">
     <div class="shell">
-      <div class="sk-head" data-reveal>
-        <p class="sk-eyebrow">Every ticket</p>
-        <h2 class="sk-h2">What you get</h2>
+      <div class="row row--between" style="align-items:baseline; margin-bottom:clamp(26px,3vw,44px)">
+        <div>
+          <h2 class="d3 fx">Shuffle ticket <em class="scr">includes</em></h2></div>
       </div>
-      <div class="sk-kit" data-reveal>
-        <div>
-          <span class="sk-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M11 4l-7 4 3 6 3-1.5V28h12V12.5l3 1.5 3-6-7-4c-.5 2.5-2.5 4-5 4s-4.5-1.5-5-4z"/></svg></span>
-          <h3 class="sk-h3">The kit</h3>
-          <ul><li>A Shamrock Shuffle t-shirt</li><li>A lanyard in your district’s colour, good for specials all afternoon <span class="sk-ph">sponsor tbd</span></li></ul>
-        </div>
-        <div>
-          <span class="sk-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M8 7h14l-1.6 20H9.6z"/><path d="M22 11h2.5a2.5 2.5 0 012.5 2.5v3a2.5 2.5 0 01-2.5 2.5H21.4"/><path d="M8 12h14"/></svg></span>
-          <h3 class="sk-h3">The bars</h3>
-          <ul><li>No cover at every participating bar in your district</li><li>Free water whenever you need to slow down</li></ul>
-        </div>
-        <div>
-          <span class="sk-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 24V8l14-3v16"/><circle cx="8.5" cy="24" r="3.5"/><circle cx="22.5" cy="21" r="3.5"/></svg></span>
-          <h3 class="sk-h3">The noise</h3>
-          <ul><li>Live Irish music and DJs across the districts <span class="sk-ph">lineup tbd</span></li><li>A donation to local charities, built into the price</li></ul>
-        </div>
+      <div class="incl" data-reveal>
+        <div class="incl__row">
+          <div><h3 class="h4">The kit</h3>
+            <ul>
+              <li>A Shamrock Shuffle t-shirt</li>
+              <li>A Jameson passport lanyard for food and drink specials</li>
+            </ul></div></div>
+        <div class="incl__row">
+          <div><h3 class="h4">The bars</h3>
+            <ul>
+              <li>No cover charges at participating bars on your street</li>
+              <li>Organized check-in</li>
+            </ul></div></div>
+        <div class="incl__row">
+          <div><h3 class="h4">The party</h3>
+            <ul>
+              <li><span>Live Irish music and DJs across the districts <span class="sk-ph">lineup tbd</span></span></li>
+              <li>Local photographers capturing the party</li>
+            </ul></div></div>
+        <div class="incl__row">
+          <div><h3 class="h4">The cause</h3>
+            <ul>
+              <li>Donation to local Milwaukee charities included</li>
+              <li>1000s of bar crawl friends</li>
+            </ul></div></div>
       </div>
     </div>
   </section>
@@ -277,8 +242,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
   <section class="band sk-mint" id="photos">
     <div class="shell">
       <div class="sk-head" data-reveal>
-        <p class="sk-eyebrow">Last March</p>
-        <h2 class="sk-h2">What it’ll look like</h2>
+        <h2 class="d3 fx">What it’ll look <em class="scr">like</em></h2>
       </div>
       <!-- Three real photographs from last year's Shuffle, all cropped to
            the same 3:4 portrait so they read as three prints off the same
@@ -341,8 +305,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
   <section class="band sk-stripe" id="faq">
     <div class="shell">
       <div class="sk-head sk-head--center" data-reveal>
-        <p class="sk-eyebrow">Good to know</p>
-        <h2 class="sk-h2">Before you shuffle</h2>
+        <h2 class="d3 fx">Before you <em class="scr">shuffle</em></h2>
       </div>
       <div class="sk-faq">
         <details><summary>When do tickets go on sale?</summary><div><p>The date drops on Instagram first. Follow <a href="https://www.instagram.com/barscenesocials/" target="_blank" rel="noopener noreferrer">@barscenesocials</a> and turn on post notifications. <span class="sk-ph">date tbd</span></p></div></details>

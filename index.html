@@ -80,7 +80,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
     </div>
     <div class="hero__scrim"></div>
     <div class="hero__inner">
-      <p class="hero__meta">The eighteenth annual</p>
+      <p class="hero__meta">The 18th annual</p>
       <!-- The event's lockup (css/event-skin.css, section 4) in place of the
            house's neon headline. "Shuffle!" sways — the skin's one motion. -->
       <h1 class="sk-lockup" aria-label="Shamrock Shuffle!">
@@ -102,71 +102,118 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
            ticket sells nothing itself; it takes you to the picker), the
            house's white button the rest of the time -->
       <a class="btn btn--white" data-when="save" href="https://www.instagram.com/barscenesocials/" target="_blank" rel="noopener noreferrer">Follow for the drop</a>
-      <a class="ticket ticket--flat" data-when="onsale selling" href="/shamrockshuffle#districts" data-ticket data-main="Get tickets" data-sub="Shamrock Shuffle · 3/6/27" data-date="3/6/27" data-fill="#FF863A"></a>
-      <a class="btn btn--white" data-when="dayof" href="/shamrockshuffle#districts">Today’s specials</a>
+      <a class="ticket ticket--flat" data-when="onsale selling" href="#districts" data-ticket data-main="Get tickets" data-sub="Shamrock Shuffle · 3/6/27" data-date="3/6/27" data-fill="#FF863A"></a>
+      <a class="btn btn--white" data-when="dayof" href="#districts">Today’s specials</a>
       <a class="btn btn--white" data-when="recap" href="/shamrockshuffle#photos">See the photos</a>
     </div>
   </section>
-  <span class="tear tear--down" style="--tear-fill:var(--sk-ground)"></span>
-  <section class="band sk-light">
-    <span class="sk-scatter" aria-hidden="true">
-      <i class="wide" style="--x:4%; --y:16%; --s:92px; --r:-18deg"></i>
-      <i class="o wide" style="--x:9%; --y:34%; --s:40px; --r:24deg"></i>
-      <i class="k wide" style="--x:calc(96% - 78px); --y:22%; --s:78px; --r:16deg"></i>
-    </span>
-    <div class="shell">
-      <div class="sk-head sk-head--center" data-reveal>
-        <!-- "Est. 2010" is printed on the event's own shirt (images/
-             shamrock-shuffle-polaroid-3.jpg); 2010 to 2027 is the 18th. -->
-        <p class="sk-eyebrow">Est. 2010 · 18 years and counting</p>
-        <h2 class="sk-h2" style="max-width:16ch">Milwaukee’s biggest St.&nbsp;Patrick’s party</h2>
-        <p class="lede">Milwaukee’s most anticipated bar crawl celebration. Celebrate the Irish with a Milwaukee tradition like no other, bringing thousands together for drinks, music, friends, and unforgettable memories.</p>
-      </div>
-      <!-- THE FOUR AREAS — one clover each, in the district's colour, and
-           no rules between them: space does the separating (12/16 review:
-           "ditch the green lines"). Each name jumps to its card in the
-           picker below. District names and colours: the owners' brief
-           (12/9) — one orange, one golden, two greens. Which district gets
-           which colour is a placeholder until the lanyards are printed. -->
-      <div class="sk-areas">
-        <p class="sk-eyebrow">Shuffling across four areas</p>
-        <ul class="sk-areas__list" data-reveal>
-          <li data-pick="water" data-sold-when="selling"><a href="/shamrockshuffle#d-water"><span class="sk-areas__clover" aria-hidden="true"></span><b>Water<br>Street</b><small class="sk-areas__gone">Sold out</small></a></li>
-          <li data-pick="third"><a href="/shamrockshuffle#d-third"><span class="sk-areas__clover" aria-hidden="true"></span><b>Third<br>Street</b><small>MLK Drive</small><small class="sk-areas__gone">Sold out</small></a></li>
-          <li data-pick="brady" data-sold-when="selling"><a href="/shamrockshuffle#d-brady"><span class="sk-areas__clover" aria-hidden="true"></span><b>Brady<br>Street</b><small class="sk-areas__gone">Sold out</small></a></li>
-          <li data-pick="walkers"><a href="/shamrockshuffle#d-walkers"><span class="sk-areas__clover" aria-hidden="true"></span><b>Walker’s<br>Point</b><small>2nd &amp; National</small><small class="sk-areas__gone">Sold out</small></a></li>
-        </ul>
-      </div>
-      <p class="sk-center" style="margin:clamp(30px,3.6vw,48px) 0 0"><a class="btn btn--sk" href="/shamrockshuffle">See the districts</a></p>
-    </div>
-  </section>
+  <span class="tear tear--down" style="--tear-fill:var(--sk-deep)"></span>
   <div class="sk-ribbon" aria-hidden="true"><div class="sk-ribbon__track">
     <span>Shamrock Shuffle 18</span><i></i><span>Saturday 3/6/27</span><i></i><span>Est. 2010</span><i></i><span>Four districts</span><i></i><span>Milwaukee</span><i></i><span>21+</span><i></i>
     <span>Shamrock Shuffle 18</span><i></i><span>Saturday 3/6/27</span><i></i><span>Est. 2010</span><i></i><span>Four districts</span><i></i><span>Milwaukee</span><i></i><span>21+</span><i></i>
     <span>Shamrock Shuffle 18</span><i></i><span>Saturday 3/6/27</span><i></i><span>Est. 2010</span><i></i><span>Four districts</span><i></i><span>Milwaukee</span><i></i><span>21+</span><i></i>
   </div></div>
-  <section class="band sk-light">
+
+  <!-- ── PICK YOUR STREET — one ticket per district ──────── -->
+  <!-- The house's street picker (.stubs, the torn cards 12 Bars sold its
+       streets on), four across, in the district colours. One checkout
+       per district, like 12 Bars' one per street. Each card's action
+       changes with the season; data-sold-when lists the seasons a
+       district shows as sold (placeholder: Water and Brady, the two that
+       went first in 2026). When tickets go on sale: real TicketSignup
+       links on each card's ticket, real prices, and data-when on the
+       follow button below comes off — see README, "Event skins". -->
+  <section class="band sk-deep" id="districts">
+    <span class="sk-scatter" aria-hidden="true">
+      <i style="--x:-34px; --y:5%; --s:120px; --r:-12deg"></i>
+      <i class="wide" style="--x:calc(100% - 96px); --y:9%; --s:140px; --r:22deg"></i>
+    </span>
     <div class="shell">
-      <div class="sk-head" data-reveal>
-        <p class="sk-eyebrow">Every ticket</p>
-        <h2 class="sk-h2">What you get</h2>
+      <!-- 12/23/26: the cream "what this is" section came off and its copy
+           moved here, so the page runs hero, ribbon, tickets. The season
+           lines that used to sit under the headline went with it, by
+           request: this copy shows at every stage. -->
+      <div class="sk-head sk-head--center" data-reveal>
+        <h2 class="d3 fx" style="max-width:15ch">Biggest St.&nbsp;Patrick’s Day party in <em class="scr">Wisconsin</em></h2>
+        <p class="lede">Milwaukee’s most anticipated bar crawl celebration. Celebrate the Irish with a Milwaukee tradition like no other, bringing thousands together for drinks, music, friends, and unforgettable memories.</p>
       </div>
-      <div class="sk-kit" data-reveal>
+      <div class="sk-center" data-when="selling"><p class="sk-notice">Pssst — Water and Brady are already gone</p></div>
+      <div class="stubs sk-districts" data-reveal>
+        <article class="stub sk-light sk-district" id="d-water" data-pick="water" data-sold-when="selling">
+          <p class="sk-district__field"><small>District 1</small>Water<br>Street</p>
+          <p class="stub__note">The classic. Packed, loud, and always the first to go. <span class="sk-ph">copy</span></p>
+          <ul class="sk-district__facts"><li>Downtown</li><li>12 bars <span class="sk-ph">tbd</span></li></ul>
+          <div class="sk-district__act" data-when="save"><span class="sticker sticker--ghost">Drops soon</span></div>
+          <div class="sk-district__act" data-when="onsale selling"><p class="sk-district__price">$35<small>fees included <span class="sk-ph">tbd</span></small></p><a class="ticket ticket--sm" href="#districts" data-ticket data-main="Get Water" data-sub="On sale now" data-date="3/6/27" data-fill="#F47B2A"></a></div>
+          <div class="sk-district__act" data-when="dayof"><a class="btn" href="#districts">Water specials</a></div>
+          <div class="sk-district__sold"><span class="sticker">Gone for 2027</span><a href="#districts">See what’s left</a></div>
+        </article>
+        <article class="stub sk-light sk-district" id="d-third" data-pick="third">
+          <p class="sk-district__field"><small>District 2 · MLK Drive</small>Third<br>Street</p>
+          <p class="stub__note">Downtown’s biggest stretch, and the biggest of the four. <span class="sk-ph">copy</span></p>
+          <ul class="sk-district__facts"><li>Biggest route</li><li>14 bars <span class="sk-ph">tbd</span></li></ul>
+          <div class="sk-district__act" data-when="save"><span class="sticker sticker--ghost">Drops soon</span></div>
+          <div class="sk-district__act" data-when="onsale selling"><p class="sk-district__price">$35<small>fees included <span class="sk-ph">tbd</span></small></p><a class="ticket ticket--sm" href="#districts" data-ticket data-main="Get Third" data-sub="On sale now" data-date="3/6/27" data-fill="#23873A" data-ink="#FFFFFF"></a></div>
+          <div class="sk-district__act" data-when="dayof"><a class="btn" href="#districts">Third specials</a></div>
+          <div class="sk-district__sold"><span class="sticker">Gone for 2027</span><a href="#districts">See what’s left</a></div>
+        </article>
+        <article class="stub sk-light sk-district" id="d-brady" data-pick="brady" data-sold-when="selling">
+          <p class="sk-district__field"><small>District 3</small>Brady<br>Street</p>
+          <p class="stub__note">East side. Smaller bars, bigger personalities. <span class="sk-ph">copy</span></p>
+          <ul class="sk-district__facts"><li>East side</li><li>10 bars <span class="sk-ph">tbd</span></li></ul>
+          <div class="sk-district__act" data-when="save"><span class="sticker sticker--ghost">Drops soon</span></div>
+          <div class="sk-district__act" data-when="onsale selling"><p class="sk-district__price">$35<small>fees included <span class="sk-ph">tbd</span></small></p><a class="ticket ticket--sm" href="#districts" data-ticket data-main="Get Brady" data-sub="On sale now" data-date="3/6/27" data-fill="#9BCF45"></a></div>
+          <div class="sk-district__act" data-when="dayof"><a class="btn" href="#districts">Brady specials</a></div>
+          <div class="sk-district__sold"><span class="sticker">Gone for 2027</span><a href="#districts">See what’s left</a></div>
+        </article>
+        <article class="stub sk-light sk-district" id="d-walkers" data-pick="walkers">
+          <p class="sk-district__field"><small>District 4 · 2nd &amp; National</small>Walker’s<br>Point</p>
+          <p class="stub__note">The south side crawl, with room to roam. <span class="sk-ph">copy</span></p>
+          <ul class="sk-district__facts"><li>South side</li><li>11 bars <span class="sk-ph">tbd</span></li></ul>
+          <div class="sk-district__act" data-when="save"><span class="sticker sticker--ghost">Drops soon</span></div>
+          <div class="sk-district__act" data-when="onsale selling"><p class="sk-district__price">$35<small>fees included <span class="sk-ph">tbd</span></small></p><a class="ticket ticket--sm" href="#districts" data-ticket data-main="Get Walker's" data-sub="On sale now" data-date="3/6/27" data-fill="#F2B62A"></a></div>
+          <div class="sk-district__act" data-when="dayof"><a class="btn" href="#districts">Walker’s specials</a></div>
+          <div class="sk-district__sold"><span class="sticker">Gone for 2027</span><a href="#districts">See what’s left</a></div>
+        </article>
+      </div>
+      <p class="sk-center" style="margin:clamp(28px,3.4vw,44px) 0 0" data-when="save"><a class="btn btn--sk" href="https://www.instagram.com/barscenesocials/" target="_blank" rel="noopener noreferrer">Follow @barscenesocials</a></p>
+      <p class="small sk-center" style="margin:22px auto 0; max-width:52ch" data-when="onsale selling">Prices include fees. <span class="sk-ph">price tbd</span> No refunds — shirts are ordered the moment you buy.</p>
+    </div>
+  </section>
+  <span class="tear tear--up" style="--tear-fill:var(--sk-deep)"></span>
+  <!-- ── SHUFFLE TICKET INCLUDES — the house's 2x2 .incl block, as on
+       12 Bars and Haunted (12/23/26) ── -->
+  <section class="band sk-light" id="included">
+    <div class="shell">
+      <div class="row row--between" style="align-items:baseline; margin-bottom:clamp(26px,3vw,44px)">
         <div>
-          <span class="sk-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M11 4l-7 4 3 6 3-1.5V28h12V12.5l3 1.5 3-6-7-4c-.5 2.5-2.5 4-5 4s-4.5-1.5-5-4z"/></svg></span>
-          <h3 class="sk-h3">The kit</h3>
-          <ul><li>A Shamrock Shuffle t-shirt</li><li>A lanyard in your district’s colour, good for specials all afternoon <span class="sk-ph">sponsor tbd</span></li></ul>
-        </div>
-        <div>
-          <span class="sk-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M8 7h14l-1.6 20H9.6z"/><path d="M22 11h2.5a2.5 2.5 0 012.5 2.5v3a2.5 2.5 0 01-2.5 2.5H21.4"/><path d="M8 12h14"/></svg></span>
-          <h3 class="sk-h3">The bars</h3>
-          <ul><li>No cover at every participating bar in your district</li><li>Free water whenever you need to slow down</li></ul>
-        </div>
-        <div>
-          <span class="sk-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 24V8l14-3v16"/><circle cx="8.5" cy="24" r="3.5"/><circle cx="22.5" cy="21" r="3.5"/></svg></span>
-          <h3 class="sk-h3">The noise</h3>
-          <ul><li>Live Irish music and DJs across the districts <span class="sk-ph">lineup tbd</span></li><li>A donation to local charities, built into the price</li></ul>
-        </div>
+          <h2 class="d3 fx">Shuffle ticket <em class="scr">includes</em></h2></div>
+      </div>
+      <div class="incl" data-reveal>
+        <div class="incl__row">
+          <div><h3 class="h4">The kit</h3>
+            <ul>
+              <li>A Shamrock Shuffle t-shirt</li>
+              <li>A Jameson passport lanyard for food and drink specials</li>
+            </ul></div></div>
+        <div class="incl__row">
+          <div><h3 class="h4">The bars</h3>
+            <ul>
+              <li>No cover charges at participating bars on your street</li>
+              <li>Organized check-in</li>
+            </ul></div></div>
+        <div class="incl__row">
+          <div><h3 class="h4">The party</h3>
+            <ul>
+              <li><span>Live Irish music and DJs across the districts <span class="sk-ph">lineup tbd</span></span></li>
+              <li>Local photographers capturing the party</li>
+            </ul></div></div>
+        <div class="incl__row">
+          <div><h3 class="h4">The cause</h3>
+            <ul>
+              <li>Donation to local Milwaukee charities included</li>
+              <li>1000s of bar crawl friends</li>
+            </ul></div></div>
       </div>
     </div>
   </section>
@@ -174,8 +221,7 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
   <section class="band sk-mint">
     <div class="shell">
       <div class="sk-head" data-reveal>
-        <p class="sk-eyebrow">Last March</p>
-        <h2 class="sk-h2">What it’ll look like</h2>
+        <h2 class="d3 fx">What it’ll look <em class="scr">like</em></h2>
       </div>
       <!-- Three real photographs from last year's Shuffle, all cropped to
            the same 3:4 portrait so they read as three prints off the same

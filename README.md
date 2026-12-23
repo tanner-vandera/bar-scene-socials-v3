@@ -1049,6 +1049,30 @@ face on the site that is not self-hosted (see `css/fonts.css` for why
 that matters). Self-host it in `fonts/` (OFL 1.1 allows it), or swap the
 lockup for the owners' own logo art — the markup notes in the CSS say how.
 
+## Shamrock page order and copy (2026-12-23)
+
+The owners' notes, on both the homepage and /shamrockshuffle:
+
+- **Order:** hero, orange ribbon, green tickets section (the four
+  district cards). The cream "what this is" section — the four clovers
+  and the hidden "Proudly benefiting" charity list — came off; its copy
+  moved onto the tickets section. The charity block is in git history
+  (before 2026-12-23) for when the 2027 list is confirmed. Its styles
+  (`.sk-areas`, `.sk-benefit` in css/event-skin.css) are left in place
+  for that.
+- **The tickets section copy no longer changes by season.** The four
+  stage lines under its headline came off by request.
+- **Headlines use the house pairing** — `d3 fx` with the last word in
+  `.scr` script, no label above — like 12 Bars and Haunted. Set in the
+  skin's own face (the skin points `--display` at Lilita One). The
+  charity figure keeps its label: it captions the number, it is not a
+  section headline.
+- **"Shuffle ticket includes"** is the house 2x2 `.incl` block (The kit /
+  The bars / The party / The cause), the same structure as 12 Bars'
+  "Your ticket includes".
+- **The homepage now carries the full ticket picker** (`id="districts"`),
+  so its hero buttons point at `#districts` on the same page.
+
 ## Seams, buttons and polish (2026-12-18)
 
 **Torn edges, redrawn.** Every `.tear` is drawn by `js/bss.js` ("THE TORN
