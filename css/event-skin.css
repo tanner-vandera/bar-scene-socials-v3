@@ -68,10 +68,9 @@
   --sk-ground:     #FFFDF2;   /* cream — the poster's white, warmed */
   --sk-ground-2:   #E7F2DF;   /* the poster's mint stripe */
   --sk-stripe:     #F1F7EB;   /* the second stripe tone */
-  /* 12/23/26 grounds: the tickets headline's cream as a whole band, and
-     a light spring green. Ink is 13.7:1 and 11.6:1 on them. */
+  /* the tickets headline's cream as a whole band (12/23/26); ink is
+     13.7:1 on it */
   --sk-beige:      #FFF1CB;
-  --sk-spring:     #CFE8B4;
   --sk-ink:        #17301A;   /* 14.0:1 on cream, 12.3:1 on mint */
   --sk-ink-2:      #2F542A;   /* body copy: 8.5 on cream, 7.5 on mint */
   --sk-brand:      #3C8B3F;   /* kelly, as a FILL (white on it 4.2: display only) */
@@ -141,13 +140,8 @@ html:has(> body[data-skin="shamrock"]){scrollbar-color:#457637 #FFFDF2}
 .sk-light{background:var(--sk-ground)}
 .sk-mint{background:var(--sk-ground-2)}
 .sk-stripe{background:repeating-linear-gradient(90deg,var(--sk-ground-2) 0 56px,var(--sk-stripe) 56px 112px)}  /* no band uses it since 12/23/26 */
-/* Solid grounds with the charity band's halftone over them (12/23/26):
-   the same 7px dot as .band--shot's, in the event ink at about the
-   strength it lands at there. .sk-dots goes with a ground class. */
-.sk-beige{--sk-g:var(--sk-beige)}
-.sk-spring{--sk-g:var(--sk-spring)}
-.sk-dots{background:radial-gradient(rgba(23,48,26,.16) 1.4px, transparent 1.5px) 0 0/7px 7px, var(--sk-g, var(--sk-ground))}
-.sk-spring .taped{box-shadow:3px 5px 0 rgba(23,48,26,.26)}
+/* the headline cream as a whole band (12/23/26) */
+.sk-beige{background:var(--sk-beige)}
 .sk-deep{
   --paper:var(--sk-deep); --paper-2:var(--sk-deep-2); --paper-3:var(--sk-deep-2);
   --ink:var(--sk-deep-ink); --ink-deep:var(--sk-deep-2);
