@@ -177,7 +177,7 @@ html:has(> body[data-skin="shamrock"]){scrollbar-color:#457637 #FFFDF2}
    Ghost and on-sale chips keep the house's own colours. */
 .sk-light,.sk-mint,.sk-stripe{--sk-chip-bg:rgba(23,48,26,.08); --sk-chip-ink:var(--sk-brand-text)}
 .sk-deep{--sk-chip-bg:rgba(255,241,203,.12); --sk-chip-ink:var(--sk-deep-ink)}
-:is(.sk-light,.sk-mint,.sk-stripe,.sk-deep) .sticker:not(.sticker--ghost):not(.sticker--ghost-paper):not(.sticker--onsale){background:var(--sk-chip-bg); color:var(--sk-chip-ink)}
+:is(.sk-light,.sk-mint,.sk-stripe,.sk-deep) .sticker:not(.sticker--ghost):not(.sticker--ghost-paper):not(.sticker--onsale):not(.sticker--white){background:var(--sk-chip-bg); color:var(--sk-chip-ink)}
 
 /* The taped polaroids stay the house's (a white print on the wall), but
    their hard black drop is tuned for a near-black wall. On mint it reads
@@ -467,17 +467,13 @@ html.sk-reviewing .sk-review-only{display:block !important; outline:2px dashed r
 .sk-district{scroll-margin-top:calc(var(--hdr-h, 80px) + 24px)}
 
 /* the one sharp accent: a selling-out notice */
-/* The early-bird line (onsale only). Set as type, not a pill: a filled
-   rounded shape on this page means "press me" (.btn--sk is that exact
-   orange), and this is information, not an action (12/23/26). Script
-   word, plain line, the price in the event face. */
-.sk-early{
-  display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline;
-  column-gap:.55em; row-gap:2px; margin:0 auto clamp(30px,3.6vw,46px); text-align:center;
-  font:500 clamp(16px,1.4vw,19px)/1.2 var(--body); color:var(--sk-deep-ink);
-}
-.sk-early .scr{font-size:clamp(30px,2.8vw,40px); line-height:1; color:var(--sk-pop)}
-.sk-early b{font:400 clamp(30px,2.8vw,40px)/1 var(--sk-display); color:var(--sk-deep-hi); letter-spacing:.01em}
+/* The early-bird line (onsale only). The hero's "On sale now" chip —
+   same size, weight and pill — filled white rather than green, so it
+   reads as a status, not a button (12/23/26: the orange pill read as
+   one). The skin's chip-colour rule (section 2) skips
+   .sticker--white. */
+.sk-early{display:flex; justify-content:center; margin:0 auto clamp(30px,3.6vw,46px)}
+.sk-early .sticker.sticker--white{background:#FFFFFF; color:#111110; box-shadow:none; text-align:center}
 .sk-notice{display:inline-block; margin:0 auto clamp(26px,3.2vw,40px); padding:12px 20px; border-radius:999px; background:var(--sk-pop); color:var(--sk-ink); font:700 15px/1.3 var(--body); text-align:center}
 .sk-center{text-align:center}
 
