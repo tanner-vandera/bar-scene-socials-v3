@@ -296,63 +296,38 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
       </div>
     </div>
   </section>
-  </div>
-  <!-- the events row's near-black sheet, torn over the photo band. Outside
-       the skin wrapper on purpose: the skin re-points --paper/--ink. -->
-  <span class="tear tear--down" style="--tear-fill:#111110"></span>
-  <!-- ── 07 THE THREE EVENTS ─────────────────────────────── -->
-  <section class="band">
+  <span class="tear tear--down" style="--tear-fill:var(--sk-beige)"></span>
+  <!-- ── FAQ — the same questions as /shamrockshuffle#faq (12/23/26).
+       The two copies are kept by hand: change one, change both. ── ────────────────────────────────────── -->
+  <section class="band sk-light sk-beige" id="faq">
+    <span class="sk-scatter" aria-hidden="true">
+      <i class="wide" style="--x:6%; --y:14%; --s:84px; --r:-20deg; --a:.16"></i>
+      <i class="l wide" style="--x:calc(92% - 60px); --y:30%; --s:120px; --r:16deg; --a:.55"></i>
+      <i class="wide" style="--x:10%; --y:70%; --s:52px; --r:34deg; --a:.2"></i>
+      <i class="o wide" style="--x:calc(90% - 40px); --y:80%; --s:40px; --r:-12deg; --a:.7"></i>
+    </span>
     <div class="shell">
-      <div class="row row--between" style="align-items:baseline; margin-bottom:clamp(24px,3vw,42px)">
-        <div>
-          <h2 class="d3 fx">Milwaukee's most <br>anticipated <em class="scr">bar crawls</em></h2></div>
+      <div class="sk-head sk-head--center" data-reveal>
+        <h2 class="d3 fx">FAQ’s</h2>
       </div>
-      <!-- The big card is whichever event is on sale. Since 12/16/26
-           nothing is: 12 Bars has wrapped and Shamrock is not on sale yet,
-           so the big card is the NEXT one, Shamrock, still locked with its
-           "Save the date" sticker. 12 Bars moves to the small slot, locked,
-           with a "That's a wrap" sticker, above Haunted — the way Haunted
-           moved down on 11/2/26. Both wrapped pages are still up. -->
-      <div class="cols c-wide-left" data-reveal style="align-items:start">
-        <a class="event event--locked" href="/shamrockshuffle" data-skin="shamrock">
-          <div class="photo event__shot ar-169">
-            <img src="images/shamrock-shuffle-card.jpg" alt="" loading="lazy" decoding="async" width="1200" height="799">
-            <h3 class="event__title sk-lockup" aria-label="Shamrock Shuffle"><span class="sk-lockup__row" aria-hidden="true">Shamr<i class="sk-o"><b>o</b></i>ck</span><span class="sk-lockup__row" aria-hidden="true">Shuffle!</span></h3>
-          </div>
-          <div class="event__meta">
-            <span class="tiny">3/6/27 · Milwaukee</span>
-            <span class="sticker sticker--ghost sticker--flat">Save the date</span>
-          </div>
-          <p class="small" style="margin:10px 0 0; max-width:48ch">The eighteenth year, and the crawl that started Bar Scene Socials. Not on sale yet.</p>
-        </a>
-        <div class="stack">
-          <a class="event event--locked" href="/12barsofchristmas">
-            <div class="photo event__shot ar-169">
-              <img src="images/12bars-of-christmas-hero-2.jpg" alt="" loading="lazy" decoding="async" width="1365" height="1200">
-              <h3 class="event__title fx fx--red fx--split"><span class="ink ink--white">12 Bars of</span> <br><em class="scr ink ink--red">Christmas</em></h3>
-            </div>
-            <div class="event__meta">
-              <span class="tiny">12/12/26 · Three streets</span>
-              <span class="sticker sticker--ghost sticker--flat">That&rsquo;s a wrap</span>
-            </div>
-          </a>
-          <a class="event event--locked" href="/hauntedbarhop">
-            <div class="photo event__shot ar-169">
-              <img src="images/haunted-bar-hop-hero.jpg" alt="" loading="lazy" decoding="async" width="1365" height="2048">
-              <h3 class="event__title fx fx--orange fx--split"><span class="ink ink--violet">Haunted</span> <br><span class="ink ink--violet">Bar</span> <span class="ink ink--orange">Hop</span> <span class="hl__on-line"><span class="scr hl__on">On Brady</span></span></h3>
-            </div>
-            <div class="event__meta">
-              <span class="tiny">10/31/26 · Brady Street</span>
-              <span class="sticker sticker--ghost sticker--flat">That&rsquo;s a wrap</span>
-            </div>
-          </a>
-        </div>
+      <div class="sk-faq">
+        <details><summary>What is the Shamrock Shuffle?</summary><div><p>The Shamrock Shuffle is more than just the biggest St. Patrick’s Day party in Wisconsin. It’s a community event that brings people together to celebrate one of America’s most celebrated holidays, and it brings thousands of people into the City of Milwaukee every year on the first Saturday of March.</p></div></details>
+        <details><summary>When do tickets go on sale?</summary><div><p>Early bird tickets are available January 3rd. Regular tickets are available until event day.</p></div></details>
+        <details><summary>Do I need to be 21?</summary><div><p>Yes. Everyone needs a valid ID to enter the bars.</p></div></details>
+        <details><summary>Can I get a refund?</summary><div><p>No refunds on purchased tickets — shirts get ordered the moment you buy.</p></div></details>
+        <details><summary>Can I switch streets on the day?</summary><div><p>No. This event is based on the capacity of each street, so please stick to the street you signed up for to keep everyone safe!</p></div></details>
+        <details><summary>Do I need to wear my shirt and lanyard?</summary><div><p>Yes. This is how each bar’s security staff knows you’re on the right street and part of the event, so you get the drink specials.</p></div></details>
+        <details><summary>Does this event support a charity?</summary><div><p>Yes. Since it began, the Shamrock Shuffle has raised over $133,000 for local Milwaukee charities.</p></div></details>
+        <details><summary>Where do I pick up my shirt and lanyard?</summary><div><p>Ticket pickup location TBD. An email with pickup information will be sent before the event.</p></div></details>
+        <details><summary>Is it rain or shine?</summary><div><p>Rain, shine or snow. It’s March in Milwaukee, and almost all of it happens indoors.</p></div></details>
+        <p class="sk-faq__notice"><strong>Attention:</strong> Only purchase tickets through the Bar Scene Socials website. Tickets sold anywhere else are not valid and may be a scam. The Shamrock Shuffle is presented by Bar Scene Socials and SWARMM Events.</p>
       </div>
     </div>
   </section>
+  </div>
   <!-- ── 08 HAPPENING NOW — the live month ───────────────── -->
-  <!-- the events row's dark sheet tears over the cork board -->
-  <span class="tear tear--up" style="--tear-fill:#111110"></span>
+  <!-- the FAQ's cream tears over the cork board -->
+  <span class="tear tear--up" style="--tear-fill:#FFF1CB"></span>
   <!-- The same calendar as /happeningnow: drawn by js/board.js from the
        one list in js/board-events.js, styled by css/board.css. Nothing
        about it lives in this page. data-board-hash="off" keeps it from
@@ -362,36 +337,6 @@ w.setTimeout(function(){if(!w.__bssBooted)del('has-js')},2500);
       <div data-board data-board-hash="off">
         <div class="bd__title" data-board-title><h2>Happening <em>now</em></h2></div>
         <noscript><p class="bd__noscript">The calendar needs JavaScript. See <a href="/happeningnow">Happening Now</a>, or <a href="https://www.instagram.com/barscenesocials/">@barscenesocials</a> on Instagram.</p></noscript>
-      </div>
-    </div>
-  </section>
-  <!-- and the Featured Bars sheet tears over its bottom edge -->
-  <span class="tear tear--down" style="--tear-fill:#111110"></span>
-  <!-- ── 09 FEATURED BARS ────────────────────────────────── -->
-  <section class="band band--paper2">
-    <div class="shell">
-      <div class="row row--between" style="align-items:baseline; margin-bottom:clamp(28px,3.4vw,50px)">
-        <div>
-          <h2 class="d3 fx">Featured <em class="scr">bars</em></h2></div>
-        <a class="btn" href="/featured">All the bars</a>
-      </div>
-      <div class="cols c-4 pile" data-reveal>
-        <a class="taped tilt-1" href="/featured">
-          <div class="photo ar-1"><img src="images/bar-water-street-brewery.jpg"
-            alt="Inside Water Street Brewery — brick arches, neon beer signs, a pool table and a long bar of pink stools" loading="lazy" decoding="async" width="900" height="506"></div>
-          <span class="taped__cap">Water Street Brewery</span></a>
-        <a class="taped tilt-2" href="/featured">
-          <div class="photo ar-1"><img src="images/bar-jacks-american-pub.jpg"
-            alt="The long dark bar at Jacks American Pub, green walls covered in framed photos" loading="lazy" decoding="async" width="900" height="675"></div>
-          <span class="taped__cap">Jacks American Pub</span></a>
-        <a class="taped tilt-3" href="/featured">
-          <div class="photo ar-1"><img src="images/bar-jo-cats.jpg"
-            alt="Jo-Cats at night from across the street, neon in the windows and string lights over the patio" loading="lazy" decoding="async" width="900" height="667"></div>
-          <span class="taped__cap">Jo-Cats</span></a>
-        <a class="taped tilt-4" href="/featured">
-          <div class="photo ar-1"><img src="images/bar-deer-camp.jpg"
-            alt="Deer Camp — antler chandeliers, a stone fireplace and orange-topped stools" loading="lazy" decoding="async" width="900" height="675"></div>
-          <span class="taped__cap">Deer Camp</span></a>
       </div>
     </div>
   </section>
