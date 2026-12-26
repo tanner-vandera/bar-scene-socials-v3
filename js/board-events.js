@@ -26,7 +26,7 @@
                                         outside address (https://…) opens in a new tab
        cta:   'Tickets',                optional: the button's words (default "Details",
                                         or "More info" for outside links)
-       img:   'shamrock-shuffle-card-2.jpg', optional, from /images — shown in the day panel
+       img:   'shamrock-shuffle-card.jpg', optional, from /images — shown in the day panel
        note:  'Save the date',          optional: a short line under the details
        price: '$20',  age: '18+',       optional, shown with the details
        priority: 1,                     1 feature · 2 list · 3 optional. Sorts a day's
@@ -100,7 +100,7 @@ window.BSS_BOARD = {
       href: '/shamrockshuffle' },
       /* TODO: add `time` once the release time is set */
     { id: 'shamrock-2027', sticker: 'clover', date: '2027-03-06', time: '12–6pm', name: 'Shamrock Shuffle 18', where: 'Four districts · 21+', color: 'forest', ours: true, crawl: true, priority: 1,
-      href: '/shamrockshuffle', cta: 'See the districts', img: 'shamrock-shuffle-card-2.jpg', note: 'Early bird tickets Jan 3' },
+      href: '/shamrockshuffle', cta: 'See the districts', img: 'shamrock-shuffle-card.jpg', note: 'Early bird tickets Jan 3' },
 
     /* ── December 2026 ────────────────────────────────────── */
     { id: 'mubb-vs-xavier', date: '2026-12-19', time: '5:30pm', name: 'Marquette vs. Xavier', where: 'Fiserv Forum', color: 'gold', priority: 2,

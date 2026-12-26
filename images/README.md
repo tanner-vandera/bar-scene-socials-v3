@@ -12,14 +12,14 @@
 | `12bars-of-christmas-polaroid-2.jpg` | "The mugs" print, homepage and 12 Bars page. The owners' IMG_9020, resized to 1800 wide. |
 | `12bars-of-christmas-polaroid.jpg` | "The cheer" print (homepage, 12 Bars page) and the tickets page print. |
 | `toys-for-tots-logo.webp` | The official Toys for Tots logo (owners cleared it, 11/2/26), under the $22,000+ figure on the 12 Bars page and homepage. Red on a SOLID WHITE box — drawn with `mix-blend-mode:multiply` (`.t4t-logo`) so the white drops out. Not our mark: do not recolour or crop it. |
-| `shamrock-shuffle-hero-2.jpg` | **The official Shamrock picture (12/26/26).** Hero on the homepage and the Shamrock page, and the ground of the share card (`og/shamrockshuffle.jpg`). Irish flags over a green-lit bar, 2000x1125. The crowd's shirts say "16" (the 16th annual). |
-| `shamrock-shuffle-hero.jpg` | Not used since 12/26/26. The daylit bar, the hero before it. |
+| `shamrock-shuffle-hero-2.jpg` | Not used. Irish flags over a green-lit bar, 2000x1125; the Shamrock picture for a few hours on 12/26/26, until the owners asked for the daylit bar back. |
+| `shamrock-shuffle-hero.jpg` | **The official Shamrock picture.** Hero on the homepage and the Shamrock page, and the ground of the share card (`og/shamrockshuffle.jpg`). |
 | `shamrock-shuffle-polaroid-1.jpg` | The green-lit night shot (the DJ booth, a "Third Street" lanyard). Since 12/16/26 the ground of the Shamrock page's charity band, printed as a green duotone — no longer one of the taped prints. |
 | `shamrock-shuffle-polaroid-2.jpg` / `-3.jpg` | "Friends" (the Brady Street lanyards) and "Vibes" (the top hat; the "EST. 2010" shirt) prints on the Shamrock page. |
 | `shamrock-shuffle-polaroid-4.jpg` | Not used since 12/26/26. Was "Packed", a 630x840 stand-in crop of the hero. |
 | `shamrock-shuffle-polaroid-5.jpg` | "Say cheers", the first Shamrock print since 12/26/26, on BOTH the homepage and the Shamrock page: the five-friend selfie. |
-| `shamrock-shuffle-card-2.jpg` | `shamrock-shuffle-hero-2.jpg` at 1200 wide: the Shamrock card on About and Tickets, the "Up next" card at the foot of the 12 Bars and Haunted pages, and the 3/6 event on the calendar (`js/board-events.js`). |
-| `shamrock-shuffle-card.jpg` | Not used since 12/26/26. The same daylit bar as the old hero. |
+| `shamrock-shuffle-card-2.jpg` | Not used. `shamrock-shuffle-hero-2.jpg` at 1200 wide. |
+| `shamrock-shuffle-card.jpg` | The daylit bar at 1200 wide: the Shamrock card on About and Tickets, the "Up next" card at the foot of the 12 Bars and Haunted pages, and the 3/6 event on the calendar (`js/board-events.js`). |
 | `skeleton-hand.svg` | The pointing hand anchoring each of the three costume-contest prizes on the Haunted page. Painted as a **CSS mask** (`.prize__hand`), like `bss-logo.png`, so it takes its colour from the element — do not add a recoloured copy. Cropped tight and pointing UP at 0deg; the three angles are set per column in `bss.css`. |
 | `cursors/*.svg` | The drawn pointer — `logo` (default), `ghost`, `clover`, `snowflake`. One per page, picked by `CURSOR_FOR` in `bss.js`. Two-tone and untinted; see `cursors/README.md`. |
 | `TicketButtonEmpty.svg` | Source artwork the ticket silhouette in `bss.js` was traced from. Not loaded at runtime. |
