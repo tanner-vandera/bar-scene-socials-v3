@@ -100,7 +100,7 @@ window.BSS_BOARD = {
       href: '/shamrockshuffle' },
       /* TODO: add `time` once the release time is set */
     { id: 'shamrock-2027', sticker: 'clover', date: '2027-03-06', time: '12–6pm', name: 'Shamrock Shuffle 18', where: 'Four districts · 21+', color: 'forest', ours: true, crawl: true, priority: 1,
-      href: '/shamrockshuffle', cta: 'See the districts', img: 'shamrock-shuffle-card-2.jpg', note: 'Save the date' },
+      href: '/shamrockshuffle', cta: 'See the districts', img: 'shamrock-shuffle-card-2.jpg', note: 'Early bird tickets Jan 3' },
 
     /* ── December 2026 ────────────────────────────────────── */
     { id: 'mubb-vs-xavier', date: '2026-12-19', time: '5:30pm', name: 'Marquette vs. Xavier', where: 'Fiserv Forum', color: 'gold', priority: 2,
