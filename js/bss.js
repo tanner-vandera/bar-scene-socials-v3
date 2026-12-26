@@ -618,7 +618,7 @@
         // & MLK/Third) until 12/16/26; Shamrock since. It has a date but no
         // time or route yet, so the second lines say only what the
         // Shamrock page says.
-        '<div><p class="ftr__h">When</p><p class="small">Saturday 3/6/27<br>Save the date</p></div>' +
+        '<div><p class="ftr__h">When</p><p class="small">Saturday 3/6/27<br>Early bird tickets Jan 3</p></div>' +
         '<div><p class="ftr__h">Where</p><p class="small">Shamrock Shuffle 18<br>Milwaukee, Wisconsin</p></div>' +
         '<div><p class="ftr__h">Who</p><p class="small">21 and over<br>You\'re never too old for fun</p></div>' +
         '<div><p class="ftr__h">Find us</p><p class="small">' +

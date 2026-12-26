@@ -782,7 +782,7 @@ goes somewhere else. What moved:
 2. **"Up next"** at the foot of the 12 Bars and Haunted pages, a verbatim
    pair: the Shamrock card alone, no ticket, because nothing is on sale.
    The Shamrock page's own foot pitch (which sold 12 Bars) is off.
-3. **Event cards** (homepage, About): Shamrock first ("Save the date",
+3. **Event cards** (homepage, About): Shamrock first ("Early bird tickets Jan 3",
    the big card on the homepage), then 12 Bars and Haunted, both locked
    with "That's a wrap". **Tickets page**: the 12 Bars block stays on top
    with "That's a wrap", a past-tense lede and a "nothing on sale" line;
@@ -836,7 +836,7 @@ the red "Ugly sweaters for a good cause" band with last year's two prints,
 "Your ticket includes", the street picker (until 12/16/26) and the $22,000+
 figure (which the owners asked to look like the Shamrock one). The event row
 led with 12 Bars from 11/2/26, with Haunted in the small slot, locked, "That's
-a wrap"; since 12/16/26 it leads with Shamrock ("Save the date", locked, because
+a wrap"; since 12/16/26 it leads with Shamrock ("Early bird tickets Jan 3", locked, because
 nothing is on sale) and 12 Bars sits above Haunted in the small slot. The
 **Event partners** carousel is back (11/22) with the 12 Bars partners, on the
 homepage, the 12 Bars page and the lanyard specials page. All three draw from
