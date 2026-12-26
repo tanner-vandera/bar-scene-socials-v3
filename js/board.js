@@ -3,14 +3,16 @@
    Reads window.BSS_BOARD (js/board-events.js) and draws into
    [data-board]. See README, "The calendar (2026-12)".
 
-   · A month grid. Each event is a chip on its day, in its category's
-     colour; a run of days is one bar across them.
+   · A month grid. Each event is a chip on its day, in its own colour; a
+     run of days is one bar across them.
+   · The day of one of our crawls (`crawl: true`) fills its whole square,
+     and nothing else is listed on it.
    · Every square shows as many chips as fit it, at any screen size, and
      folds the rest into "+N more" (fit(), measured after drawing).
    · Pick a day — click, tap, arrow keys, or swipe the day panel on a
      phone — and the panel lists all of its events.
-   · Filters by category, a list view, Today, and Full screen, which
-     lets the calendar take over the whole window.
+   · A list view, Today, and Full screen, which lets the calendar take
+     over the whole window.
    · Addressable: #december-2026 opens a month, #2026-12-19 a day.
    · Anything that ended before today is left off (the data keeps it).
    · `marker` entries (holidays, school breaks) are a light tag on the
@@ -31,7 +33,7 @@
                /[?&]review\b/.test(location.search);
   var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var PHONE = window.matchMedia('(max-width:759px)');
-  var CATS = DATA.cats, CAT_KEYS = Object.keys(CATS);
+  var COLORS = DATA.colors;
   /* data-board-hash="off" (the homepage): never read or write #month */
   var HASH = host.getAttribute('data-board-hash') !== 'off';
   var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -67,17 +69,34 @@
     var a = String(t).split(/\s*[–&-]\s*/)[0], ap = String(t).match(/[ap]m/i);
     return /[ap]m$/i.test(a) || !ap ? a : a + ap[0].toLowerCase();   /* "12–6pm" → "12pm" */
   }
-  function rank(e) { return (e.marker ? 0 : 10) + (e.cat === 'ours' ? 0 : 5) + (e.priority || 2); }
-  var EVENTS = DATA.events.filter(function (e) { return (REVIEW || !e.sample) && CATS[e.cat]; })
+  function rank(e) { return (e.marker ? 0 : 10) + (e.ours ? 0 : 5) + (e.priority || 2); }
+  var ALL = DATA.events.filter(function (e) { return REVIEW || !e.sample; })
     .map(function (e) {
       var s = parse(e.date), en = e.end ? parse(e.end) : s;
       return Object.assign({}, e, { s: s, e: Math.max(s, en), run: en > s });
-    })
+    });
+  /* A crawl day is ours alone (owners, 12/26/26). Anything else on that
+     date is left off; a run that crosses it is cut into the stretches on
+     either side. Done here, not by deleting entries, so an event added
+     later cannot land on a crawl. */
+  var CRAWLS = ALL.filter(function (e) { return e.crawl; }).map(function (e) { return e.s; });
+  function clear(e) {
+    if (e.ours) return [e];
+    var out = [], from = null, n = 0;
+    function cut(a, b) { out.push(Object.assign({}, e, { id: e.id + (n ? '~' + n : ''), s: a, e: b, run: b > a })); n++; }
+    for (var k = e.s; k <= e.e; k = addDays(k, 1)) {
+      if (CRAWLS.indexOf(k) < 0) { if (from === null) from = k; }
+      else if (from !== null) { cut(from, addDays(k, -1)); from = null; }
+    }
+    if (from !== null) cut(from, e.e);
+    return out;
+  }
+  var EVENTS = ALL.reduce(function (out, e) { return out.concat(clear(e)); }, [])
     /* The past drops off by itself; the entry stays in the data. Our own
        events are the exception: they stay through the end of their month
        as "That's a wrap", with the recap link, so the month we just threw
        a crawl in still shows it (12/22/26). */
-    .filter(function (e) { return e.e >= TODAY || (e.cat === 'ours' && e.e >= MONTH_START); })
+    .filter(function (e) { return e.e >= TODAY || (e.ours && e.e >= MONTH_START); })
     .sort(function (a, b) { return a.s - b.s || rank(a) - rank(b) || a.e - b.e; });
   function isExt(h) { return /^https?:\/\//.test(h || ''); }
 
@@ -94,14 +113,13 @@
   var FIRST = K(MONTHS[0][0], MONTHS[0][1], 1), LAST = K(LM[0], LM[1], dim(LM[0], LM[1]));
 
   /* ── state ──────────────────────────────────────────────────── */
-  var on = {}; CAT_KEYS.forEach(function (k) { on[k] = true; });
   var mi = 0, sel = TODAY, view = 'month';
   MONTHS.forEach(function (ym, i) { if (ym[0] === ky(TODAY) && ym[1] === km(TODAY)) mi = i; });
   function curY() { return MONTHS[mi][0]; }
   function curM() { return MONTHS[mi][1]; }
   function inMonth(k) { return ky(k) === curY() && km(k) === curM(); }
-  function eventsOn(k) { return EVENTS.filter(function (e) { return on[e.cat] && k >= e.s && k <= e.e; }); }
-  function color(e) { return '--c:' + CATS[e.cat].color; }
+  function eventsOn(k) { return EVENTS.filter(function (e) { return k >= e.s && k <= e.e; }); }
+  function color(e) { return '--c:' + (COLORS[e.color] || COLORS.ghost); }
 
   /* the day a month opens on: today, else its first event of ours,
      else its first event, else the 1st */
@@ -110,10 +128,10 @@
     if (y === ky(TODAY) && m === km(TODAY)) return TODAY;
     var first = null, ours = null, a = K(y, m, 1), b = K(y, m, dim(y, m));
     EVENTS.forEach(function (e) {
-      if (!on[e.cat] || e.e < a || e.s > b) return;
+      if (e.e < a || e.s > b) return;
       var k = Math.max(e.s, a);
       if (!first || k < first) first = k;
-      if (e.cat === 'ours' && (!ours || k < ours)) ours = k;
+      if (e.ours && (!ours || k < ours)) ours = k;
     });
     return ours || first || a;
   }
@@ -152,9 +170,8 @@
   }
   /* LOOSE stickers, fixed on purpose: two tucked under the calendar's
      bottom edge (drawn before the sheet, so the paper lies over them),
-     two stuck on the cork behind the tickets, one on the paper in the
-     empty run of the header. None of them sits over anything to read
-     or tap. */
+     two stuck on the cork behind the tickets. None of them sits over
+     anything to read or tap. */
   var TUCKED = stk('logo', 'stk--tuck stk--tuck-l', -9) + stk('mke', 'stk--tuck stk--tuck-r', 7);
   var CORK = stk('twentyone', 'stk--cork stk--cork-a', 12) + stk('vinyl', 'stk--cork stk--cork-b', -14);
   host.innerHTML =
@@ -169,7 +186,7 @@
           '<div class="bd__arrows">' +
             '<button type="button" class="bd__icon" data-step="-1" aria-label="Previous month"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>' +
             '<button type="button" class="bd__icon" data-step="1" aria-label="Next month"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>' +
-          '</div>' + stk('smiley', 'stk--head', -12) +
+          '</div>' +
         '</div>' +
         '<div class="bd__tools">' +
           '<button type="button" class="bd__btn" data-act="today">Today</button>' +
@@ -183,7 +200,6 @@
           '</button>' +
         '</div>' +
       '</div>' +
-      '<div class="bd__filters" role="group" aria-label="Show these kinds of event"></div>' +
         '<div class="bd__main">' +
           '<div class="bd__month-view">' +
             '<div class="bd__dow" aria-hidden="true">' + DOW.map(function (d) { return '<span><b>' + d.slice(0, 3) + '</b><i>' + d[0] + '</i></span>'; }).join('') + '</div>' +
@@ -194,15 +210,11 @@
      '</div></div>' +
       '<aside class="bd__day" aria-live="polite" aria-label="The day you picked"></aside>' +
     '</div>';
-  if (title) {
-    host.querySelector('.bd__lead').appendChild(title);
-    /* on tablets and phones the header's empty run is beside the title */
-    title.insertAdjacentHTML('afterend', stk('smiley', 'stk--head stk--head-sm', -12));
-  }
+  if (title) host.querySelector('.bd__lead').appendChild(title);
 
   var $ = function (s) { return host.querySelector(s); };
   var grid = $('.bd__grid'), monthView = $('.bd__month-view'), list = $('.bd__list');
-  var dayEl = $('.bd__day'), mname = $('.bd__mname'), filters = $('.bd__filters');
+  var dayEl = $('.bd__day'), mname = $('.bd__mname');
 
   /* ── the month ──────────────────────────────────────────────── */
   /* Each run gets a lane for the month, so its bar keeps its height
@@ -210,7 +222,7 @@
      for the lanes its own runs use. */
   function lanes() {
     var y = curY(), m = curM(), a = K(y, m, 1), b = K(y, m, dim(y, m));
-    var runs = EVENTS.filter(function (e) { return e.run && on[e.cat] && e.e >= a && e.s <= b; });
+    var runs = EVENTS.filter(function (e) { return e.run && e.e >= a && e.s <= b; });
     var ends = [], lane = {};
     runs.forEach(function (r) {
       for (var i = 0; i <= ends.length; i++) if (i === ends.length || ends[i] < r.s) { ends[i] = r.e; lane[r.id] = i; break; }
@@ -228,7 +240,8 @@
     var y = curY(), m = curM(), d = kd(k), wd = dow(k);
     var evs = eventsOn(k);
     var runs = evs.filter(function (e) { return e.run; });
-    var singles = evs.filter(function (e) { return !e.run && !e.marker; });
+    var crawl = evs.filter(function (e) { return e.crawl; })[0];
+    var singles = evs.filter(function (e) { return !e.run && !e.marker && e !== crawl; });
     var marks = evs.filter(function (e) { return !e.run && e.marker; });
     var bars = '', nLanes = L.weeks[Math.floor((L.lead + d - 1) / 7)] || 0;
     for (var i = 0; i < nLanes; i++) {
@@ -245,20 +258,21 @@
     var aria = DOW[wd] + ', ' + MN[m - 1] + ' ' + d + (k === TODAY ? ', today' : '') +
       (evs.length ? ': ' + evs.map(function (e) { return e.name; }).join(', ') : ', nothing on');
     return '<button type="button" class="dd' + (k < TODAY ? ' is-past' : '') + (k === TODAY ? ' is-today' : '') +
-      (k === sel ? ' is-sel' : '') + (evs.length ? ' has-ev' : '') + (withStk ? ' has-stk' : '') +
-      '" data-k="' + k + '" tabindex="' + (k === sel ? 0 : -1) + '" aria-pressed="' + (k === sel) + '" aria-label="' + esc(aria) + '">' +
+      (k === sel ? ' is-sel' : '') + (evs.length ? ' has-ev' : '') + (withStk ? ' has-stk' : '') + (crawl ? ' dd--crawl' : '') +
+      '"' + (crawl ? ' style="' + color(crawl) + '"' : '') + ' data-k="' + k + '" tabindex="' + (k === sel ? 0 : -1) + '" aria-pressed="' + (k === sel) + '" aria-label="' + esc(aria) + '">' +
       (withStk ? stk(withStk.sticker, 'stk--day', tilt(k)) : '') +
       '<span class="dd__top" aria-hidden="true"><span class="dd__n">' + d + '</span>' +
         (marks.length ? '<span class="dd__mark">' + esc(marks.map(function (e) { return e.name; }).join(' · ')) + '</span>' : '') + '</span>' +
       (nLanes ? '<span class="dd__bars" aria-hidden="true">' + bars + '</span>' : '') +
+      (crawl ? '<span class="dd__crawl" aria-hidden="true"><b>' + esc(crawl.name) + '</b>' + (crawl.time ? '<small>' + esc(crawl.time) + '</small>' : '') + '</span>' : '') +
       '<span class="dd__chips" aria-hidden="true" data-more="' + more + '">' +
         shown.map(function (e) {
-          return '<span class="chip' + (e.cat === 'ours' ? ' chip--ours' : '') + (e.e < TODAY ? ' is-past' : '') + '" style="' + color(e) + '">' +
-            (e.time ? '<span class="chip__t">' + esc(startTime(e.time)) + '</span>' : '') + '<span class="chip__n">' + esc(e.name) + '</span></span>';
+          return '<span class="chip' + (e.ours ? ' chip--ours' : '') + (e.e < TODAY ? ' is-past' : '') + '" style="' + color(e) + '">' +
+            (e.time ? '<span class="chip__t">' + esc(startTime(e.time)) + '</span> ' : '') + '<span class="chip__n">' + esc(e.name) + '</span></span>';
         }).join('') +
         '<span class="dd__more"' + (more > 0 ? '' : ' hidden') + '>+' + more + ' more</span>' +
       '</span>' +
-      '<span class="dd__dots" aria-hidden="true">' + evs.filter(function (e) { return !e.marker; }).slice(0, 4).map(function (e) { return '<i style="' + color(e) + '"></i>'; }).join('') +
+      '<span class="dd__dots" aria-hidden="true">' + evs.filter(function (e) { return !e.marker && e !== crawl; }).slice(0, 4).map(function (e) { return '<i style="' + color(e) + '"></i>'; }).join('') +
         (marks.length ? '<i class="is-mark"></i>' : '') + '</span>' +
     '</button>';
   }
@@ -280,15 +294,20 @@
 
   /* Every square shows the chips that fit it and folds the rest into
      "+N more" — measured, because names wrap and rows change height with
-     the screen. A cramped square first tries one-line chips. */
+     the screen. A cramped square first tries one-line chips. A sticker
+     on the date below reaches up into this square, so its chips stop
+     above it. */
   function fit() {
     if (view !== 'month' || PHONE.matches) return;
+    var cells = [].slice.call(grid.children);
     [].forEach.call(grid.querySelectorAll('.dd__chips'), function (w) {
       var c = w.parentNode, chips = [].slice.call(w.querySelectorAll('.chip'));
       var more = w.querySelector('.dd__more'), extra = +w.getAttribute('data-more') || 0;
       c.classList.remove('is-tight');
       if (!chips.length) return;
       var limit = c.getBoundingClientRect().bottom - 4;
+      var below = cells[cells.indexOf(c) + 7], st = below && below.querySelector('.stk--day');
+      if (st) limit = Math.min(limit, st.getBoundingClientRect().top + 6);
       function settle() {
         chips.forEach(function (x) { x.hidden = false; });
         for (var hidden = 0; ; hidden++) {
@@ -326,7 +345,7 @@
   function mark(e) {
     var when = e.run ? short(e.s) + ' – ' + short(e.e) : '';
     return '<div class="mk">' +
-      '<p class="mk__n"><span class="mk__k">' + esc(CATS[e.cat].label) + '</span>' + esc(e.name) + '</p>' +
+      '<p class="mk__n">' + esc(e.name) + '</p>' +
       (when || e.note ? '<p class="mk__d">' + [when, e.note].filter(Boolean).map(esc).join(' · ') + '</p>' : '') +
       link(e, 'mk__go') +
     '</div>';
@@ -345,20 +364,20 @@
     return '<div class="ev__stub" aria-hidden="true"><b>' + esc(big) + '</b>' + (small ? '<small>' + esc(small) + '</small>' : '') + '</div>';
   }
   /* An event is a ticket: a tinted stub with the time, a perforation,
-     and the details. Our own events get the solid orange stub. */
+     and the details, the stub in the event's own colour. */
   function card(e) {
     if (e.marker) return mark(e);
-    var c = CATS[e.cat], past = e.e < TODAY;
+    var past = e.e < TODAY;
     var when = e.run ? short(e.s) + ' – ' + short(e.e) : '';
     var meta = [when, e.time, e.where, e.price, e.age].filter(Boolean).map(esc).join('<span aria-hidden="true"> · </span>');
-    return '<article class="ev' + (e.cat === 'ours' ? ' ev--ours' : '') + (past ? ' is-past' : '') + '" style="' + color(e) + '">' +
+    return '<article class="ev' + (e.crawl ? ' ev--crawl' : '') + (past ? ' is-past' : '') + '" style="' + color(e) + '">' +
       (e.sticker ? stk(e.sticker, 'stk--ev', tilt(e.s) + 4) : '') + '<i class="ev__pin" aria-hidden="true"></i>' +
       (e.img ? '<div class="ev__ph"><img src="/images/' + esc(e.img) + '" alt="" loading="lazy" decoding="async"></div>' : '') +
       '<div class="ev__tk">' + stub(e) +
       '<div class="ev__body">' +
-        '<p class="ev__cat"><i aria-hidden="true"></i>' + esc(c.label) +
+        (past || e.sample ? '<p class="ev__tags">' +
           (past ? '<span class="ev__tag">That’s a wrap</span>' : '') +
-          (e.sample ? '<span class="ev__tag ev__tag--sample">Sample</span>' : '') + '</p>' +
+          (e.sample ? '<span class="ev__tag ev__tag--sample">Sample</span>' : '') + '</p>' : '') +
         '<h3 class="ev__name">' + esc(e.name) + '</h3>' +
         (meta ? '<p class="ev__meta">' + meta + '</p>' : '') +
         (e.note ? '<p class="ev__note">' + esc(e.note) + '</p>' : '') +
@@ -369,7 +388,7 @@
 
   function nextUp(from) {
     var hit = null;
-    EVENTS.forEach(function (e) { if (on[e.cat] && !e.marker && e.e >= from && (!hit || Math.max(e.s, from) < Math.max(hit.s, from))) hit = e; });
+    EVENTS.forEach(function (e) { if (!e.marker && e.e >= from && (!hit || Math.max(e.s, from) < Math.max(hit.s, from))) hit = e; });
     return hit;
   }
 
@@ -404,28 +423,22 @@
 
   function drawList() {
     var y = curY(), m = curM(), a = K(y, m, 1), b = K(y, m, dim(y, m));
-    var evs = EVENTS.filter(function (e) { return on[e.cat] && e.e >= a && e.s <= b; });
+    var evs = EVENTS.filter(function (e) { return e.e >= a && e.s <= b; });
     list.innerHTML = evs.length
       ? '<ol class="bd__rows">' + evs.map(function (e, i) {
           /* the date once per day, not once per event */
           var same = i > 0 && evs[i - 1].s === e.s;
-          return '<li' + (same ? ' class="is-same"' : '') + '>' + (same ? '<span class="bd__date-gap" aria-hidden="true"></span>' :
+          return '<li' + (same ? ' class="is-same"' : e.crawl ? ' class="is-crawl" style="' + color(e) + '"' : '') + '>' + (same ? '<span class="bd__date-gap" aria-hidden="true"></span>' :
             '<button type="button" class="bd__date" data-k="' + Math.max(e.s, a) + '" aria-label="Show ' + esc(DOW[dow(e.s)] + ', ' + short(e.s)) + ' on the month">' +
             '<small>' + (e.s < a ? MN[km(e.s) - 1].slice(0, 3) : DOW[dow(e.s)].slice(0, 3)) + '</small><b>' + kd(e.s) + '</b></button>') + card(e) + '</li>';
         }).join('') + '</ol>'
-      : '<p class="bd__none">Nothing in ' + MN[m - 1] + ' for these filters.</p>';
+      : '<p class="bd__none">Nothing in ' + MN[m - 1] + ' yet.</p>';
   }
 
   function drawChrome() {
     mname.innerHTML = esc(MN[curM() - 1]) + ' <span>' + curY() + '</span>';
     $('[data-step="-1"]').disabled = mi === 0;
     $('[data-step="1"]').disabled = mi === MONTHS.length - 1;
-    var allOn = CAT_KEYS.every(function (k) { return on[k]; });
-    filters.innerHTML = '<button type="button" class="pill" data-cat="*" aria-pressed="' + allOn + '">All</button>' +
-      CAT_KEYS.map(function (k) {
-        return '<button type="button" class="pill" data-cat="' + k + '" aria-pressed="' + (!allOn && on[k]) + '" style="--c:' + CATS[k].color + '">' +
-          '<i aria-hidden="true"></i>' + esc(CATS[k].label) + '</button>';
-      }).join('');
   }
 
   function drawAll() {
@@ -505,18 +518,6 @@
     if (!t || !host.contains(t)) return;
     if (t.hasAttribute('data-step')) return stepMonth(+t.getAttribute('data-step'));
     if (t.hasAttribute('data-view')) return setView(t.getAttribute('data-view'));
-    if (t.hasAttribute('data-cat')) {
-      var c = t.getAttribute('data-cat'), allOn = CAT_KEYS.every(function (k) { return on[k]; });
-      if (c === '*') CAT_KEYS.forEach(function (k) { on[k] = true; });
-      else if (allOn) CAT_KEYS.forEach(function (k) { on[k] = k === c; });
-      else {
-        on[c] = !on[c];
-        if (!CAT_KEYS.some(function (k) { return on[k]; })) CAT_KEYS.forEach(function (k) { on[k] = true; });
-      }
-      drawAll();
-      var again = filters.querySelector('[data-cat="' + c + '"]'); if (again) again.focus({ preventScroll: true });
-      return;
-    }
     if (t.hasAttribute('data-k')) {
       if (t.classList.contains('bd__date') && view === 'list') setView('month');
       select(+t.getAttribute('data-k'));

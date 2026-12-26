@@ -528,8 +528,7 @@ removed on 2026-12-17.
 **What a visitor gets.** A month grid with each event as a small chip on its
 day (a coloured edge per category; our own events in solid orange) and runs of
 days as one bar across them. Picking a day lists all its events in the panel
-beside the grid (below it on tablets and phones). Category filters (the first
-click shows just that kind), a Month/List switch, Today, back/forward arrows,
+beside the grid (below it on tablets and phones). A Month/List switch, Today, back/forward arrows,
 and Full screen, which lets the calendar take the whole window (Esc or the
 browser's Back closes it). Arrow keys move day to day; PageUp/PageDown change
 month. On phones the grid shows a dot per event and swiping the day's events
@@ -547,19 +546,30 @@ calendar is one screen tall on desktops (never under 800px).
 **The events (loaded 2026-12-17)** come from the researched import list
 (Dec 18, 2026 → Nov 2027): New Year's Eve parties, Fiserv Forum and Landmark
 Credit Union Live shows, Marquette home games, Foo Fighters, Summerfest, school
-breaks and holidays. Categories: Ours · Live music · Game day · Nights out
-(parties, comedy, shows) · Festivals · Dates to know. Times the source had not
+breaks and holidays. Times the source had not
 published are left blank, never guessed. The Shamrock ticket drop (Jan 3) has
 no release time yet: add `time` to it in `js/board-events.js` once it's set.
 
+**Colours, not categories (owners, 12/26/26).** The category filters and labels
+are gone. Each event names a `color` from the palette at the top of
+`js/board-events.js`, whatever feels like that event (Marquette is gold, a glow
+party violet). Green belongs to Shamrock Shuffle and St. Patrick's Day.
+
+**Crawl days (owners, 12/26/26).** `crawl: true` marks the day of one of our
+crawls: the whole square fills with its deep colour and its name, and NOTHING
+ELSE is listed that day. `js/board.js` enforces it (`clear()`): other events on
+the date are left off, and a longer run skips it, so PBR (3/6-3/7) shows on 3/7
+only. The ticket drop and early bird are `ours: true` but not crawls, so other
+events still show on those days.
+
 **Past events hide themselves.** Anything that ended before today is left off
 the calendar; its entry stays in the file as the archive. **Except our own**
-(`cat: 'ours'`, since 12/22/26): they stay through the end of their month,
+(`ours: true`, since 12/22/26): they stay through the end of their month,
 faded and tagged "That's a wrap", so 12 Bars still shows on December 2026.
 Give a finished crawl a recap link (`cta: 'See the recap'`).
 
 **Dates to know** (`marker: true`) — holidays and school breaks — are a grey
-label beside the day number, or a pale hatched band across a run, and a slim
+label by the day number, or a hatched band across a run in its own colour, and a slim
 dashed line in the day panel. Never a card.
 
 **Links.** Our own pages open in place; outside addresses (tickets, venue
@@ -567,11 +577,11 @@ pages) open in a new tab, with `rel="noopener"`. Buttons default to "More
 info" for outside links.
 
 **Event cards are tickets** (2026-12-17): a stub on the left in the
-category's tint with the start time large ("7:30 / PM"; a run's length,
+event's colour with the start time large ("7:30 / PM"; a run's length,
 "3 / DAYS"; or "TBA / TIME" when none is published), a perforation with
 notches cut top and bottom, then the details and a text link underlined in
-the category colour. Our own events get a solid orange stub. The small
-chips on the grid are a plain tint — no coloured edge.
+the same colour. A crawl's stub is its deep colour with white type. The small
+chips on the grid are the solid colour — no coloured edge.
 
 **List view** is the whole month, so the day panel is hidden there; each
 date shows once, however many events share it.
@@ -618,15 +628,17 @@ FigJam-style craft on top; inside the paper it stays as legible as before.
   soft shadow.
   - **On dates:** an event in `js/board-events.js` names one with
     `sticker: 'clover'`. It goes on that day's square and on the event's
-    ticket. Keep them rare, one or two a month. Placed now: drop (Jan 3),
+    ticket. Since 12/26/26 they are bigger and straddle the line into the
+    square above, whose chips stop short of them (`fit()`). Keep them rare, one or two a month. Placed now: drop (Jan 3),
     nye, star (TSO), heart, hoops (National Marquette Day, Villanova finale),
     clover (Shamrock), pint (St. Patrick's), sun (spring break), bolt (Foo
     Fighters), vinyl (Phoebe Bridgers), star (Summerfest wk 1), snowflake
     (12 Bars).
   - **Loose:** fixed in `js/board.js`:
     - BSS logo and MKE, tucked under the paper's bottom edge;
-    - 21+ and a record, on the cork behind the tickets;
-    - a smiley in the header's empty run.
+    - 21+ and a record, on the cork behind the tickets.
+
+    (The header's smiley came off on 12/26/26.)
 
     None sits over anything to read or tap.
 - **Seams:** the neighbouring sheets tear over the cork (homepage: the
@@ -996,7 +1008,7 @@ every bit of it off.
 
 | Season | What the page says |
 |---|---|
-| `save` (now) | Not on sale yet; follow on Instagram; each district "Drops soon" |
+| `save` (now) | "Early bird tickets Jan 3" chip in the hero; follow on Instagram; each district "Drops Jan 3" |
 | `onsale` | On sale now; "Early bird tickets through January: $19.50" under the headline; a ticket and the $19.50 early-bird price on each district |
 | `selling` | "Two districts left"; Water and Brady stamped "Sold out" in the picker and priced at the $35 placeholder (after the early bird) |
 | `dayof` | Happening today; each district links to its specials |
