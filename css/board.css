@@ -3,7 +3,7 @@
    "The calendar (2026-12)".
 
    1 the surface and its head      5 the day panel and event cards
-   2 filters                       6 list view
+   2 crawl days                    6 list view
    3 the month grid                7 full screen
    4 chips, bars, dots             8 motion
                                    9 tablets and phones
@@ -15,9 +15,9 @@
    days are sticky notes; stickers (js/board-stickers.js) sit on the big
    dates and around the edges, in the flat, white-bordered FigJam manner.
    The craft is all on the outside: INSIDE the paper the calendar stays
-   quiet and legible — hairlines, Space Grotesk, a category's colour only
-   ever marking (a dot, a tint), type on it near-black (12:1 or better on
-   the tints, 7:1 on the solid orange of our own events). */
+   legible — hairlines, Space Grotesk, each event in its own colour with
+   near-black type on it (7:1 or better; the palette is in
+   js/board-events.js). The one loud thing is the day of our own crawl. */
 
 /* ── 1 THE SURFACE AND ITS HEAD ───────────────────────────────── */
 .bd{
@@ -103,19 +103,6 @@ html.bd-max .bd__icon--max .i-close{display:block}
 .bd__seg button[aria-pressed="true"]{background:var(--surface); color:var(--ink-b); box-shadow:0 1px 2px rgba(17,17,16,.1), 0 2px 6px rgba(17,17,16,.06)}
 .bd button:focus-visible, .bd a:focus-visible{outline:2px solid #FF7A33; outline-offset:2px}
 
-/* ── 2 FILTERS ────────────────────────────────────────────────── */
-.bd__filters{display:flex; flex-wrap:wrap; gap:8px}
-.pill{
-  display:inline-flex; align-items:center; gap:8px; height:34px; padding:0 14px; border-radius:999px;
-  border:1px solid var(--line); background:var(--surface); color:#3A3A36;
-  font:600 13.5px/1 var(--body); cursor:pointer; white-space:nowrap;
-  transition:background-color .15s, border-color .15s, color .15s;
-}
-.pill i{width:8px; height:8px; border-radius:50%; background:var(--c)}
-.pill:hover{border-color:#D6D5CF; background:var(--wash)}
-.pill[aria-pressed="true"]{background:var(--ink-b); border-color:var(--ink-b); color:#fff}
-.pill[aria-pressed="true"] i{box-shadow:0 0 0 2px #fff}
-
 /* ── 3 THE MONTH GRID ─────────────────────────────────────────── */
 .bd__main{flex:1 1 auto; min-width:0; min-height:0; display:flex; flex-direction:column}
 /* overflow stays visible so a date's sticker can sit across the lines;
@@ -163,8 +150,31 @@ button.dd:hover{background:#FAFAF7}
 /* the number, and beside it any date to note ("New Year's Eve") as a
    quiet grey label — a marker, not an event */
 .dd__top{display:flex; align-items:center; gap:6px; min-width:0}
-.dd.has-stk .dd__top{padding-right:clamp(30px, 2.6vw, 42px)}
+/* under a sticker the label takes its own line, or it had no room at all */
+.dd.has-stk .dd__top{flex-wrap:wrap; gap:0 6px}
+.dd.has-stk .dd__mark{flex:0 0 100%}
 .dd__mark{min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font:600 11px/1.2 var(--body); letter-spacing:.02em; color:var(--muted)}
+
+/* ── 2 CRAWL DAYS ─────────────────────────────────────────────── */
+/* The day of one of our crawls: the whole square in the event's deep
+   colour with its name set large, the only thing on that date. */
+.dd--crawl, button.dd--crawl:hover, .dd--crawl.is-sel{
+  color:#fff; border-color:transparent;
+  background:repeating-linear-gradient(-45deg, rgba(255,255,255,.075) 0 9px, transparent 9px 18px) var(--c);
+}
+button.dd--crawl:hover{filter:brightness(1.08)}
+.dd--crawl.is-sel{box-shadow:0 0 0 2px var(--ink-b), inset 0 0 0 2px #fff}
+.dd--crawl .dd__n{font-size:14px; font-weight:700}
+.dd--crawl.is-past .dd__n{color:#fff}
+.dd--crawl.is-past, button.dd--crawl.is-past:hover{background-color:color-mix(in srgb, var(--c) 70%, #5E5E58)}  /* greyed, not lightened: the white type keeps its contrast */
+.dd--crawl.is-today .dd__n::after{filter:brightness(0) invert(1)}
+.dd__crawl{flex:1 1 auto; min-height:0; min-width:0; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:5px; container-type:inline-size}
+.dd__crawl b{
+  font:400 clamp(26px, 31cqw, 50px)/.58 var(--display); text-transform:uppercase; letter-spacing:.01em;
+  padding-top:.16em; text-wrap:balance;
+}
+.dd__crawl small{font:700 12px/1.2 var(--body)}
+.dd--crawl .dd__chips{flex:0 0 auto}
 
 /* ── 4 CHIPS, BARS, DOTS ──────────────────────────────────────── */
 .dd__chips{flex:1 1 0; min-height:0; display:flex; flex-direction:column; gap:3px; min-width:0}
@@ -178,13 +188,12 @@ button.dd:hover{background:#FAFAF7}
      folds what does not fit into "+N more" — a chip that shrank instead
      always looked as if it fit, and came out sliced */
   flex:none;
-  background:color-mix(in srgb, var(--c) 17%, #fff);
+  background:var(--c);
   font:600 12px/1.25 var(--body); color:var(--ink-b);
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
 }
-.chip__t{font-weight:500; color:#55554F; margin-right:5px; font-variant-numeric:tabular-nums}
-.chip--ours{background:var(--c); box-shadow:none; font-weight:700}
-.chip--ours .chip__t{color:rgba(20,20,18,.72)}
+.chip__t{font-weight:500; color:rgba(20,20,18,.8); margin-right:2px; font-variant-numeric:tabular-nums}
+.chip--ours{font-weight:700}
 .chip.is-past{opacity:.55}
 .chip[hidden], .dd__more[hidden]{display:none}
 /* a cramped square (fit() in board.js): one line each */
@@ -193,11 +202,11 @@ button.dd:hover{background:#FAFAF7}
 button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
 
 .dd__bars{display:grid; gap:3px; margin-inline:-9px}
-.bar{position:relative; display:block; height:20px; min-width:0; background:color-mix(in srgb, var(--c) 18%, #fff)}
+.bar{position:relative; display:block; height:20px; min-width:0; background:color-mix(in srgb, var(--c) 55%, #fff)}
 .bar--gap{visibility:hidden}
 /* a run of dates to note (a school break): a pale hatched band */
-.bar--mark{background:repeating-linear-gradient(135deg, #F1F0EC 0 6px, #E8E7E2 6px 12px)}
-.bar--mark .bar__n{color:#55554F; font-weight:500}
+.bar--mark{background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 24%, #fff) 0 6px, color-mix(in srgb, var(--c) 42%, #fff) 6px 12px)}
+.bar--mark .bar__n{font-weight:500}
 .bar--s{margin-left:12px; border-radius:6px 0 0 6px}
 .bar--e{margin-right:12px; border-radius:0 6px 6px 0}
 .bar--s.bar--e{border-radius:6px}
@@ -249,10 +258,11 @@ button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
 .bd__ddate{margin:0; font:700 26px/1.15 var(--body); letter-spacing:-.01em}
 .bd__evs{display:flex; flex-direction:column; gap:18px}
 /* An event is a TICKET, not a card with a coloured edge: a stub on the
-   left in the category's tint carrying the start time large, a
+   left in the event's own colour carrying the start time large, a
    perforation with a notch bitten out top and bottom, then the details.
    Bar crawls run on tickets; the shape says "you could go to this".
-   Our own events get a solid orange stub. The notches are cut with a
+   A crawl's stub is its deep colour with white type. The notches are
+   cut with a
    mask, so they show whatever is behind the ticket. */
 .ev{
   --stub:74px; --notch:7px;
@@ -275,21 +285,21 @@ button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
 .ev__stub{
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
   padding:16px 6px; text-align:center;
-  background:color-mix(in srgb, var(--c) 16%, #fff); color:var(--ink-b);
+  background-color:var(--c); color:var(--ink-b);
   /* the perforation */
   background-image:linear-gradient(to bottom, rgba(17,17,16,.28) 50%, transparent 0);
   background-size:1.5px 8px; background-repeat:repeat-y; background-position:right top;
 }
 .ev__stub b{font:700 22px/1 var(--body); letter-spacing:-.02em; font-variant-numeric:tabular-nums; word-break:break-word}
-.ev__stub small{font:700 10.5px/1 var(--body); letter-spacing:.12em; text-transform:uppercase; color:rgba(20,20,18,.66)}
-.ev--ours .ev__stub{background-color:var(--c)}
-.ev--ours .ev__stub small{color:rgba(20,20,18,.75)}
+.ev__stub small{font:700 10.5px/1 var(--body); letter-spacing:.12em; text-transform:uppercase; color:rgba(20,20,18,.8)}
+.ev--crawl .ev__stub, .ev--crawl .ev__stub small{color:#fff}
 .ev__body{padding:15px 16px 16px; min-width:0}
-.ev__cat{display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0; font:600 11.5px/1 var(--body); letter-spacing:.07em; text-transform:uppercase; color:var(--muted)}
-.ev__cat i{width:8px; height:8px; border-radius:50%; background:var(--c)}
+.ev__tags{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px; font:600 11.5px/1 var(--body); text-transform:uppercase}
 .ev__tag{padding:3px 7px; border-radius:999px; background:#F1F0EC; color:#4A4A45; letter-spacing:.04em}
 .ev__tag--sample{background:var(--ink-b); color:#fff}
-.ev__name{margin:8px 0 5px; font:700 18px/1.22 var(--body); letter-spacing:-.01em}
+.ev__name{margin:0 0 5px; font:700 18px/1.22 var(--body); letter-spacing:-.01em}
+/* room for the sticker on the ticket's corner */
+.ev:has(> .stk--ev):not(:has(.ev__ph)) .ev__name, .bd__list .ev:has(> .stk--ev) .ev__name{padding-right:46px}
 .ev__meta{margin:0; font:500 13.5px/1.45 var(--body); color:#4E4E49}
 .ev__note{margin:8px 0 0; font:500 13.5px/1.45 var(--body); color:var(--ink-b)}
 .ev__go{
@@ -300,7 +310,6 @@ button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
 }
 .ev__go svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 .ev__go:hover{gap:10px; border-color:var(--ink-b)}
-.ev--ours .ev__go{border-color:var(--c)}
 .ev.is-past .ev__ph img{filter:grayscale(.5)}
 /* a date to note: a sticky note, in the day panel and the list */
 .mk{
@@ -308,10 +317,8 @@ button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
   background-image:linear-gradient(rgba(120,90,0,.06) 0 14px, rgba(0,0,0,0) 14px);
   box-shadow:0 1px 1px rgba(40,20,5,.18), 0 14px 14px -10px rgba(40,20,5,.42);
 }
-.mk .mk__k{color:#6E5A12}
 .mk .mk__d{color:#3D3510}
 .mk__n{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin:0; font:700 15px/1.3 var(--body)}
-.mk__k{font:600 11px/1 var(--body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
 .mk__d{margin:4px 0 0; font:500 13.5px/1.4 var(--body); color:#4E4E49}
 .mk__go{display:inline-flex; align-items:center; gap:5px; margin-top:6px; font:600 13px/1 var(--body); color:var(--ink-b)}
 .mk__go svg, .ev__go svg{flex:none}
@@ -361,19 +368,19 @@ button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
   display:block; width:100%; height:100%; overflow:visible;
   filter:drop-shadow(0 1px .5px rgba(40,20,5,.28)) drop-shadow(0 5px 5px rgba(40,20,5,.24));
 }
-/* on a date: across the corner of its square, over the line */
-.stk--day{z-index:3; top:-12px; right:-8px; width:clamp(40px, 3.3vw, 54px); aspect-ratio:1}
+/* on a date: big enough to straddle the line, half in the square above
+   (whose chips stop short of it: fit() in board.js) and a little into
+   the one beside, never as far as that day's number */
+.stk--day{z-index:3; top:calc(var(--stk) * -.5); right:-8px; width:var(--stk); aspect-ratio:1}
+.bd__grid{--stk:clamp(66px, 5.4vw, 90px)}
 /* on that event's ticket */
-.stk--ev{z-index:5; top:-18px; right:-14px; width:60px; aspect-ratio:1}
-/* on the paper, in the header's empty run */
-.stk--head{position:relative; flex:none; width:62px; aspect-ratio:1; margin:-16px 9% -16px auto}
-.stk--head-sm{display:none}
+.stk--ev{z-index:5; top:-24px; right:-16px; width:78px; aspect-ratio:1}
 /* tucked under the bottom edge of the calendar: the paper lies over them */
-.stk--tuck{z-index:0; bottom:-64px; width:clamp(92px, 7vw, 124px); aspect-ratio:1}
+.stk--tuck{z-index:0; bottom:-74px; width:clamp(116px, 8.8vw, 156px); aspect-ratio:1}
 .stk--tuck-l{left:5%}
-.stk--tuck-r{right:12%; bottom:-58px; width:clamp(100px, 7.6vw, 134px)}
+.stk--tuck-r{right:12%; bottom:-68px; width:clamp(124px, 9.4vw, 166px)}
 /* stuck on the cork, behind the tickets */
-.stk--cork{z-index:0; width:clamp(78px, 6vw, 104px); aspect-ratio:1}
+.stk--cork{z-index:0; width:clamp(98px, 7.6vw, 132px); aspect-ratio:1}
 .stk--cork-a{right:-6px; top:38%}
 .stk--cork-b{right:calc(var(--day-w) - 120px); bottom:-34px}
 .bd.is-list .stk--cork{display:none}
@@ -382,7 +389,7 @@ button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
 /* the list is the whole month, so the day panel steps aside */
 .bd.is-list .bd__day{display:none}
 .bd.is-list .bd__frame{grid-template-columns:minmax(0,1fr)}
-.bd__list .stk--ev{width:52px; top:-14px; right:-10px}
+.bd__list .stk--ev{width:64px; top:-16px; right:-10px}
 .bd__list{flex:1 1 auto; min-height:0; overflow:auto; scrollbar-width:thin; padding:16px 16px 8px 4px; margin:-16px -16px 0 -4px}
 .bd__list[hidden]{display:none}
 .bd__rows{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px}
@@ -397,6 +404,8 @@ button.dd:hover .dd__more{background:#EFEEEA; color:var(--ink-b)}
 .bd__date:hover{background:var(--wash)}
 .bd__date small{font:600 11px/1 var(--body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
 .bd__date b{font:700 24px/1 var(--body); font-variant-numeric:tabular-nums}
+.is-crawl .bd__date, .is-crawl .bd__date:hover{background:var(--c); border-color:var(--c); color:#fff}
+.is-crawl .bd__date small{color:#fff}
 .bd__rows .ev, .bd__rows .mk{max-width:none}
 .bd__rows .ev:has(.ev__ph){display:grid; grid-template-columns:minmax(160px, 34%) 1fr}
 .bd__rows .ev__ph{aspect-ratio:auto; min-height:100%}
@@ -429,14 +438,12 @@ html.bd-max .bd__frame{height:max(800px, 100%)}
 
 /* ── 9 TABLETS AND PHONES ─────────────────────────────────────── */
 @media (max-width:1279px){
-  /* the header takes two rows here and the filters two lines, which
-     left the weeks too short to show a single chip under a run's bar;
+  /* the header takes two rows here, which left the weeks too short to
+     show a single chip under a run's bar;
      the board may run a little past one screen instead */
   .bd__frame{height:max(920px, calc(100svh - var(--hdr-h, 80px) - 36px))}
   .bd__head{grid-template-columns:minmax(0,1fr) auto}
   .bd__lead{grid-column:1 / -1; display:flex; align-items:center}
-  .stk--head{display:none}
-  .stk--head-sm{display:block; width:58px; margin:-10px 12% -18px auto}
 }
 /* Tablets: the day panel drops below the month; events two across. */
 @media (max-width:1099px){
@@ -447,6 +454,8 @@ html.bd-max .bd__frame{height:max(800px, 100%)}
   .stk--cork-b{right:auto; left:-8px; bottom:-30px}
   .bd__evs{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr))}
   .bd__list{overflow:visible}
+  /* one narrow line has room for the name or the time: the name */
+  .dd.is-tight .chip__t{display:none}
 }
 /* Phones: a compact month with a dot per event; the day's events are
    the main thing, underneath. */
@@ -456,13 +465,14 @@ html.bd-max .bd__frame{height:max(800px, 100%)}
   .bd__frame{gap:52px}
   .bd__tape{width:96px; height:26px; top:-13px}
   .bd__pin{width:14px; height:14px; top:7px} .bd__pin--l{left:7px} .bd__pin--r{right:7px}
-  .stk--day{width:22px; top:-5px; right:-5px}
+  .bd__grid{--stk:clamp(27px, 8.4vw, 40px)}
+  .stk--day{top:calc(var(--stk) * -.64); right:calc(var(--stk) * -.44)}  /* clear of the centred number */
   .dd.has-stk .dd__top{padding-right:0}
-  .stk--head-sm{width:50px; margin-right:6%}
-  .stk--tuck{width:80px; bottom:-40px}
-  .stk--tuck-r{width:84px; bottom:-34px; right:7%}
-  .stk--cork{width:70px}
-  .stk--ev{width:50px; top:-14px; right:-8px}
+  .dd__crawl{display:none}
+  .stk--tuck{width:92px; bottom:-46px}
+  .stk--tuck-r{width:98px; bottom:-42px; right:7%}
+  .stk--cork{width:84px}
+  .stk--ev{width:64px; top:-18px; right:-8px}
   .bd__dhead{margin-bottom:18px}
   .bd__day .ev{rotate:-.5deg} .bd__day .ev:nth-child(even){rotate:.6deg}
   .bd__head{grid-template-columns:minmax(0,1fr) auto; gap:14px 12px}
@@ -473,9 +483,6 @@ html.bd-max .bd__frame{height:max(800px, 100%)}
   .bd__icon{width:36px; height:36px}
   .bd__tools{grid-column:1 / -1}
   .bd__tools .bd__seg{margin-left:auto}
-  .bd__filters{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 -12px; padding:0 12px}
-  .bd__filters::-webkit-scrollbar{display:none}
-  .pill{flex:0 0 auto}
   .bd__month-view{border-radius:14px}
   .bd__dow span{padding:8px 0; text-align:center; letter-spacing:0}
   .bd__dow b{display:none}
@@ -488,11 +495,10 @@ html.bd-max .bd__frame{height:max(800px, 100%)}
   .bar--s{margin-left:5px} .bar--e{margin-right:5px}
   .bar__n{display:none}
   .dd__dots{display:flex; gap:3px; justify-content:center; margin-top:auto}
-  .dd__dots i{width:6px; height:6px; border-radius:50%; background:var(--c)}
+  .dd__dots i{width:7px; height:7px; border-radius:50%; background:var(--c); box-shadow:inset 0 0 0 1px rgba(20,20,18,.28)}
   .dd__dots i.is-mark{background:transparent; box-shadow:inset 0 0 0 1.5px #8A8A84}
   .dd__top{justify-content:center}
   .dd__mark{display:none}
-  .bar--mark{background:#DAD9D3}
   .bd__evs{grid-template-columns:minmax(0,1fr)}
   .bd__rows > li{grid-template-columns:52px minmax(0,1fr); gap:10px}
   .bd__rows .ev:has(.ev__ph){display:block}

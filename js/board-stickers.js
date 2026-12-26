@@ -51,7 +51,7 @@
     },
     drop: {
       cut: '<path d="' + TICKET + '"/>',
-      art: '<path d="' + TICKET + '" fill="#FF7A33"/>' +
+      art: '<path d="' + TICKET + '" fill="#5CC873"/>' +
            '<path d="M30 30v40" stroke="' + INK + '" stroke-width="1.6" stroke-dasharray="3 3" opacity=".5"/>' +
            '<text x="19" y="54" style="' + G + ';font-size:9px;letter-spacing:.06em" fill="' + INK + '" transform="rotate(-90 19 50)" text-anchor="middle">TIX</text>' +
            '<text x="60" y="66" style="' + D + ';font-size:50px" fill="' + INK + '" text-anchor="middle">DROP!</text>'

@@ -1217,7 +1217,8 @@ img.is-arriving{opacity:0}
      words rather than to bury it. Portrait sources especially — a 2:3
      frame in a 16:10 hero throws away 60% of its height, and which 40%
      you keep is a composition decision, not a default. */
-  object-position:50% var(--hero-pos, 50%);
+  /* --hero-pos-x is the sideways crop, for wide pictures on phones. */
+  object-position:var(--hero-pos-x, 50%) var(--hero-pos, 50%);
   /* if the file is missing or still loading, the browser paints the alt
      text across the hero. Hide it visually — the gradient underneath is
      the intended fallback. Screen readers still get the alt attribute. */
