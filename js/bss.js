@@ -5,6 +5,18 @@
 (function () {
   'use strict';
 
+  /* THE SEASON (onsale | selling | dayof | recap) is on every
+     page's <html data-season>; ./bin-season.sh changes it. ?season=
+     previews another one, on localhost or with ?review only, the same
+     rule as js/event-skin.js, so a link can never make the live site
+     claim tickets are on sale. Runs first: js/board-events.js reads it. */
+  (function (root, q) {
+    var want = q.get('season');
+    var reviewing = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || q.has('review');
+    if (reviewing && /^(onsale|selling|dayof|recap)$/.test(want || '')) root.setAttribute('data-season', want);
+    else if (!root.hasAttribute('data-season')) root.setAttribute('data-season', 'onsale');
+  })(document.documentElement, new URLSearchParams(location.search));
+
   /* One place for the two real destinations, so a change to either does not
      mean hunting through the footer and the contact page separately. */
   var IG   = 'https://www.instagram.com/barscenesocials/';
@@ -27,6 +39,11 @@
   var TIX     = '/tickets';
   var TIX_EXT = false;
   var TIX_SUB = 'All tickets';
+  /* Where they go instead while Shamrock is on sale (data-season onsale
+     or selling): its street picker, since each street has its own
+     checkout. Both links are drawn; the season shows one. */
+  var TIX_SALE     = '/shamrockshuffle#districts';
+  var TIX_SALE_SUB = 'Shamrock Shuffle · 3/6/27';
   /* The date printed on a ticket's two stubs when the markup gives none —
      in practice the drawer ticket. The next crawl's date (Shamrock) since
      12/16/26; it was 12/12/26. The Haunted page's tickets carry their own
@@ -64,18 +81,23 @@
     { id:'jameson',    name:'Jameson',         src:'jameson.png',    k:1,    w:755,  h:430 },
     { id:'suncruiser', name:'Sun Cruiser',     src:'suncruiser.png', k:.98,  w:960,  h:430 }
   ];
-  /* SHAMROCK SHUFFLE 18 SPONSORS (owners, 2026-12-23). Green T is Saint
-     Brady's (the Haunted strip's file). guinness.png is the owner's
+  /* SHAMROCK SHUFFLE 18 SPONSORS (owners, 2026-12-23). The fifth
+     spot was Saint Brady Green T, then Coors Light (12/30/26); Black
+     Irish, the Irish cream, took it on 1/1/27. Coors Light is out "for
+     now" and may return; its file stays, 12 Bars uses it. Carbliss joined
+     1/1/27.
+     guinness.png is the owner's
      logo turned white. A partner with no src would show as its name in
      the display face (.partners__name). Miller Lite and Jameson run a
      step larger here than in the 12 Bars list, to sit optically level
-     with the Guinness and Green T marks (12/23/26). */
+     with the Guinness mark (12/23/26). */
   var SHAMROCK_PARTNERS = [
     { id:'millerlite', name:'Miller Lite', src:'millerlite.png', k:1.3,  w:285, h:205 },
     { id:'jameson',    name:'Jameson',     src:'jameson.png',    k:1.15, w:755, h:430 },
     { id:'guinness',   name:'Guinness',    src:'guinness.png',   k:1.15, w:680, h:347 },
     { id:'suncruiser', name:'Sun Cruiser', src:'suncruiser.png', k:.98,  w:960, h:430 },
-    { id:'greent',     name:'Saint Brady Green T', src:'saintbrady.png', k:.84, w:1142, h:416 }
+    { id:'blackirish', name:'Black Irish', src:'blackirish.png', k:1.6,  w:712, h:580 },
+    { id:'carbliss',   name:'Carbliss',    src:'carbliss.png',   k:.94 , w:1064, h:372 }
   ];
   window.BSS_PARTNERS = { christmas: XMAS_PARTNERS, shamrock: SHAMROCK_PARTNERS };
 
@@ -594,7 +616,8 @@
         '<div class="more__menu">' + moreLinks + '</div></div>' +
       '</nav>' +
       '<div class="hdr__cta" style="flex:none">' +
-        '<a class="btn btn--white" href="' + TIX + '"' + tixAttrs() + '>Get tickets</a>' +
+        '<a class="btn btn--white" data-when="dayof recap" href="' + TIX + '"' + tixAttrs() + '>Get tickets</a>' +
+        '<a class="btn btn--white" data-when="onsale selling" href="' + TIX_SALE + '">Get tickets</a>' +
       '</div>' +
       '<button class="burger" type="button" data-burger>Menu</button>' +
     '</div>' +
@@ -604,9 +627,12 @@
       '<span class="kicker">Menu</span>' +
       '<button class="btn" type="button" data-close>Close</button></div>' +
       drawerLinks +
-      '<a class="ticket ticket--flat" href="' + TIX + '"' + tixAttrs() + ' ' +
+      '<a class="ticket ticket--flat" data-when="dayof recap" href="' + TIX + '"' + tixAttrs() + ' ' +
         'style="margin-top:26px" data-ticket data-main="Get tickets" ' +
         'data-sub="' + esc(TIX_SUB) + '" data-fill="#91EC8E"></a>' +
+      '<a class="ticket ticket--flat" data-when="onsale selling" href="' + TIX_SALE + '" ' +
+        'style="margin-top:26px" data-ticket data-main="Get tickets" ' +
+        'data-sub="' + esc(TIX_SALE_SUB) + '" data-fill="#91EC8E"></a>' +
       '</div>';
   }
 
@@ -618,7 +644,9 @@
         // & MLK/Third) until 12/16/26; Shamrock since. It has a date but no
         // time or route yet, so the second lines say only what the
         // Shamrock page says.
-        '<div><p class="ftr__h">When</p><p class="small">Saturday 3/6/27<br>Early bird tickets Jan 3</p></div>' +
+        '<div><p class="ftr__h">When</p><p class="small">Saturday 3/6/27' +
+          '<span data-when="onsale"><br>Early bird on sale now</span>' +
+          '<span data-when="selling"><br>Tickets on sale now</span></p></div>' +
         '<div><p class="ftr__h">Where</p><p class="small">Shamrock Shuffle 18<br>Milwaukee, Wisconsin</p></div>' +
         '<div><p class="ftr__h">Who</p><p class="small">21 and over<br>You\'re never too old for fun</p></div>' +
         '<div><p class="ftr__h">Find us</p><p class="small">' +

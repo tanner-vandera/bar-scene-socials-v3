@@ -918,7 +918,7 @@ anywhere else. Shamrock Shuffle is the first. Files:
   CSS (`--sk-glyph`). Edit the drawing there, run it with `--write`.
 
 Loaded by `shamrockshuffle.html` and the homepage (CSS + JS) and, for the
-Shamrock card's lockup only, by About, Tickets, and the "Up next" blocks on
+Shamrock card's logo only, by About, Tickets, and the "Up next" blocks on
 the 12 Bars and Haunted pages (CSS only).
 
 **A skin on part of a page (12/18/26).** `data-skin` also works on a plain
@@ -1008,8 +1008,7 @@ every bit of it off.
 
 | Season | What the page says |
 |---|---|
-| `save` (now) | "Early bird tickets Jan 3" chip in the hero; follow on Instagram; each district "Drops Jan 3" |
-| `onsale` | On sale now; "Early bird tickets through January: $19.50" under the headline; a ticket and the $19.50 early-bird price on each district |
+| `onsale` (now, since 1/1/27) | On sale now; "Early bird tickets through January: $19.50" under the headline; a ticket and the $19.50 early-bird price on each district |
 | `selling` | "Two districts left"; Water and Brady stamped "Sold out" in the picker and priced at the $35 placeholder (after the early bird) |
 | `dayof` | Happening today; each district links to its specials |
 | `recap` | That's a wrap on #18; see the photos |
@@ -1035,21 +1034,28 @@ the names and take the class off. The charity FIGURE ($133,000+) is the
 live site's own and stays. "Est. 2010" is printed on the event's shirt
 (`images/shamrock-shuffle-polaroid-3.jpg`).
 
-### When Shamrock goes on sale — every place that changes
+### When Shamrock goes on sale — one command
 
-1. `shamrockshuffle.html`: `data-season="onsale"`; each district ticket's
-   `href` → its TicketSignup page (they point at `#districts` now); real
-   prices; confirm or replace every `.sk-ph` and remove the tags.
-2. `bin-seo.py`: Shamrock gets `offers` (one per district, the way
-   `xmas_offers()` did 12 Bars) and a start time once announced; its
-   description drops "Not on sale yet". Then `/usr/bin/python3 bin-seo.py`.
-3. `js/bss.js`: `TIX` → `/shamrockshuffle#districts`, `TIX_SUB`, `TIX_DATE`;
-   the 3/6 calendar chip gets its "on sale" chip and `chipGo`.
-4. Shamrock cards (home, About, Tickets): "On sale now" sticker
-   (`sticker--onsale`); Tickets page: the "Nothing is on sale" line goes.
-5. The "Up next" pair (12 Bars and Haunted pages) goes back to "One to
-   join now" with a ticket. Happening Now gets a Shamrock row.
-6. `sitemap.xml` lastmod, then `./bin-bump.sh`.
+    ./bin-season.sh onsale
+
+Since 12/30/26 every page carries `<html data-season>`, and that command
+changes all of them, plus `SEASON` in `bin-seo.py` (search and share text,
+one `Offer` per street), then bumps the cache token. Publish as usual.
+(The `save` season was retired 1/1/27.) What switches:
+
+- **Home, /shamrockshuffle:** hero, street cards (straight to each street's
+  TicketSignup page, new tab), the "When do tickets go on sale?" FAQ.
+- **/tickets:** the four street names go straight to checkout.
+- **12 Bars, Haunted:** "Up next" becomes "One to join now" with a ticket.
+- **About card, footer, header and menu "Get tickets", the 3/6 calendar note.**
+
+Preview any page locally with `?season=onsale`. The show/hide rules are at
+the end of `css/bss.css`. The four links are in `index.html`,
+`shamrockshuffle.html`, `tickets.html` and `SHAMROCK_TIX` in `bin-seo.py`;
+change all four files together.
+
+**2/1/27, when early bird ends:** there is no plain "regular price" season.
+`selling` shows $35 (unconfirmed) but also marks Water and Brady sold out.
 
 Selling out: `data-season="selling"`, put the right districts in
 `data-sold-when`, and make the notice and the hero chip name them. Day of:
@@ -1057,10 +1063,17 @@ Selling out: `data-season="selling"`, put the right districts in
 12 Bars lanyard page, `12barsofchristmas/specials.html`, is the model).
 Recap: `recap`, then the "That's a wrap" steps in the 12 Bars section.
 
-**Before it ships at all:** Shrikhand loads from Google Fonts, the only
-face on the site that is not self-hosted (see `css/fonts.css` for why
-that matters). Self-host it in `fonts/` (OFL 1.1 allows it), or swap the
-lockup for the owners' own logo art — the markup notes in the CSS say how.
+**Shrikhand is gone (1/1/27):** the logo is art now and the closing line
+uses the house headline, so no font loads from Google any more. The "save"
+season was retired the same day, when tickets went on sale; its content is
+in git history (commit 17a804c) for the next event.
+
+**The owners' logo (1/1/27)** replaced the typed lockup and the "18th
+annual" line: `images/shamrock-shuffle-logo.webp` (1400w) and `-760.webp`,
+class `.sk-logo`, in both heroes, the event cards (About, 12 Bars, Haunted),
+the tickets page and the share image. Its alt text is the page's headline.
+It says "18th", so it needs new art each year. Earlier notes here about the lockup's clover and sway describe
+the typed version.
 
 ## Shamrock page order and copy (2026-12-23)
 
@@ -1093,7 +1106,7 @@ The owners' notes, on both the homepage and /shamrockshuffle:
   in the nav. The FAQ is a hand-kept copy of /shamrockshuffle#faq —
   change one, change both.
 - **Partners strip:** `SHAMROCK_PARTNERS` in js/bss.js (Miller Lite,
-  Jameson, Guinness, Sun Cruiser, Saint Brady Green T), on the house black
+  Jameson, Guinness, Sun Cruiser, Black Irish, Carbliss), on the house black
   like the other events' strips.
 
 ## Seams, buttons and polish (2026-12-18)
@@ -1343,11 +1356,7 @@ links to. It was "What's worth leaving for".
   two and this site say $22,000.
 - **What becomes of the Haunted page** now that the crawl has happened.
 - **Shamrock, before early bird opens on 1/3/27:**
-  - the four TicketSignup links. Every ticket button still points at
-    `#districts`; they only show in the on-sale seasons, so nothing is
-    broken while the page is on "Save the date".
-  - flip `<html data-season="save">` to `onsale` on index.html and
-    shamrockshuffle.html, and give the Event in bin-seo.py its offers.
+  - run `./bin-season.sh onsale` and publish (the links went in 12/30/26).
   - the regular price: the `selling` cards say $35, a placeholder.
 - **Shamrock, from the owners, later:** the pickup location (the FAQ says
   TBD), the 2027 charity list, and whether Walker's Point needs its

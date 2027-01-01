@@ -1,10 +1,3 @@
-/* The logo stand-in face, Shrikhand (OFL 1.1). It loads from Google
-   Fonts for now — the one font on the site that is not self-hosted. Self-host
-   it in fonts/ (see css/fonts.css for why) or swap the lockup for the real
-   logo art before the Shamrock page goes live. An @import has to be the
-   first rule in the file, which is why it sits above the header. */
-@import url('https://fonts.googleapis.com/css2?family=Shrikhand&display=swap');
-
 /* ============================================================
    EVENT SKINS — "one house, a poster for each event"
    Brought over from the Shamrock "Day Party" prototype (12/9) onto the
@@ -28,10 +21,8 @@
    and can move onto these settings later.
 
    ── RULES ───────────────────────────────────────────────────────
-   · Two event faces at most, and each has one job:
+   · One event face, with one job:
        Lilita One  section headlines, district names, the big figure
-       Shrikhand   the event's lockup (the logo), and the page's closing
-                   line in the same build — nothing else
      Body copy, buttons, chips and labels stay in the house's Space
      Grotesk. No event face below 22px.
    · Lime and gold are FILLS on the light ground (1.8:1 as type). Type
@@ -40,8 +31,7 @@
      buttons. Edges come from colour changes and the house's torn paper.
    · Decoration (the clovers) lives in margins and corners, aria-hidden,
      never under words or prices.
-   · Motion: ONE signature moment per skin (Shamrock: the lockup's
-     sway) on top of the house's reveal and count-up. The owners have
+   · Motion: the clovers and the ribbon (below) on top of the house's reveal and count-up. The owners have
      said motion was "too much" before. Reduced motion turns it off.
    ============================================================ */
 
@@ -83,17 +73,6 @@
   --sk-deep-hi:    #ADDE43;   /* lime headlines on pub green: 4.7:1 */
   --sk-pop:        #FF863A;   /* flag orange — the one sharp accent */
   --sk-display:    'Lilita One', 'Arial Rounded MT Bold', var(--display);
-  --sk-mark:       'Shrikhand', 'Cooper Black', Georgia, serif;
-  --sk-mark-fill:  #FFFFFF;   /* the lockup: white letters... */
-  --sk-mark-line:  #8CC63F;   /* ...a lime keyline inside the outline... */
-  --sk-mark-edge:  #1E5A25;   /* ...a dark outline... */
-  --sk-mark-drop:  #0F3416;   /* ...and a drop under it */
-  /* the shamrock standing in for the "o". Lit, not flat: a bright spring
-     green falling to kelly, so it reads as the brightest thing in the
-     lockup rather than a hole in it (12/16 review: "increase the
-     brightness on the green shamrock"). At card size over the green
-     crowd photo a flat kelly read as a gap ("Shamr ck"). */
-  --sk-mark-glyph: linear-gradient(155deg, #B5F06A 0%, #6BD24A 38%, #34A847 100%);
   /* THE SHAMROCK, redrawn 12/16 from the prototype's. Three heart leaves
      that stop just short of each other, each with a hairline crease, a
      small knot where they meet and a stem with a slight curl. The leaves
@@ -214,101 +193,47 @@ html:has(> body[data-skin="shamrock"]){scrollbar-color:#457637 #FFFDF2}
 [data-skin="shamrock"] .stat__cap{color:var(--sk-ink)}
 
 /* ============================================================
-   4. THE LOCKUP — the event's logo, set in type, and its one motion
-   Fill + lime keyline (text-stroke, painted under the fill) + dark
-   outline (eight hard shadows) + a drop. Sized by font-size; every
-   offset is in em, so it holds at card size and hero size alike.
-   Stand-in until the owners' logo art arrives: swap the markup for an
-   <img> then, and keep the heading and its aria-label.
-
-   Markup. The real "o" sits inside the shamrock, invisible, so the text
-   a search engine or a copy-paste reads is "Shamrock Shuffle!":
-     <h1 class="sk-lockup" aria-label="Shamrock Shuffle!">
-       <span class="sk-lockup__row" aria-hidden="true">Shamr<i class="sk-o"><b>o</b></i>ck</span>
-       <span class="sk-lockup__row sk-wave" aria-hidden="true">Shuffle!</span>
-     </h1>
+   4. THE LOGO
+   .sk-logo   the owners' own logo art (arrived 1/1/27): both heroes, the
+              event cards, the tickets page and the share image. Files:
+              images/shamrock-shuffle-logo.webp (1400w) and -760.webp.
+              The image's alt text is the heading's words.
    ============================================================ */
-.sk-lockup{
-  --o:.042em;
-  display:inline-grid; justify-items:center; margin:0;
-  font:400 1em/.84 var(--sk-mark); letter-spacing:-.01em; text-transform:none;
-  /* the tilt is the individual rotate property, not transform, so a
-     house hover that sets transform (the event cards' lift) adds to it
-     instead of wiping it flat */
-  color:var(--sk-mark-fill); rotate:-5deg;
-  -webkit-text-stroke:.07em var(--sk-mark-line); paint-order:stroke fill;
-  text-shadow:
-    var(--o) 0 0 var(--sk-mark-edge), calc(-1*var(--o)) 0 0 var(--sk-mark-edge),
-    0 var(--o) 0 var(--sk-mark-edge), 0 calc(-1*var(--o)) 0 var(--sk-mark-edge),
-    var(--o) var(--o) 0 var(--sk-mark-edge), calc(-1*var(--o)) var(--o) 0 var(--sk-mark-edge),
-    var(--o) calc(-1*var(--o)) 0 var(--sk-mark-edge), calc(-1*var(--o)) calc(-1*var(--o)) 0 var(--sk-mark-edge),
-    0 .08em 0 var(--sk-mark-edge), 0 .12em 0 var(--sk-mark-drop);
-}
-.sk-lockup__row{display:block; white-space:nowrap}
-/* no stagger (12/23/26): "Shuffle!" used to step right by .5em, and with the -5deg tilt it read as off-centre under the hero's centred lines */
-/* the shamrock standing in for the "o" */
-.sk-o{
-  /* the drawing fills most of its box, so the margins pull the
-     neighbouring letters in to the leaves rather than to the box */
-  display:inline-block; width:.8em; height:.8em; margin:0 -.08em 0 -.04em; vertical-align:-.08em;
-  background:var(--sk-mark-glyph);
-  -webkit-mask:var(--sk-glyph) center/contain no-repeat; mask:var(--sk-glyph) center/contain no-repeat;
-  /* the same build as the letters: a white keyline, then the dark
-     outline, then the drop. The keyline is heavier than the prototype's
-     (.05em, was .03) — at card size the thin one let the clover sink
-     into the photo behind it. */
-  filter:
-    drop-shadow(.05em 0 0 var(--sk-mark-fill)) drop-shadow(-.05em 0 0 var(--sk-mark-fill))
-    drop-shadow(0 .05em 0 var(--sk-mark-fill)) drop-shadow(0 -.05em 0 var(--sk-mark-fill))
-    drop-shadow(.03em 0 0 var(--sk-mark-edge)) drop-shadow(-.03em 0 0 var(--sk-mark-edge))
-    drop-shadow(0 -.03em 0 var(--sk-mark-edge)) drop-shadow(0 .08em 0 var(--sk-mark-drop));
-}
-/* the real letter: there for the text, never seen */
-.sk-o > b{display:inline-block; width:0; overflow:hidden; color:transparent; text-shadow:none; -webkit-text-stroke:0}
-/* a closing headline in the mark's voice (shamrockshuffle.html, "So, are
-   we shuffling?") — the lockup's build without the clover */
-.sk-lockup--line{rotate:-3deg}
-.sk-closing{font-size:clamp(46px,7.6vw,112px); margin:0 0 .2em}
-
-/* In the photo hero the house hero and its scrim stay; the lockup takes
-   the place of the house's neon headline. */
-.hero__inner .sk-lockup{font-size:clamp(56px,10.4vw,150px); margin:.12em 0 .2em}
-/* The clover turns once when the hero first appears, and again under the
-   pointer. Keyed to the font gate lifting (bss.css .fonts-pending), so it
-   plays when the lockup is actually on screen, not behind the gate. */
-@media (prefers-reduced-motion:no-preference){
-  /* fill "backwards" only: once it lands the animation lets go, so the
-     hover below (a transition on the same property) is free to act */
-  html:not(.fonts-pending) .hero__inner .sk-o{animation:skFlip .95s cubic-bezier(.3,1.5,.55,1) .35s backwards}
-  .hero__inner .sk-o{transition:rotate .8s cubic-bezier(.3,1.35,.5,1)}
-  @media (hover:hover){ .hero__inner .sk-lockup:hover .sk-o{rotate:360deg} }
-}
-@keyframes skFlip{0%{rotate:-200deg; scale:.4} 60%{scale:1.12} 100%{rotate:0deg; scale:1}}
-/* On event cards, anywhere on the site: replaces the house display title
-   over the photo. The card's dark halo (.event__title .ink) is not needed
-   — the lockup carries its own outline. Hover is the house's (bss.css,
-   .event:hover): the picture pushes in, the title lifts 3px, keeping its
-   tilt — the same as the Haunted and 12 Bars cards. */
-.event__title.sk-lockup{
-  font-family:var(--sk-mark); font-size:clamp(30px,12.4cqw,74px);
-  padding:0 .3em; text-transform:none; line-height:.84; letter-spacing:-.01em;
+.sk-logo{margin:0; padding:0; line-height:0}
+.sk-logo img{display:block; width:100%; height:auto}
+/* Hero: as wide as a phone allows, capped on desktop, and held to the
+   screen's height so the date and chip under it stay in view. The floor
+   is for a phone on its side. */
+.hero__inner .sk-logo{width:max(220px, min(88vw, 600px, 60svh)); max-width:100%; filter:drop-shadow(0 14px 26px rgba(0,0,0,.45))}
+/* Event cards: sized against the card (the art is nearly square, so the
+   card's height is the limit). Hover is the house's lift. */
+.event__title.sk-logo{padding:0; width:68cqw; font-size:0; filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+.ar-169 > .event__title.sk-logo{width:54cqw}
+/* "Up next" cards (12 Bars, Haunted): while the orange ticket is pinned
+   over the lower right corner, the logo steps left to clear it. Under
+   521px the ticket drops below the card, so the logo stays centred. */
+@media (min-width:521px){
+  html:is([data-season="onsale"],[data-season="selling"]) .pitch .event__title.sk-logo{translate:-13cqw 0}
 }
 
-/* THE SIGNATURE MOTION: "Shuffle!" sways, letter by letter, slowly.
-   js/event-skin.js splits the word into letters; without it the word
-   simply stands still. The hero's "Shuffle!" and the closing line's
-   "shuffling?" — never on the cards. */
-.sk-wave > span{display:inline-block}
-@media (prefers-reduced-motion:no-preference){
-  .sk-wave > span{animation:skWave 4.2s cubic-bezier(.37,0,.63,1) infinite; animation-delay:calc(var(--i) * .12s)}
+/* The closing section ("So, are we shuffling?"): the same headline, date
+   line and button as the rest of the page, centred, the line a step
+   larger because it has the band to itself. */
+.sk-close{text-align:center}
+.sk-close h2{margin:0; font-size:clamp(76px,10vw,150px)}
+.sk-close .hero__meta{margin:clamp(18px,2vw,26px) 0 0; color:var(--sk-deep-ink)}
+/* phones: the two big clovers drop beside the button, clear of the
+   words, and the date line breaks once, in the middle */
+@media (max-width:700px){
+  .sk-close .sk-scatter i:nth-child(-n+2){--y:72% !important}
+  .sk-close__meta > span{display:block; white-space:nowrap}
+  .sk-close__meta > .sk-close__mid{display:none}
 }
-@keyframes skWave{0%,100%{transform:none} 25%{transform:translateY(-.07em) rotate(-2deg)} 75%{transform:translateY(.04em) rotate(1.5deg)}}
 
 /* ============================================================
    5. SEASONS — one page, built for the event's whole life
-   An event page lives through five states, set on its <html>:
-     <html data-season="save|onsale|selling|dayof|recap">
-       save     save the date, not on sale
+   An event page lives through four states, set on its <html>:
+     <html data-season="onsale|selling|dayof|recap">
        onsale   tickets on sale
        selling  some districts sold out
        dayof    the day itself
@@ -320,11 +245,8 @@ html:has(> body[data-skin="shamrock"]){scrollbar-color:#457637 #FFFDF2}
    switcher and marks districts sold — with it blocked, the markup's
    season still stands.
    ============================================================ */
-html[data-season="save"]    [data-when]:not([data-when~="save"]),
-html[data-season="onsale"]  [data-when]:not([data-when~="onsale"]),
-html[data-season="selling"] [data-when]:not([data-when~="selling"]),
-html[data-season="dayof"]   [data-when]:not([data-when~="dayof"]),
-html[data-season="recap"]   [data-when]:not([data-when~="recap"]){display:none !important}
+/* The show/hide rules live at the end of css/bss.css, because every page
+   carries the season (the header, footer and cards use it too). */
 
 /* the review switcher (js/event-skin.js — localhost, or ?review on a
    deployed page). Never shown to a visitor otherwise. */
@@ -352,7 +274,7 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
    colour field with the name stacked in Lilita (the move
    xmas-poster.css made for the 12 Bars streets), then the facts, then
    an action that changes with the season. The card is not a link —
-   only its ticket is, because in "save" there is nothing to buy.
+   only its ticket is, because in some seasons there is nothing to buy.
    ============================================================ */
 .stubs.sk-districts{grid-template-columns:repeat(4,minmax(0,1fr)); align-items:stretch}
 @media (max-width:1100px){.stubs.sk-districts{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -617,13 +539,9 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
 /* the burst over a photograph: lime, orange and cream (kelly would sink) */
 .sk-shot .sk-burst i:nth-child(3n){--c:var(--sk-deep-ink)}
 
-/* "18TH ANNUAL" in the hero: the ordinal in small caps, top-aligned
-   with the figures like a printed superscript (12/23/26) */
-.sk-th{font-size:.66em; letter-spacing:.02em; vertical-align:.21em}  /* raised by the cap-height gap (measured: Jomhuria, .66em) so its top meets the top of the 18. NOT position:relative + top: the hero line paints its letters with background-clip:text, and a positioned span is painted on its own layer outside that clip, so on phones it vanished (12/23/26) */
-
 /* ============================================================
    THE TICKETS PAGE (12/23/26) — /tickets leads with Shamrock
-   The card photo with the lockup over it on the left, the facts on
+   The card photo with the logo over it on the left, the facts on
    the right: headline, date line, what's in a ticket, the four
    streets in their colours, the early-bird price and one button.
    Stacks on phones, photo first. Nothing here changes by season.
@@ -632,11 +550,11 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
 .sk-tix__grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,4.4vw,72px); align-items:start}
 .sk-tix__shot{position:relative; display:block; border-radius:18px; overflow:hidden; color:inherit; text-decoration:none; box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
 .sk-tix__shot .photo{border-radius:0; margin:0; aspect-ratio:4/5}
-.sk-tix__shot img{width:100%; height:100%; object-fit:cover}
-.sk-tix__shot img{transition:scale .7s var(--quart)}
+.sk-tix__shot .photo img{width:100%; height:100%; object-fit:cover}
+.sk-tix__shot .photo img{transition:scale .7s var(--quart)}
 .sk-tix__shot::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,30,15,.1), rgba(10,30,15,.45)); pointer-events:none}
-.sk-tix__shot .sk-lockup{position:absolute; left:50%; top:50%; translate:-50% -50%; z-index:1; width:max-content; max-width:92%; font-size:clamp(46px,6.2vw,96px); text-align:center}
-@media (hover:hover){ .sk-tix__shot:hover img{scale:1.04} }
+.sk-tix__shot .sk-logo{position:absolute; left:50%; top:50%; translate:-50% -50%; z-index:1; width:86%; filter:drop-shadow(0 12px 22px rgba(0,0,0,.45))}
+@media (hover:hover){ .sk-tix__shot:hover .photo img{scale:1.04} }
 .sk-tix__shot:focus-visible{outline:3px solid var(--sk-pop); outline-offset:4px}
 .sk-tix__body{display:grid; gap:clamp(16px,1.8vw,22px); justify-items:start}
 .sk-tix__body h2{margin:0; font-size:clamp(64px,6.9vw,104px); padding-left:.06em}  /* "St. Patrick's Day" holds one line in the half column; the pad keeps the script W's swash inside the shell */  /* "St. Patrick's Day" holds one line in the half column */
@@ -658,6 +576,7 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
 @media (max-width:860px){
   .sk-tix__grid{grid-template-columns:minmax(0,1fr)}
   .sk-tix__shot .photo{aspect-ratio:4/3}
+  .sk-tix__shot .sk-logo{width:70%}
   .sk-tix__body h2{font-size:clamp(46px,15.4vw,104px)}  /* one line for "St. Patrick's Day" down to 320px */
 }
 @media (max-width:420px){

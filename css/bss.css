@@ -3635,3 +3635,13 @@ body[data-page="home"] .incl__row > div > .h4{ font-size:clamp(38px,4.3vw,62px) 
 .band--shot .shell .sticker.sticker--onsale{
   background:var(--green); color:#111110; box-shadow:none;
 }
+
+/* ── SEASONS ─────────────────────────────────────────────────
+   Every page's <html data-season> says where Shamrock is in its life;
+   [data-when="onsale selling"] shows an element only in those seasons.
+   What each season means: css/event-skin.css, section 5. Change them all
+   at once with ./bin-season.sh, never page by page. */
+html[data-season="onsale"]  [data-when]:not([data-when~="onsale"]),
+html[data-season="selling"] [data-when]:not([data-when~="selling"]),
+html[data-season="dayof"]   [data-when]:not([data-when~="dayof"]),
+html[data-season="recap"]   [data-when]:not([data-when~="recap"]){display:none !important}
