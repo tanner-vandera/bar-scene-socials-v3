@@ -295,13 +295,13 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
 .sk-district .stub__note{margin:0; font-weight:400; color:var(--text-2)}
 .sk-district__facts{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
 .sk-district__facts li{font:600 14.5px/1 var(--body); padding:8px 12px; border-radius:999px; background:var(--sk-ground-2); color:var(--sk-ink)}
-.sk-district__act{margin-top:auto; padding-top:6px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px}
+.sk-district__act{margin-top:auto; padding-top:16px; display:flex; flex-wrap:wrap; align-items:center; gap:22px 16px}
 /* a set width, not the house's width:100%, so price and ticket share a
    row wherever the card is wide enough (phones, the 2-up layout) */
 .sk-district__act .ticket{flex:0 1 170px; width:170px; max-width:100%}
 /* body face, not the poster face: that one only comes in one heavy weight */
 .sk-district__price{margin:0; font:500 28px/1 var(--body); letter-spacing:-.02em; color:var(--pick-text)}
-.sk-district__price small{display:block; margin-top:4px; font:500 11px/1.2 var(--body); letter-spacing:.14em; text-transform:uppercase; color:var(--text-3)}
+.sk-district__price small{display:block; margin-top:9px; font:500 11px/1.45 var(--body); letter-spacing:.14em; text-transform:uppercase; color:var(--text-3)}
 .sk-district__price small span{display:inline-block}  /* wraps as "Early bird / General admission" */
 /* PHONES (1/1/27): two clean edges instead of five ragged ones. The name
    runs on one line with its side of town and bar count under it, all in
