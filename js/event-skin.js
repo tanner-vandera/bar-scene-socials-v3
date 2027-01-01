@@ -13,23 +13,18 @@
       then does ?season=<name> override the markup, so a shared link can
       never make the live page claim tickets are on sale. Review mode
       also shows the placeholder tags (.sk-ph).
-   3. THE SWAY. Splits .sk-wave text into letters for the lockup's
-      sway (the CSS animates them). The heading carries the real words
-      as an aria-label, so a screen reader never hears it letter by
-      letter.
-   4. THE RIBBON'S PUSH. The orange ribbon (.sk-ribbon) runs on its own
+   3. THE RIBBON'S PUSH. The orange ribbon (.sk-ribbon) runs on its own
       CSS animation; this lets the page's scroll lean on it — faster
       when you scroll down, backwards when you scroll up, then back to
       its own pace. It only runs while the ribbon is on screen, and not
       at all under reduced motion.
 
    The page works with this file blocked: the season in the markup
-   stands, nothing is marked sold, the word simply stands still and the
-   ribbon keeps its own pace.
+   stands, nothing is marked sold and the ribbon keeps its own pace.
    ============================================================ */
 (function () {
-  var SEASONS = ['save', 'onsale', 'selling', 'dayof', 'recap'];
-  var LABELS  = { save: 'Save the date', onsale: 'On sale', selling: 'Selling out', dayof: 'Day of', recap: 'Recap' };
+  var SEASONS = ['onsale', 'selling', 'dayof', 'recap'];
+  var LABELS  = { onsale: 'On sale', selling: 'Selling out', dayof: 'Day of', recap: 'Recap' };
   var root = document.documentElement;
   var params = new URLSearchParams(location.search);
   var reviewing = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || params.has('review');
@@ -67,16 +62,6 @@
     document.body.appendChild(bar);
   }
 
-  function wave() {
-    [].forEach.call(document.querySelectorAll('.sk-wave'), function (el) {
-      if (el.getAttribute('data-split')) return;
-      el.setAttribute('data-split', '1');
-      el.innerHTML = el.textContent.split('').map(function (ch, i) {
-        return '<span style="--i:' + i + '">' + ch.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
-      }).join('');
-    });
-  }
-
   function ribbon() {
     var el = document.querySelector('.sk-ribbon');
     if (!el || !el.getAnimations || !window.IntersectionObserver) return;
@@ -107,7 +92,6 @@
 
   function boot() {
     switcher();
-    wave();
     ribbon();
     var markup = root.getAttribute('data-season');
     if (markup) apply((reviewing && params.get('season')) || markup);
