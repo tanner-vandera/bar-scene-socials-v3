@@ -302,6 +302,7 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
 .sk-district__act .ticket{flex:0 1 170px; width:170px; max-width:100%}
 .sk-district__price{margin:0; font:400 28px/1 var(--sk-display); color:var(--pick-text)}
 .sk-district__price small{display:block; margin-top:4px; font:500 11px/1.2 var(--body); letter-spacing:.14em; text-transform:uppercase; color:var(--text-3)}
+.sk-district__price small span{display:inline-block}  /* wraps as "Early bird / General admission" */
 /* PHONES (1/1/27): two clean edges instead of five ragged ones. The name
    runs on one line with its side of town and bar count under it, all in
    the colour band; below, the price holds the left edge and the ticket
@@ -318,8 +319,7 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
   .sk-district__act .ticket__note{display:none}
   .sk-district__price{font-size:clamp(28px,9.6vw,36px)}
   .sk-district__price small{margin-top:7px; line-height:1.45; letter-spacing:clamp(.3px,1.4vw - 4.2px,1.1px); white-space:nowrap}
-  .sk-district__price .sk-dot{display:none}
-  .sk-district__price .sk-dot + span{display:block}
+  .sk-district__price small span{display:block}
   .sk-district .sk-district__sold{padding-top:20px}
 }
 /* SOLD OUT: the field greys, the action steps aside for a pointer to
@@ -365,6 +365,7 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
 .sk-faq summary:focus-visible{outline:3px solid var(--sk-pop); outline-offset:-3px; border-radius:18px}
 .sk-faq details > div{padding:0 22px 20px; font-size:16px; line-height:1.6; color:var(--sk-ink-2)}
 .sk-faq details > div p{margin:0}
+.sk-faq details > div p:not([data-when]) + p:not([data-when]){margin-top:.7em}
 .sk-faq a{color:var(--sk-brand-text)}
 /* the scam warning under the questions (12/23/26): a plain line, not
    another question, set off by a hairline in the ink */
