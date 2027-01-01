@@ -272,8 +272,9 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
    (.stubs in bss.css), four across. Each opens on its district's
    colour field with the name stacked in Lilita (the move
    xmas-poster.css made for the 12 Bars streets), then the facts, then
-   an action that changes with the season. The card is not a link —
-   only its ticket is, because in some seasons there is nothing to buy.
+   an action that changes with the season. While there is something to
+   buy, .sk-district__hit stretches the ticket's link over the whole card.
+   It lives inside the season's action, so it goes when the action does.
    ============================================================ */
 .stubs.sk-districts{grid-template-columns:repeat(4,minmax(0,1fr)); align-items:stretch}
 @media (max-width:1100px){.stubs.sk-districts{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -283,8 +284,14 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
   display:flex; flex-direction:column; gap:12px;
   padding:var(--pt) var(--px) clamp(24px,2.8vw,34px);
 }
-/* not a link, so no lift on hover; the ticket inside is the target */
-@media (hover:hover){ .sk-district:hover{--ty:0px} }
+/* lifts on hover only while the whole card is a link */
+@media (hover:hover){
+  html:not([data-season="onsale"],[data-season="selling"]) .sk-district:hover,
+  .sk-district.is-sold:hover{--ty:0px}
+}
+/* mouse and touch only: keyboard and screen readers use the ticket itself,
+   so nobody meets the same link twice */
+.sk-district__hit{position:absolute; inset:0; z-index:1}
 .sk-district .ticket{pointer-events:auto; margin:0}
 .sk-district__field{
   margin:calc(-1 * var(--pt)) calc(-1 * var(--px)) 4px;
