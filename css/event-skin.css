@@ -216,18 +216,17 @@ html:has(> body[data-skin="shamrock"]){scrollbar-color:#457637 #FFFDF2}
   html:is([data-season="onsale"],[data-season="selling"]) .pitch .event__title.sk-logo{translate:-13cqw 0}
 }
 
-/* The closing section ("So, are we shuffling?"): the same headline, date
+/* The closing section ("Let's Shuffle!"): the same headline, date
    line and button as the rest of the page, centred, the line a step
    larger because it has the band to itself. */
 .sk-close{text-align:center}
 .sk-close h2{margin:0; font-size:clamp(76px,10vw,150px)}
 .sk-close .hero__meta{margin:clamp(18px,2vw,26px) 0 0; color:var(--sk-deep-ink)}
 /* phones: the two big clovers drop beside the button, clear of the
-   words, and the date line breaks once, in the middle */
+   words, and the date line stays whole */
 @media (max-width:700px){
   .sk-close .sk-scatter i:nth-child(-n+2){--y:72% !important}
   .sk-close__meta > span{display:block; white-space:nowrap}
-  .sk-close__meta > .sk-close__mid{display:none}
 }
 
 /* ============================================================
@@ -295,12 +294,13 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
 }
 .sk-district .stub__note{margin:0; font-weight:400; color:var(--text-2)}
 .sk-district__facts{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
-.sk-district__facts li{font:600 12.5px/1 var(--body); padding:7px 11px; border-radius:999px; background:var(--sk-ground-2); color:var(--sk-ink)}
+.sk-district__facts li{font:600 14.5px/1 var(--body); padding:8px 12px; border-radius:999px; background:var(--sk-ground-2); color:var(--sk-ink)}
 .sk-district__act{margin-top:auto; padding-top:6px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px}
 /* a set width, not the house's width:100%, so price and ticket share a
    row wherever the card is wide enough (phones, the 2-up layout) */
 .sk-district__act .ticket{flex:0 1 170px; width:170px; max-width:100%}
-.sk-district__price{margin:0; font:400 28px/1 var(--sk-display); color:var(--pick-text)}
+/* body face, not the poster face: that one only comes in one heavy weight */
+.sk-district__price{margin:0; font:500 28px/1 var(--body); letter-spacing:-.02em; color:var(--pick-text)}
 .sk-district__price small{display:block; margin-top:4px; font:500 11px/1.2 var(--body); letter-spacing:.14em; text-transform:uppercase; color:var(--text-3)}
 .sk-district__price small span{display:inline-block}  /* wraps as "Early bird / General admission" */
 /* PHONES (1/1/27): two clean edges instead of five ragged ones. The name
@@ -309,10 +309,10 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
    the right. The ticket's "On sale now" caption goes: the hero says it. */
 @media (max-width:600px){
   .sk-district{--pt:22px; --px:22px; gap:0; padding-bottom:26px}
-  .sk-district__field{margin-bottom:0; padding:24px var(--px) 50px; font-size:clamp(27px,9.2vw,40px); line-height:1; white-space:nowrap}
+  .sk-district__field{margin-bottom:0; padding:24px var(--px) 54px; font-size:clamp(27px,9.2vw,40px); line-height:1; white-space:nowrap}
   .sk-district__field br{display:none}
-  .sk-district__facts{position:relative; margin-top:-42px; height:42px; gap:0; color:var(--pick-ink)}
-  .sk-district__facts li{padding:0; background:none; color:inherit; font-size:15px; line-height:20px}
+  .sk-district__facts{position:relative; margin-top:-46px; height:46px; gap:0; color:var(--pick-ink)}
+  .sk-district__facts li{padding:0; background:none; color:inherit; font-size:18px; line-height:24px}
   .sk-district__facts li + li::before{content:"·"; margin:0 .45em}
   .sk-district__act{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; padding-top:20px}
   .sk-district__act .ticket{width:clamp(118px,42vw - 14px,176px); --rot:0deg !important}

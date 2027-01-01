@@ -815,7 +815,7 @@ copied from `shamrockshuffle.html`; change both together:
   party" info block with the four areas (each links to its district card on
   the event page) plus a new "See the districts" button, the ribbon, "What
   you get", the three "Last March" prints, the $133,000+ photo band, and
-  the "So, are we shuffling?" close in place of the 12 Bars-red one.
+  the "Let's Shuffle!" close in place of the 12 Bars-red one.
 - **Kept on the event page only:** the district picker with its prices and
   sold-out states, the FAQ, and the hidden 2026 charity list. Those are
   decisions you make once you're on the event page; the homepage hands you
@@ -954,7 +954,7 @@ its lime dividers (each area is a clover in its colour over its name, and
 links to its card); the charity list is held back (below); the clover in
 the lockup is a lit spring-green gradient; the lockup's tilt is the
 `rotate` property, so the cards' house hover lifts it without flattening
-it; the page closes on "So, are we shuffling?" in the lockup's build;
+it; the page closes on "Let's Shuffle!" in the lockup's build;
 flag orange took on more (below); one band got a photograph; and the
 polaroid rows pile up on phones site-wide (see "Photography").
 
@@ -1100,7 +1100,7 @@ The owners' notes, on both the homepage and /shamrockshuffle:
   so its hero buttons point at `#districts` on the same page.
 - **Homepage order (2026-12-23):** hero, ribbon, tickets, Shuffle ticket
   includes, A Milwaukee Tradition (photos), Event partners, the $133,000+
-  charity band, FAQ's, the Happening Now calendar, "So, are we shuffling?".
+  charity band, FAQ's, the Happening Now calendar, "Let's Shuffle!".
   The events row ("Milwaukee's most anticipated bar crawls") and Featured
   bars came off; /featured, /12barsofchristmas and /hauntedbarhop are still
   in the nav. The FAQ is a hand-kept copy of /shamrockshuffle#faq —
