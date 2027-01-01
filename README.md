@@ -1106,7 +1106,7 @@ The owners' notes, on both the homepage and /shamrockshuffle:
   in the nav. The FAQ is a hand-kept copy of /shamrockshuffle#faq —
   change one, change both.
 - **Partners strip:** `SHAMROCK_PARTNERS` in js/bss.js (Miller Lite,
-  Jameson, Guinness, Sun Cruiser, Black Irish, Carbliss), on the house black
+  Jameson, Guinness, Sun Cruiser, Black Irish), on the house black
   like the other events' strips.
 
 ## Seams, buttons and polish (2026-12-18)

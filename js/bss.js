@@ -84,8 +84,8 @@
   /* SHAMROCK SHUFFLE 18 SPONSORS (owners, 2026-12-23). The fifth
      spot was Saint Brady Green T, then Coors Light (12/30/26); Black
      Irish, the Irish cream, took it on 1/1/27. Coors Light is out "for
-     now" and may return; its file stays, 12 Bars uses it. Carbliss joined
-     1/1/27.
+     now" and may return; its file stays, 12 Bars uses it. Carbliss was
+     up briefly on 1/1/27 and came off the same day; its file stays.
      guinness.png is the owner's
      logo turned white. A partner with no src would show as its name in
      the display face (.partners__name). Miller Lite and Jameson run a
@@ -96,8 +96,7 @@
     { id:'jameson',    name:'Jameson',     src:'jameson.png',    k:1.15, w:755, h:430 },
     { id:'guinness',   name:'Guinness',    src:'guinness.png',   k:1.15, w:680, h:347 },
     { id:'suncruiser', name:'Sun Cruiser', src:'suncruiser.png', k:.98,  w:960, h:430 },
-    { id:'blackirish', name:'Black Irish', src:'blackirish.png', k:1.6,  w:712, h:580 },
-    { id:'carbliss',   name:'Carbliss',    src:'carbliss.png',   k:.94 , w:1064, h:372 }
+    { id:'blackirish', name:'Black Irish', src:'blackirish.png', k:1.6,  w:712, h:580 }
   ];
   window.BSS_PARTNERS = { christmas: XMAS_PARTNERS, shamrock: SHAMROCK_PARTNERS };
 
