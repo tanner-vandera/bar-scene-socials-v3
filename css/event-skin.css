@@ -302,6 +302,26 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
 .sk-district__act .ticket{flex:0 1 170px; width:170px; max-width:100%}
 .sk-district__price{margin:0; font:400 28px/1 var(--sk-display); color:var(--pick-text)}
 .sk-district__price small{display:block; margin-top:4px; font:500 11px/1.2 var(--body); letter-spacing:.14em; text-transform:uppercase; color:var(--text-3)}
+/* PHONES (1/1/27): two clean edges instead of five ragged ones. The name
+   runs on one line with its side of town and bar count under it, all in
+   the colour band; below, the price holds the left edge and the ticket
+   the right. The ticket's "On sale now" caption goes: the hero says it. */
+@media (max-width:600px){
+  .sk-district{--pt:22px; --px:22px; gap:0; padding-bottom:26px}
+  .sk-district__field{margin-bottom:0; padding:24px var(--px) 50px; font-size:clamp(27px,9.2vw,40px); line-height:1; white-space:nowrap}
+  .sk-district__field br{display:none}
+  .sk-district__facts{position:relative; margin-top:-42px; height:42px; gap:0; color:var(--pick-ink)}
+  .sk-district__facts li{padding:0; background:none; color:inherit; font-size:15px; line-height:20px}
+  .sk-district__facts li + li::before{content:"·"; margin:0 .45em}
+  .sk-district__act{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; padding-top:20px}
+  .sk-district__act .ticket{width:clamp(118px,42vw - 14px,176px); --rot:0deg !important}
+  .sk-district__act .ticket__note{display:none}
+  .sk-district__price{font-size:clamp(28px,9.6vw,36px)}
+  .sk-district__price small{margin-top:7px; line-height:1.45; letter-spacing:clamp(.3px,1.4vw - 4.2px,1.1px); white-space:nowrap}
+  .sk-district__price .sk-dot{display:none}
+  .sk-district__price .sk-dot + span{display:block}
+  .sk-district .sk-district__sold{padding-top:20px}
+}
 /* SOLD OUT: the field greys, the action steps aside for a pointer to
    what is left, and a house sticker says why. */
 .sk-district__sold{display:none; margin-top:auto; padding-top:6px; align-items:center; flex-wrap:wrap; gap:8px 14px; font-weight:600; font-size:15px}
@@ -316,6 +336,10 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
   font:400 24px/1 var(--sk-display); letter-spacing:.02em; text-transform:uppercase;
   padding:9px 14px 8px; border-radius:10px; background:var(--sk-pop); color:var(--sk-ink);
   rotate:8deg;
+}
+@media (max-width:600px){
+  .sk-district.is-sold .sk-district__facts{color:#4A4D45}
+  .sk-district.is-sold::after{font-size:clamp(15px,4.8vw,18px); padding:8px 11px 7px; top:60px; right:14px; rotate:-4deg}
 }
 #districts{scroll-margin-top:var(--hdr-h, 80px)}
 .sk-district{scroll-margin-top:calc(var(--hdr-h, 80px) + 24px)}
