@@ -314,10 +314,10 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
   .sk-district__facts li{padding:0; background:none; color:inherit; font-size:15px; line-height:20px}
   .sk-district__facts li + li::before{content:"·"; margin:0 .45em}
   .sk-district__act{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; padding-top:20px}
-  .sk-district__act .ticket{width:clamp(132px,42vw,176px); --rot:0deg !important}
+  .sk-district__act .ticket{width:clamp(118px,42vw - 14px,176px); --rot:0deg !important}
   .sk-district__act .ticket__note{display:none}
-  .sk-district__price{font-size:36px}
-  .sk-district__price small{margin-top:7px; line-height:1.45; letter-spacing:.1em}
+  .sk-district__price{font-size:clamp(28px,9.6vw,36px)}
+  .sk-district__price small{margin-top:7px; line-height:1.45; letter-spacing:clamp(.3px,1.4vw - 4.2px,1.1px); white-space:nowrap}
   .sk-district__price .sk-dot{display:none}
   .sk-district__price .sk-dot + span{display:block}
   .sk-district .sk-district__sold{padding-top:20px}
