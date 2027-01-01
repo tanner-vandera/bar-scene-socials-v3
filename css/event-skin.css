@@ -303,6 +303,8 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
 .sk-district__price{margin:0; font:500 22px/1 var(--body); letter-spacing:-.01em; color:var(--pick-text)}
 .sk-district__fees span{display:inline-block}  /* wraps as "Taxes & fees / not included" */
 .sk-district__fees{display:block; margin-top:7px; font:400 14px/1.3 var(--body); letter-spacing:0; color:var(--text-2)}
+.sk-district__price small{display:block; margin-top:9px; font:500 11px/1.45 var(--body); letter-spacing:.14em; text-transform:uppercase; color:var(--text-3)}
+.sk-district__price small span{display:inline-block}  /* wraps as "Early bird / General admission" */
 /* PHONES (1/1/27): two clean edges instead of five ragged ones. The name
    runs on one line with its side of town and bar count under it, all in
    the colour band; below, the price holds the left edge and the ticket
@@ -318,6 +320,8 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
   .sk-district__act .ticket{width:clamp(118px,42vw - 14px,176px); --rot:0deg !important}
   .sk-district__act .ticket__note{display:none}
   .sk-district__price{font-size:24px}
+  .sk-district__price small{letter-spacing:clamp(.3px,1.4vw - 4.2px,1.1px); white-space:nowrap}
+  .sk-district__price small span{display:block}
   .sk-district .sk-district__sold{padding-top:20px}
 }
 /* SOLD OUT: the field greys, the action steps aside for a pointer to
