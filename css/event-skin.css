@@ -365,6 +365,7 @@ html.sk-reviewing .sk-ph{display:inline-block; vertical-align:middle; margin:0 .
 .sk-faq summary:focus-visible{outline:3px solid var(--sk-pop); outline-offset:-3px; border-radius:18px}
 .sk-faq details > div{padding:0 22px 20px; font-size:16px; line-height:1.6; color:var(--sk-ink-2)}
 .sk-faq details > div p{margin:0}
+.sk-faq details > div p:not([data-when]) + p:not([data-when]){margin-top:.7em}
 .sk-faq a{color:var(--sk-brand-text)}
 /* the scam warning under the questions (12/23/26): a plain line, not
    another question, set off by a hairline in the ink */
