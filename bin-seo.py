@@ -9,7 +9,7 @@ SITE = 'https://www.barscenesocials.com'
 # Cache-bust token for assets replaced UNDER THEIR EXISTING NAME. Kept in
 # step with the stylesheets by bin-bump.sh, which rewrites every ?v= in the
 # HTML; the value here only matters when this script regenerates the block.
-ASSET_V = '1798824078'
+ASSET_V = '1798828045'
 TIX  = 'https://www.ticketsignup.io/TicketEvent/HauntedBarHopOnBrady'
 IG   = 'https://www.instagram.com/barscenesocials/'
 
@@ -69,7 +69,7 @@ SHAMROCK_TIX = {
     'third': ('3rd St. / MLK Dr.', 'https://www.ticketsignup.io/TicketEvent/ShamrockShuffleTHIRDST27'),
     'walkers': ("Walker's Point", 'https://www.ticketsignup.io/TicketEvent/ShamrockShuffleWALKERS27'),
 }
-# Early bird, fees included, 1/3–1/31/27 (owners, 12/23/26).
+# Early bird, BEFORE fees (owners, 1/1/27), 1/3–1/31/27 (owners, 12/23/26).
 SHAMROCK_EARLY = '19.50'
 SHAMROCK_EARLY_UNTIL = '2027-01-31T23:59:59-06:00'
 SHAMROCK_WHEN = {'onsale': "Early bird $19.50 through January.",
@@ -208,7 +208,7 @@ PAGES = {
    url='/tickets', slug='shamrockshuffle',
    title="Shamrock Shuffle Tickets — Bar Scene Socials, Milwaukee",
    desc=("Shamrock Shuffle tickets are on sale now. Saturday 3/6/27, four Milwaukee streets. "
-         "Early bird $19.50, through January 31, fees included. 21+."),
+         "Early bird $19.50 plus fees, through January 31. 21+."),
    ogtype='website', ld=[]),
 
  'happeningnow.html': dict(
